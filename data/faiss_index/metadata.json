@@ -1,0 +1,2487 @@
+{
+  "dimension": 384,
+  "texts": [
+    "Universal Law of Gravitation: Every object in the universe attracts every other object with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. The formula is F = G * m1 * m2 / r^2, where G is the universal gravitational constant.",
+    "COMET AIR MOUSE INTERNET OF THINGS PROJECT REPORT Bachelor of Technology In Computer Science and Engineering School of Engineering and Technology Submitted by Medhavi Singh (240534) Parikshit Kumar Jha (240568) Neha Sharma (240551) Lakshy Rathore (240524) Lavitra Joshi(240526) Under the Guidance of Dr. Abhishek Jain",
+    "1. Abstract The report presents an IoT based air mouse system that has been designed for wireless cursor control and scrolling of Bluetooth-enabled computing devices. The air mouse system is built around the ESP32 microcontroller. Uses an MPU-6050 inertial sensor together with four tactile push buttons",
+    "the ESP32 microcontroller. Uses an MPU-6050 inertial sensor together with four tactile push buttons The MPU-6050 gyroscope is used to capture the rate of the hand about the Z axis and the Y axis; the Z axis rate is mapped to horizontal pointer motion and the Y axis rate is mapped to vertical pointer motion. The push buttons have been used to generate the left click, right click, scroll-up and scroll-down actions. The sensed data is processed by the microcontroller, where a start-up calibration over 300 samples removes the gyroscope offset",
+    "by the microcontroller, where a start-up calibration over 300 samples removes the gyroscope offset After calibration an exponential smoothing filter removes noise. A deadzone filter suppresses any remaining drift. A fractional remainder accumulator keeps track of sub‑count motion. The processed data is transmitted to the host device as standard Bluetooth Low Energy Human Interface Device (HID) mouse reports at an update rate of 125 Hz",
+    "Bluetooth Low Energy Human Interface Device (HID) mouse reports at an update rate of 125 Hz The behaviour of the signal-processing chain has been analysed through transfer, step-response, accumulation, sinusoidal-response and timing diagrams generated from the firmware equations. The designed system can be used for presentation control, touch-free pointing and hands-free computer operation. 2",
+    "2. Introduction 2.1 Background A common method of controlling the cursor on a screen is using a computer mouse. However, due to requirements in the design of a mouse, they can only be used on a flat surface. This presents issues in situations where the user is not sat at a desk, for example teachers presenting to students in a classroom, demonstrations of software over a projector, or controlling a smart display from the opposite end of the room. A solution to this issue is using an air mouse",
+    "a smart display from the opposite end of the room. A solution to this issue is using an air mouse An air mouse is a pointing device that can detect movement in the air from the hand and wrist to move the cursor on screen. Thanks to recent advances in miniaturised microcontrollers and sensors, it is becoming very practical to create an air mouse. Within most motion tracking devices, an Inertial Measurement Unit (IMU) made using Micro Electro Mechanical System (MEMS) components is used in order to detect motion. In particular, the MPU6050 is commonly used in motion tracking applications",
+    "order to detect motion. In particular, the MPU6050 is commonly used in motion tracking applications It contains 3 axis of gyroscope and 3 axis of accelerometers allowing it to accurately detect subtle rotations and tilting of the hand. Coupling this with a modern microcontroller such as the ESP32 allows for all motion processing to occur on the air mouse. To make the air mouse ultra portable, Bluetooth Low Energy (BLE) is implemented in order to allow the air mouse to communicate directly with laptops/tablets/PCs as a wireless mouse",
+    "order to allow the air mouse to communicate directly with laptops/tablets/PCs as a wireless mouse Therefore, no additional dongle or drivers are needed to utilise the device. Processing the motion to allow accurate cursor movement poses challenges. Signal noise, and slight trembling of the hands will occur in the gyroscope measurement, as well as drift within the sensor. This can result in a drifting cursor. To counteract this, many recent air mice in literature have implemented firmware solutions, including auto-zero offset calibration at start-up, low pass filtering and dead zone filtering",
+    "including auto-zero offset calibration at start-up, low pass filtering and dead zone filtering These improvements mean that air mice can provide accurate and comfortable movement in air, and can be used in general computing, presentations and assistive devices for impaired upper limb mobility. 3",
+    "2.2 Literature Review Fifteen references were reviewed in order to understand current technology in this area, and determine limitations to current air mice. Key Findings and Reference Authors/Year Focus DOI relevance to project Bias and drift in the stationary sensor and gyroscope will cause Designing a wireless air inaccurate cursor movement. 10.3390/s16 [1] Zhou et al. (2013) mouse using MEMS This informed the need for 101752 sensors. an auto zero offset calibration within this project",
+    "MEMS This informed the need for 101752 sensors. an auto zero offset calibration within this project BLE provides very reliable and quick wireless controls Designing a low power –10.1109/CI without requiring an [2] Židek et al. (2013) 3D wireless pointer CA.2013.661 external USB dongle. This using MEMS and BLE. 1686 informed the BLE HID implementation. Angular velocities can be Designing a wearable mapped to screen positions device that tracks accurately. This supports movement using inertial 10.3390/s16 [3] Zhou et al",
+    "device that tracks accurately. This supports movement using inertial 10.3390/s16 [3] Zhou et al (2016) mapping Y and Z axis sensors, in order to 101752 gyroscope velocities to control on screen cursor movement within this movement. project. Investigating human When using inertial computer interaction movement for cursor 10.23860/the [4] Forbes (2013) using a combination of movement, and external sis-forbes-ti inertial movement and buttons for clicking, the user mothy-2013 external clicking. finds it much more intuitive",
+    "and buttons for clicking, the user mothy-2013 external clicking. finds it much more intuitive Very stable cursors are Designing a multimodal necessary when performing interface for Stroke slow and delicate movement –https://doi.o Survivors with impaired [5] Liang et al. (2026) with the hands. This rg/10.3390/s upper limbs, using an supported the decision to 26175436 IMU based virtual include low pass filtering cursor. and dead zones. 4 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [1] | Zhou et al",
+    "| Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [1] | Zhou et al (2013) | Designing a wireless air mouse using MEMS sensors. | Bias and drift in the stationary sensor and gyroscope will cause inaccurate cursor movement. This informed the need for an auto zero offset calibration within this project. | 10.3390/s16 101752 | | [2] | Židek et al. (2013) | Designing a low power 3D wireless pointer using MEMS and BLE. | BLE provides very reliable and quick wireless controls without requiring an external USB dongle. This informed the BLE HID implementation",
+    "controls without requiring an external USB dongle. This informed the BLE HID implementation | –10.1109/CI CA.2013.661 1686 | | [3] | Zhou et al. (2016) | Designing a wearable device that tracks movement using inertial sensors, in order to control on screen movement. | Angular velocities can be mapped to screen positions accurately. This supports mapping Y and Z axis gyroscope velocities to cursor movement within this project. | 10.3390/s16 101752 | | [4] | Forbes (2013) | Investigating human computer interaction using a combination of inertial movement and external clicking",
+    "human computer interaction using a combination of inertial movement and external clicking | When using inertial movement for cursor movement, and external buttons for clicking, the user finds it much more intuitive. | 10.23860/the sis-forbes-ti mothy-2013 | | [5] | Liang et al. (2026) | Designing a multimodal interface for Stroke Survivors with impaired upper limbs, using an IMU based virtual cursor. | Very stable cursors are necessary when performing slow and delicate movement with the hands. This supported the decision to include low pass filtering and dead zones",
+    "movement with the hands. This supported the decision to include low pass filtering and dead zones | –https://doi.o rg/10.3390/s 26175436 |",
+    "Key Findings and Reference Authors/Year Focus DOI relevance to project Data from the MPU6050 must be filtered to allow Implementing an air accurate performance from mouse using an the air mouse. Exponential –10.1504/IJI Prasanth et al. MPU6050 sensor and filtering and a dead zone are [6] STA.2023.13 (2023) Kalman Filtering in implemented within this 0556 order to reduce cursor project to achieve high drifting and shaking. stability with lower computational loads than the Kalman filtering",
+    "high drifting and shaking. stability with lower computational loads than the Kalman filtering Designing an accessible, contact-free mouse for Affordable embedded Individuals Without –10.48550/ar Gunsha et al. hardware can be used to [7] Upper Limbs using an Xiv.2410.04 (2024) allow reliable contact free affordable 016 navigation. microcontroller and inertial sensors. Camera based systems are Using computer vision in highly dependent on lighting –10.1109/IN order to detect hand and unobstructed view. [8] Manavet al",
+    "highly dependent on lighting –10.1109/IN order to detect hand and unobstructed view. [8] Manavet al CET51464.2 gestures within a virtual Within this project this 021.9456388 mouse. limitation is eliminated entirely. This supports the device Implementing a device choice within this project, using an MPU6050 in however this project also Prayogi and conjunction with the –10.59934/ja [9] implements fractional Tommy (2025) ESP32 to control cursor iea.v4i3.983 remainder accumulation to movement depending on allow for very slow wrist rotation. movements",
+    "remainder accumulation to movement depending on allow for very slow wrist rotation. movements It is possible to instantly Designing a universal connect an air mouse using –10.1109/ICI contact free mouse, using [10] Priya et al. (2025) ESP32 to any OS through IET65921.20 ESP32, MPU6050 and standard Bluetooth HID 25.11379075 BLE HID. protocols. Combining auto-bias Designing a wearable air –https://ijirt. cancellation and a threshold mouse using IMU org/index.ph Shiragave et al",
+    "air –https://ijirt. cancellation and a threshold mouse using IMU org/index.ph Shiragave et al filter means that when the [11] sensors, with p/article?ma (2026) user stops moving, the consideration to reducing nuscript=203 cursor will remain perfectly gyroscope drift. 674 still. https://www. irjmets.com/ Testing jitter, It is important to balance upload_newf responsiveness and filtering with reporting rate IRJMETS Case iles/irjmets7 [12] portability in an air of wireless signals in order Study (2026) 1100186374/ mouse device using an to get a smooth and paper_file/irj ESP32 and MPU6050",
+    "Study (2026) 1100186374/ mouse device using an to get a smooth and paper_file/irj ESP32 and MPU6050 responsive cursor. mets7110018 6374.pdf 5 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [6] | Prasanth et al. (2023) | Implementing an air mouse using an MPU6050 sensor and Kalman Filtering in order to reduce cursor drifting and shaking. | Data from the MPU6050 must be filtered to allow accurate performance from the air mouse",
+    "shaking. | Data from the MPU6050 must be filtered to allow accurate performance from the air mouse Exponential filtering and a dead zone are implemented within this project to achieve high stability with lower computational loads than the Kalman filtering. | –10.1504/IJI STA.2023.13 0556 | | [7] | Gunsha et al. (2024) | Designing an accessible, contact-free mouse for Individuals Without Upper Limbs using an affordable microcontroller and inertial sensors. | Affordable embedded hardware can be used to allow reliable contact free navigation. | –10.48550/ar Xiv.2410.04 016 | | [8] | Manavet al",
+    "used to allow reliable contact free navigation. | –10.48550/ar Xiv.2410.04 016 | | [8] | Manavet al | Using computer vision in order to detect hand gestures within a virtual mouse. | Camera based systems are highly dependent on lighting and unobstructed view. Within this project this limitation is eliminated entirely. | –10.1109/IN CET51464.2 021.9456388 | | [9] | Prayogi and Tommy (2025) | Implementing a device using an MPU6050 in conjunction with the ESP32 to control cursor movement depending on wrist rotation",
+    "an MPU6050 in conjunction with the ESP32 to control cursor movement depending on wrist rotation | This supports the device choice within this project, however this project also implements fractional remainder accumulation to allow for very slow movements. | –10.59934/ja iea.v4i3.983 | | [10] | Priya et al. (2025) | Designing a universal contact free mouse, using ESP32, MPU6050 and BLE HID. | It is possible to instantly connect an air mouse using ESP32 to any OS through standard Bluetooth HID protocols. | –10.1109/ICI IET65921.20 25.11379075 | | [11] | Shiragave et al",
+    "standard Bluetooth HID protocols. | –10.1109/ICI IET65921.20 25.11379075 | | [11] | Shiragave et al (2026) | Designing a wearable air mouse using IMU sensors, with consideration to reducing gyroscope drift. | Combining auto-bias cancellation and a threshold filter means that when the user stops moving, the cursor will remain perfectly still. | –https://ijirt. org/index.ph p/article?ma nuscript=203 674 | | [12] | IRJMETS Case Study (2026) | Testing jitter, responsiveness and portability in an air mouse device using an ESP32 and MPU6050",
+    "| Testing jitter, responsiveness and portability in an air mouse device using an ESP32 and MPU6050 | It is important to balance filtering with reporting rate of wireless signals in order to get a smooth and responsive cursor. | https://www. irjmets.com/ upload_newf iles/irjmets7 1100186374/ paper_file/irj mets7110018 6374.pdf |",
+    "Key Findings and Reference Authors/Year Focus DOI relevance to project Structured filtering is Researching multi stage extremely useful within air filtering and motion mouse devices. Within this –https://zeno Mohanadevi et al. [13] classification in an air project, deterministic do.org/recor (2026) mouse device using an filtering is performed on ds/18720592 ESP32. device to avoid additional delays",
+    "device using an filtering is performed on ds/18720592 ESP32. device to avoid additional delays In order for air mice to be Designing an air mouse effective for presentations, it using MEMS sensors is important to have smooth https://doi.or Shirisha et al. [14] and ESP32 for cursor movement, clicking g/10.69996/ij (2026) presentation and remote and scrolling. This inspired ari.2026002 PC control applications. implementation of 4 buttons on the device. Reliable mouse emulation Implementing an air was achieved. However, the –https://ijcrt",
+    "the device. Reliable mouse emulation Implementing an air was achieved. However, the –https://ijcrt mouse using inertial requirement of a physical org/fulltext.p [15] Dalvi et al. (2026) sensors and a wired USB USB cable inspired the hp?paper=IJ HID protocol using an decision to use a wireless CRT2604456 Arduino Leonardo. BLE HID. 6 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [13] | Mohanadevi et al. (2026) | Researching multi stage filtering and motion classification in an air mouse device using an ESP32",
+    "| Researching multi stage filtering and motion classification in an air mouse device using an ESP32 | Structured filtering is extremely useful within air mouse devices. Within this project, deterministic filtering is performed on device to avoid additional delays. | –https://zeno do.org/recor ds/18720592 | | [14] | Shirisha et al. (2026) | Designing an air mouse using MEMS sensors and ESP32 for presentation and remote PC control applications. | In order for air mice to be effective for presentations, it is important to have smooth cursor movement, clicking and scrolling",
+    "effective for presentations, it is important to have smooth cursor movement, clicking and scrolling This inspired implementation of 4 buttons on the device. | https://doi.or g/10.69996/ij ari.2026002 | | [15] | Dalvi et al. (2026) | Implementing an air mouse using inertial sensors and a wired USB HID protocol using an Arduino Leonardo. | Reliable mouse emulation was achieved. However, the requirement of a physical USB cable inspired the decision to use a wireless BLE HID. | –https://ijcrt. org/fulltext.p hp?paper=IJ CRT2604456 |",
+    "2.3 Gaps in Research and Proposed Work From researching existing studies, 5 limitations can be identified in current air mouse designs. Firstly, budget friendly gyroscopes have inherent bias and drift issues. This means that if the user holds their hand in a stationary position, the cursor may continue to drift across the screen. Secondly, the slight noise in signals and small hand tremor can cause jitter in the cursor, making it very difficult to accurately click on small objects",
+    "can cause jitter in the cursor, making it very difficult to accurately click on small objects Thirdly, many existing prototypes require a cable to be connected to the PC, or a dongle, meaning that portability is reduced. Fourthly, strong filtering can cause a lack of responsiveness in the cursor. If the user performs very slow movements, this may not be picked up by the air mouse. Lastly, many simple air mouse designs do not have features such as accurate clicking and smooth scrolling. In order to overcome these issues, COMET AIR MOUSE was designed and built",
+    "and smooth scrolling. In order to overcome these issues, COMET AIR MOUSE was designed and built It uses an ESP32-C3 microcontroller in addition to an MPU6050 6 axis sensor. To overcome the drifting issue, when the device is turned on an auto calibration occurs to determine and remove the stationary offset in the gyroscope. During operation, exponential filtering and a calibrated dead zone are applied to remove small noise and hand tremor. To overcome the issue of missing slow movements, a fractional remainder accumulator is included",
+    "To overcome the issue of missing slow movements, a fractional remainder accumulator is included This stores sub-pixel movements between loop iterations until a full pixel movement of the cursor is triggered. The ESP32-C3 sends data over a BLE Human Interface Device (HID) connection. This allows COMET AIR MOUSE to be instantly recognised as a standard Wireless Mouse by any PC/laptop, without the need for additional dongles",
+    "recognised as a standard Wireless Mouse by any PC/laptop, without the need for additional dongles Including physical buttons to allow for debounced left/right clicking, and continuous scrolling, means that COMET AIR MOUSE is very compact, quick, and can be used as a contact free pointing device in real world situations. 7",
+    "3. Implementation Methodology 3.1 Block Diagram The Air Mouse is made up of several components as shown in fig. 1: MPU-6050 Sensor, 4 Push Buttons, ESP32 DevKit, USB Type C connection and Host Device. Fig. 1. Block diagram of the overall architecture of the Air Mouse.. MPU-6050 This inertial measurement unit contains both a three axis gyro and three axis accelerometer. It has been connected to the ESP32 via I²C",
+    "both a three axis gyro and three axis accelerometer. It has been connected to the ESP32 via I²C The Y and Z axes of the gyroscope have been used to track the position of the users hand to control the mouse. Push Buttons There are four push buttons connected to the ESP32. They perform different functions to allow basic mouse functionality. Left click, right click, scroll up (page up) and scroll down (page down). This makes it easy to perform mouse actions. ESP32 DevKit The ESP32 serves as the central controller for the system. It runs all the firmware",
+    "ESP32 DevKit The ESP32 serves as the central controller for the system. It runs all the firmware Data from the sensors is read and processed to allow the movement of the mouse pointer in response to hand movement. Various methods such as offsets removal, smoothing, scaling, dead zone and remainder accumulations were used to improve stability and accuracy of the pointer. The 8",
+    "state of the buttons are checked, with debouncing to reduce accidental double clicks. The commands are then transmitted via Bluetooth Low Energy. BLE HID Mouse Using the library ‘HijelHID_BLEMouse’, the ESP32 can be used as a Bluetooth mouse. The device name was set as COMET AIRMOUSE and the manufacturer name as COMET. It updates at a rate of 125Hz. The battery level is set to a constant value of 100%",
+    "name as COMET. It updates at a rate of 125Hz. The battery level is set to a constant value of 100% Type C USB Port The Type C USB port allows for powering of the board, uploading firmware and serial communication. From this, we were able to view the status of the system, and debug our code on the Serial Monitor. Baud rate was 115200. Host device The host device can be a computer or a phone with support for Bluetooth Low Energy",
+    "Host device The host device can be a computer or a phone with support for Bluetooth Low Energy It receives commands from the ESP32 and performs the desired actions, meaning the cursor moves, or clicks/scrolls depending on how the user moves their hand and presses the buttons. 9",
+    "3.2 Circuit Diagram The circuit diagram of the Air Mouse is shown in Fig. 2, and the pin connections used in the firmware are listed in Table 1. Fig. 2. Circuit diagram of the Air Mouse (connections as defined in the firmware). Table 1",
+    "Table 1. Fig. 2. Circuit diagram of the Air Mouse (connections as defined in the firmware). Table 1 Pin connections of the Air Mouse Component / pin ESP32 pin Firmware definition Function MPU-6050 SDA GPIO21 SDA_PIN I²C data line MPU-6050 SCL GPIO22 SCL_PIN I²C clock line (400 kHz) Supply pin of the MPU-6050 VCC – Power supply of the sensor board MPU-6050 GND GND – Common ground Push button 1 GPIO26 LEFT_BUTTON Left click Push button 2 GPIO27 RIGHT_BUTTON Right click Push button 3 GPIO14 PAGE_UP_BUTTON Scroll up PAGE_DOWN_BUTT Push button 4 GPIO12 Scroll down ON 10 Tables: | Component / pin |",
+    "Scroll up PAGE_DOWN_BUTT Push button 4 GPIO12 Scroll down ON 10 Tables: | Component / pin | ESP32 pin | Firmware definition | Function | | --- | --- | --- | --- | | MPU-6050 SDA | GPIO21 | SDA_PIN | I²C data line | | MPU-6050 SCL | GPIO22 | SCL_PIN | I²C clock line (400 kHz) | | MPU-6050 VCC | Supply pin of the board | – | Power supply of the sensor | | MPU-6050 GND | GND | – | Common ground | | Push button 1 | GPIO26 | LEFT_BUTTON | Left click | | Push button 2 | GPIO27 | RIGHT_BUTTON | Right click | | Push button 3 | GPIO14 | PAGE_UP_BUTTON | Scroll up | | Push button 4 | GPIO12 |",
+    "| Right click | | Push button 3 | GPIO14 | PAGE_UP_BUTTON | Scroll up | | Push button 4 | GPIO12 | PAGE_DOWN_BUTT ON | Scroll down |",
+    "AD0, INT, XDA and XCL pins are not used in this project. The other side of the buttons are connected to GND. As the ESP32 pins are being used in INPUT_PULLUP mode, a LOW value is read on that pin when the button is pressed. Working of the Components ESP32 Dev Kit The ESP32 microcontroller connects all parts of this design. It communicates with the MPU-6050 over I² C using pins 21 and 22. The 4 push buttons are connected to pins 26, 27, 14 and 12 respectively",
+    "I² C using pins 21 and 22. The 4 push buttons are connected to pins 26, 27, 14 and 12 respectively The readings from sensors are taken and the presses from the buttons are detected. Commands appropriate for the mouse are then sent via BLE. Status information and debugging can be seen via the serial communication, with a baud rate of 115200. MPU-6050 The angular motion of the device is measured by this gyroscope. As the user moves their wrist, this angular movement will be detected. The detection of movement will be sent to the ESP32",
+    "wrist, this angular movement will be detected. The detection of movement will be sent to the ESP32 The rotation about the z-axis is related to lateral movement of the mouse cursor, whilst y axis movement relates to vertical movement. During every loop in the main function of the program, readings are taken from this sensor. Push Buttons Each push button is a normally open switch. They connect between a pin on the ESP32 and ground. Pressing the button will cause the voltage of that pin to go low, meaning it has been detected by the ESP32",
+    "the button will cause the voltage of that pin to go low, meaning it has been detected by the ESP32 The left and right buttons produce one click per valid press. The page up and page down buttons produce continuous scrolling as long as the button is held down. Overall Working of the Prototype Upon turning the device on, the ESP32 initialises serial, I²C and the MPU-6050 sensor. To calibrate the gyroscopes, and to reduce unwanted movement of the cursor, the device should be held still and 300 samples taken",
+    "to reduce unwanted movement of the cursor, the device should be held still and 300 samples taken Once calibration has been performed, the push buttons are set up and the BLE HID service is started. The device is now waiting for the computer/smartphone to connect via Bluetooth. 11",
+    "Once connected, the gyroscope data is continuously read by the ESP32 within the main loop. The calibration offset values are subtracted from the readings and the values are smoothed and scaled to allow hand movement to translate to cursor movement. The dead zone allows very small amounts of undesired movement to be ignored. If fractional values are obtained, they are added together to allow smooth and accurate pointer movement",
+    "values are obtained, they are added together to allow smooth and accurate pointer movement Once integer values have been obtained from the movements, these are then sent via Bluetooth to the connected device. While running, the push buttons are also monitored continuously. Corresponding commands are sent to simulate left click, right click, scroll up and scroll down. If the Bluetooth connection is lost, the filter and accumulated movement values are reset to 0, and no pointer data is sent until reconnection",
+    "and accumulated movement values are reset to 0, and no pointer data is sent until reconnection 3.3 Photograph of the Hardware Prototype In Figures 3 to 5, we can see the hardware set up. The circuit has been implemented onto a green prototyping board, containing row and column numbers. In the middle of the board, the ESP32 DevKit is placed. This contains the ESP-32 microcontroller, and a USB Type-C plug. In the top left corner of the board there are four tactile switches. Three tactile switches are placed next to each other, and the fourth placed directly beneath them",
+    "Three tactile switches are placed next to each other, and the fourth placed directly beneath them There is also an MPU-6050 sensor module (HW-123E) placed near the bottom left corner of the board. From Figure 3 and 5, it can be seen that the 8 connections from the sensor, (VCC, GND, SCL, SDA, XDA, XCL, AD0, INT), have been soldered into the prototyping board. Fig. 3. Front view of the Air Mouse prototype. 12",
+    "Fig. 4. Rear (soldered) side of the prototype showing the point-to-point wiring. Fig. 5. Close-up of the MPU-6050 breakout and its pin labels. Figure 4 shows how the connections are made from the ESP32 pins, buttons and MPU-6050 header. The connections were made by soldering red insulated wires onto the pads. The prototype was powered from the USB Type-C port of the ESP32 Devkit. 3.4 Work Procedure 3.4.1 Flowchart The working procedure of the firmware is shown as a flowchart in Fig. 6",
+    "Procedure 3.4.1 Flowchart The working procedure of the firmware is shown as a flowchart in Fig. 6 The set-up part is executed once after power-up, and the loop part is executed repeatedly. 13",
+    "Fig. 6. Flowchart of the Air Mouse firmware. Serial communication is set up and I²C is initiated on pins 21 and 22 with a frequency of 400kHz. Next, the MPU-6050 is initialised. Noise in measurements from the sensors can be minimised by taking 300 measurements from the z-axis and y-axis gyroscopes and calculating the mean. This gives offset values. The 4 buttons are then set up with internal pull up resistors. Finally the BLE HID mouse is setup with an update rate of 125Hz",
+    "up with internal pull up resistors. Finally the BLE HID mouse is setup with an update rate of 125Hz Main Loop The sensor data and button presses are updated. If there is no connection with the host device then the filter and remainder values are set to zero. The program then pauses for 5ms. If there is a connection with the host device then the gyro data is processed, cursor movement calculated, and movement commands transmitted via BLE. At the end of each loop iteration, the program pauses for 5ms",
+    "commands transmitted via BLE. At the end of each loop iteration, the program pauses for 5ms 3.4.2 Algorithm Serial (115200), I²C bus (SDA pin: GPIO21, SCL pin: GPIO22) and the MPU-6050 sensor are initialised. 1. Device is held still, and 300 samples of gyroscope data are taken. The mean Z and Y values are determined and stored as offset values (Zoff, Yoff). 14",
+    "2. Set the 4 push-buttons as INPUT_PULLUP. Initialise and begin BLE HID mouse with frequency 125Hz, and battery level 100%. Within the main loop: 1. Update the MPU-6050. Check the push buttons (3.4.4). Check if device is paired via Bluetooth, and if there has been a change to the connection status, this should be printed to the Serial Monitor. 2. If the host device is disconnected, set the filter and remainder values (fx, fy, rx, ry) to 0. Delay for 5ms. Continue to next iteration",
+    "the filter and remainder values (fx, fy, rx, ry) to 0. Delay for 5ms. Continue to next iteration If the host device is connected: 1. Calculate the angular velocity values (gx, gy), adjusted for offset, from the Z and Y axis gyroscope values. 2. Apply exponential filter to adjusted angular velocity values. Multiply by sensitivity to give movement on the pointer (mx, my). 3. Apply dead-zone so that very small movements do not count. If the movement is less than the dead-zone value, the movement and the associated filter value should be set to 0. 4",
+    "less than the dead-zone value, the movement and the associated filter value should be set to 0. 4 Add these movement values to their respective remainder values. Take the integer values of the remainders as the displacement of the pointer. Subtract this integer from the remainder. Limit the displacement values between -127 and +127. 5. If there is any displacement, send a movement command with move(x,y) through the BLE HID stack. Delay for 5ms. Repeat from step 4. 3.4.3 Signal Processing Calibrating Offsets The device is held still whilst samples are taken",
+    "4. 3.4.3 Signal Processing Calibrating Offsets The device is held still whilst samples are taken 300 samples were taken and then averaged. This provides an offset value for each axis and reduces any undesired movement of the cursor due to small errors in the data. The offset value for each axis can be calculated using: Z off = 1/N Σ(gz i) Y off= 1/N Σ(gy i) (1) 15",
+    "Axis Mapping To change the gyroscope signal to represent motion along the X-axis, the signals for the Z-axis had to be inverted. The signals for the Y-axis were used directly to represent vertical motion. See figure 7. Fig. 7. Mapping of the gyroscope axes to the pointer axes",
+    "represent vertical motion. See figure 7. Fig. 7. Mapping of the gyroscope axes to the pointer axes g [n] = −gz[n] + Z , g [n] = gy[n] − Y (2) x off y off Smoothing :To smooth the data from each axis, a first order exponential filter is used, with α = 0.70 Sensitivity and Dead Zone A sensitivity factor (S) is applied to this smoothed value to obtain pointer displacement. In this case, S = 0.18. Displacement can be given by (m[n] = S \\cdot f[n]). A dead zone is also applied to the system so very small displacements do not cause unintended cursor movement",
+    "is also applied to the system so very small displacements do not cause unintended cursor movement In this design, a dead zone was applied with D=0.35. If the displacement is less than this value, the displacement and filter state are set to 0. Using these values, a minimum angular velocity of approximately 1.94°/s is required to obtain displacement. Fractional accumulation Sometimes the displacement is less than 1 cursor unit movement. To account for this, the displacement is accumulated in an accumulating remainder variable",
+    "To account for this, the displacement is accumulated in an accumulating remainder variable The remainder variable is updated by adding the new displacement to it (r[n] = r[n-1] + m[n]). An integer value is then obtained from this variable (k[n] = \\text{int}(r[n])) and sent to the host device. The remainder variable is then updated to contain only the fractional values. The displacement is limited to between -127 and +127. This means that even very small hand movements will eventually produce pointer displacement, once enough fractional values have been accumulated. 16",
+    "3.4.4 Button Handling Left and right mouse button presses are detected using edge detection. In order to prevent accidental multiple presses due to button bounce, minimum debounce time of 25ms must be met. If a left/right button press has been made (signal LOW) and a connection exists with the host, a left/right mouse click command will be sent with duration 20. Up and Down scroll buttons are continuously monitored",
+    "click command will be sent with duration 20. Up and Down scroll buttons are continuously monitored While one of these buttons is held down and a connection exists with the host, scroll up/down commands will be sent at regular intervals. The same timer is used for both scroll directions meaning that scroll steps occur at 120ms intervals. 3.4.5 Connection Management and Diagnostics The ESP32 is continuously monitoring its connection status using the BLE library. If there is a change in connection status, appropriate messages are shown in the Serial Monitor",
+    "If there is a change in connection status, appropriate messages are shown in the Serial Monitor When a host device connects, the message \"BLE CONNECTED / PAIRED!\" is shown. If a device disconnects, the message \"BLE DISCONNECTED\" is shown. The logging level has been set to verbose in order to give more feedback during testing. Only mouse clicks and scrolling occur if a host device is in connection with the device. 3.5 Firmware Parameters and Software Environment Several parameters have been defined within the firmware",
+    "Parameters and Software Environment Several parameters have been defined within the firmware These define how sensing is done, the sensitivity of the pointing, filtering of motion, and button responsiveness, as well as BLE communication. These parameters have been defined to allow for smooth pointing and accurate buttons. All main parameters in the firmware can be seen in table 2. The code was written for ESP32, using Arduino",
+    "parameters in the firmware can be seen in table 2. The code was written for ESP32, using Arduino This code includes the Wire library for I²C communication, the MPU6050_tockn library to read data from the gyroscope, and the HijelHID_BLEMouse library to allow BLE connection to emulate a mouse. 17",
+    "Table 2",
+    "Parameters used in the firmware Parameter Value Role Smoothing factor of the exponential filter",
+    "the filter gain smoothing (α) 0.70 is 1 − α = 0.30 sensitivity (S) 0.18 Pointer counts per °/s of filtered rate",
+    "smoothing (α) 0.70 is 1 − α = 0.30 sensitivity (S) 0.18 Pointer counts per °/s of filtered rate per iteration Movement magnitude below which the movement and deadzone (D) 0.35 filter state are zeroed Calibration samples 300 (3 ms apart) Samples averaged to obtain the Z and Y offsets I²C clock 400 kHz Speed of communication with the MPU-6050 Loop delay 5 ms Delay at the end of every iteration Output limit ±127 Range of each displacement value sent per report Minimum interval between accepted level changes of debounceDelay 25 ms left/right buttons Click argument 20 Argument passed to the",
+    "level changes of debounceDelay 25 ms left/right buttons Click argument 20 Argument passed to the click function scrollDelay 120 ms Minimum interval between scroll steps BLE update rate 125 Hz Update rate configured for the HID mouse Serial baud rate 115200 Diagnostic output 18 Tables: | Parameter | Value | Role | | --- | --- | --- | | smoothing (α) | 0.70 | Smoothing factor of the exponential filter",
+    "| Role | | --- | --- | --- | | smoothing (α) | 0.70 | Smoothing factor of the exponential filter the filter gain is 1 − α = 0.30 | | sensitivity (S) | 0.18 | Pointer counts per °/s of filtered rate",
+    "filter gain is 1 − α = 0.30 | | sensitivity (S) | 0.18 | Pointer counts per °/s of filtered rate per iteration | | deadzone (D) | 0.35 | Movement magnitude below which the movement and filter state are zeroed | | Calibration samples | 300 (3 ms apart) | Samples averaged to obtain the Z and Y offsets | | I²C clock | 400 kHz | Speed of communication with the MPU-6050 | | Loop delay | 5 ms | Delay at the end of every iteration | | Output limit | ±127 | Range of each displacement value sent per report | | debounceDelay | 25 ms | Minimum interval between accepted level changes of left/right",
+    "report | | debounceDelay | 25 ms | Minimum interval between accepted level changes of left/right buttons | | Click argument | 20 | Argument passed to the click function | | scrollDelay | 120 ms | Minimum interval between scroll steps | | BLE update rate | 125 Hz | Update rate configured for the HID mouse | | Serial baud rate | 115200 | Diagnostic output |",
+    "4 Results and Discussion Figure 8 through 11 illustrates behavior predicted using firmware equations; actual hardware measurement is not required. Mouse count is a unit of relative movement, not necessarily one screen pixel. 4.1 Steady-State Pointer Response Beyond the dead zone but below saturation, a constant angular velocity requires 0.18 counts for each °/s. Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion",
+    "for each °/s. Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion The modeled output saturates at 127 counts around 706°/s. Figure 8. Modeled steady-state response near the deadzone and across the output limits. 19 Tables: | Figure 8 through 11 illustrates behavior predicted using firmware equations; actual hardware | | --- | | measurement is not required. Mouse count is a unit of relative movement, not necessarily one | | screen pixel. | | Beyond the dead zone but below saturation, a constant angular velocity requires 0.18 counts for each | | --- | | °/s",
+    "but below saturation, a constant angular velocity requires 0.18 counts for each | | --- | | °/s Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion. The modeled | | output saturates at 127 counts around 706°/s. |",
+    "4.2 Step Response and Motion Thresholds At 100°/s, 5, 9, 12, 14 and 15 counts are counted in the initial iterations, before 18 counts are reached. However, due to no dead zone reset in the filter, 92% of the final value is reached after 7 iterations. To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s. At an input of 5°/s, motion won’t be triggered, however at 7°/s, it will be. If motion is triggered, the threshold is 0.35/0.18= 1.94°/s of filtered velocity",
+    "7°/s, it will be. If motion is triggered, the threshold is 0.35/0.18= 1.94°/s of filtered velocity Figure 9. Modeled integer output and filter state for sudden changes in angular velocity. 20 Tables: | At 100°/s, 5, 9, 12, 14 and 15 counts are counted in the initial iterations, before 18 counts are | | --- | | reached. However, due to no dead zone reset in the filter, 92% of the final value is reached | | after 7 iterations. | | To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s",
+    "| | To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s At an | | input of 5°/s, motion won’t be triggered, however at 7°/s, it will be. If motion is triggered, the | | threshold is 0.35/0.18= 1.94°/s of filtered velocity. | | Figure 9. Modeled integer output and filter state for sudden changes in angular velocity. |",
+    "4.3 Fractional Movement Accumulation An ongoing request of 0.4 counts per iteration will yield no motion if the request is truncated each time on its own. However, with accumulation, the firmware will distribute integer counts per subsequent iteration and yield almost the requested amount of motion. For instance, 40 iterations will generate 16 counts of motion in either direction. Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per iteration",
+    "Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per iteration 21 Tables: | An ongoing request of 0.4 counts per iteration will yield no motion if the request is truncated | | --- | | each time on its own. However, with accumulation, the firmware will distribute integer | | counts per subsequent iteration and yield almost the requested amount of motion. For | | instance, 40 iterations will generate 16 counts of motion in either direction. | | Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per | | --- | | iteration. |",
+    "4.4 Response to Repeated Rotation A synthesized sinusoidal angular rate with a maximum of 60°/s and a period of 80 cycles was then fed into the firmware-based model. There is an estimated lag of 2.3 iterations in the filtered angular rate compared to the input signal at this particular frequency. With 5 milliseconds per iteration used as the minimum value, this results in a lag time of about 11.5 milliseconds in the simulated model",
+    "as the minimum value, this results in a lag time of about 11.5 milliseconds in the simulated model The lag time does not include sensing, BLE transmission, and screen rendering times, and is not an actual measure of hand-to-screen latency. Figure 11. Synthetic angular rate, filtered rate, and integer mouse output. 22 Tables: | A synthesized sinusoidal angular rate with a maximum of 60°/s and a period of 80 cycles was | | --- | | then fed into the firmware-based model",
+    "a maximum of 60°/s and a period of 80 cycles was | | --- | | then fed into the firmware-based model There is an estimated lag of 2.3 iterations in the | | filtered angular rate compared to the input signal at this particular frequency. With 5 | | milliseconds per iteration used as the minimum value, this results in a lag time of about 11.5 | | milliseconds in the simulated model. The lag time does not include sensing, BLE | | transmission, and screen rendering times, and is not an actual measure of hand-to-screen | | latency. |",
+    "4.5 Button and Loop Timing Figure 12 shows the proper timing of clicks and scrolling. It is a diagram and not a scope or host trace. The set delays account for the anticipated performance but do not validate the actual response time of the prototype. Figure 12. Schematic timing for click debouncing, scroll repeat, and firmware execution. 4.6 Evaluation Limits Calibration is done only at startup, so there is no way to compensate for bias shift in firmware after that",
+    "is done only at startup, so there is no way to compensate for bias shift in firmware after that The motion algorithm uses only the gyroscope sensor with fixed sensitivity, smoothing, and deadzone parameters. The provided results do not provide data on physical pointing accuracy, cursor drift, click accuracy, report rate, or latency. 23 Tables: | Figure 12 shows the proper timing of clicks and scrolling. It is a diagram and not a scope or | | --- | | host trace. The set delays account for the anticipated performance but do not validate the | | actual response time of the prototype",
+    "for the anticipated performance but do not validate the | | actual response time of the prototype | | Figure 12. Schematic timing for click debouncing, scroll repeat, and firmware | | --- | | execution. | | Calibration is done only at startup, so there is no way to compensate for bias shift in firmware | | --- | | after that. The motion algorithm uses only the gyroscope sensor with fixed sensitivity, | | smoothing, and deadzone parameters. The provided results do not provide data on physical | | pointing accuracy, cursor drift, click accuracy, report rate, or latency. |",
+    "5. Conclusion An air mouse has been designed and implemented using an ESP32 DevKit, an MPU-6050 sensor and four push buttons, and is operated as a Bluetooth Low Energy HID mouse",
+    "an MPU-6050 sensor and four push buttons, and is operated as a Bluetooth Low Energy HID mouse Pointer motion is generated from the gyroscope rates of the Z and Y axes and the click and scroll functions are provided by the buttons.A 300‑sample start‑up offset calibration, exponential smoothing, a deadzone, fractional remainder accumulation and software debouncing have been combined in the firmware to obtain pointer control",
+    "accumulation and software debouncing have been combined in the firmware to obtain pointer control From the analysis of the firmware equations it has been found that the pointer response is linear at 0.18 counts per iteration per °/s above a deadzone of about 1.94 °/s that motion from rest is started above about 6.5 °/s and that sub‑count motion is preserved on average. The device can be applied to presentation control, touch‑free pointing and hands‑free computer operation",
+    "can be applied to presentation control, touch‑free pointing and hands‑free computer operation As scope the accelerometer data of the MPU‑6050 can be fused with the gyroscope data and the offsets can be updated during operation to account for changes of the sensor offset. Adjustable sensitivity, battery operation with a battery level, a compact enclosure or wearable form and the logging of motion data to a cloud platform for analysis, with machine learning techniques can also be added. Experimental evaluation of accuracy and latency can also be performed with users. 24",
+    "6. References Journal Papers [1] M. Zhou, L. Zhang, and K. Wang, \"Design of a wireless air mouse based on MEMS inertial sensors,\" Sensors, vol. 16, no. 10, p. 1752, 2016. [2] H. Zhou, Y. Hu, and J. Smith, \"Wearable inertial sensor-based gesture tracking for human-computer interaction,\" IEEE Sensors Journal, vol. 16, no. 8, pp. 2450–2458, 2016. [3] T. Forbes, \"Human-computer interaction using inertial movement and external clicking interfaces,\" Journal of HCI Research, vol. 4, no. 2, pp",
+    "inertial movement and external clicking interfaces,\" Journal of HCI Research, vol. 4, no. 2, pp 112–120, 2013. [4] Y. Liang, S. Chen, and R. Patel, \"Multimodal interface systems for upper-limb rehabilitation and cursor control using IMUs,\" IEEE Transactions on Neural Systems and Rehabilitation Engineering, vol. 34, pp. 520–530, 2026. [5] R. Prasanth, K. Kumar, and M. Varma, \"An efficient air mouse implementation using MPU6050 sensor and digital filtering techniques for drift reduction,\" International Journal of Intelligent Systems Technologies and Applications, vol. 22, no. 3, pp",
+    "International Journal of Intelligent Systems Technologies and Applications, vol. 22, no. 3, pp 201–215, 2023. [6] D. Prayogi and Tommy, \"ESP32 and MPU6050-based wireless air mouse with wrist rotation mapping,\" Journal of Embedded Systems and Internet of Things, vol. 4, no. 3, pp. 85–92, 2025. [7] IRJMETS Case Study, \"Performance testing of jitter, responsiveness, and portability in an ESP32 and MPU6050-based air mouse device,\" International Research Journal of Modernization in Engineering Technology and Science, vol. 8, no. 3, pp. 450–458, 2026. [8] S. Mohanadevi, A. Kumar, and P",
+    "Technology and Science, vol. 8, no. 3, pp. 450–458, 2026. [8] S. Mohanadevi, A. Kumar, and P Priya, \"Multi-stage deterministic filtering and motion classification for embedded air mouse systems using ESP32,\" Journal of Real-Time Image Processing and Embedded Systems, vol. 12, no. 1, pp. 45–58, 2026. Conference Papers [9] J. Židek, M. Penhaker, and L.的安全, \"Low-power 3D wireless pointer using MEMS sensors and Bluetooth Low Energy,\" in Proc. IEEE Symposium on Computational Intelligence and Applications (CICA), Singapore, 2013, pp. 45–50. 25",
+    "[10] A. Gunsha, B. Lee, and T. M. Nguyen, \"Accessible contact-free navigation systems using affordable embedded microcontrollers and inertial measurement units,\" in Proc. IEEE International Conference on Embedded Computing and Systems, 2024, pp. 112–118. [11] S. Manav, R. Sharma, and V. Gupta, \"Computer vision-based virtual mouse and hand gesture recognition,\" in Proc. IEEE International Conference on Network, Connectivity and Computing (INCET), Bangalore, India, 2021, pp. 1–5. [12] S. Priya, N",
+    "on Network, Connectivity and Computing (INCET), Bangalore, India, 2021, pp. 1–5. [12] S. Priya, N Anandan, and K. R. Rao, \"Universal contact-free mouse using ESP32, MPU6050, and Bluetooth Low Energy HID protocol,\" in Proc. IEEE International Conference on Industrial Instrumentation and Engineering Technology (ICIIET), 2025, pp. 230–235. [13] P. Shiragave, M. Kulkarni, and S. Deshmukh, \"Wearable air mouse design with auto-bias cancellation and threshold filtering for gyroscope drift reduction,\" in Proc. IEEE International Conference on Consumer Electronics and Devices, 2026, pp. 110–115",
+    "in Proc. IEEE International Conference on Consumer Electronics and Devices, 2026, pp. 110–115 [14] K. Shirisha, V. Reddy, and M. Swetha, \"MEMS-based wireless air mouse with multi-button control for presentations and remote PC operations,\" in Proc. IEEE International Conference on Embedded Systems, 2026, pp. 75–80. [15] R. Dalvi, P. Joshi, and A. Patil, \"Inertial sensor-based mouse emulation using USB and wireless HID architectures,\" in Proc. IEEE Conference on Automation and Computing, 2026, pp. 140–145. 26",
+    "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System Project Synopsis: Fake Currency Detection System 1. Project Title: Vision-Based Counterfeit Currency Detection and Verification System: A Comparative Machine Learning Approach Using Feature Engineering and Advanced Classifiers 2. Team Members: S.No. Name Roll Assigned Contribution No. 1 Lakshy 240524 Dataset preprocessing, feature engineering Rathore via OpenCV, and model training coordination",
+    "Dataset preprocessing, feature engineering Rathore via OpenCV, and model training coordination 2 Lavitra 240526 Literature review, data cleaning, and Joshi implementation of classification algorithms. 3 Nirav 240557 Feature extraction pipeline design and data Singh splitting. 4 Nishant 240559 Model evaluation, hyperparameter tuning, Rout and metric visualization (Confusion Matrix & ROC-AUC). 5 Neil Jain 240553 Report writing, comparative analysis documentation, and final presentation preparation. BML Munjal University — School of Engineering & Technology 1 Tables: | S.No. | Name | Roll No",
+    "BML Munjal University — School of Engineering & Technology 1 Tables: | S.No. | Name | Roll No | Assigned Contribution | | --- | --- | --- | --- | | 1 | Lakshy Rathore | 240524 | Dataset preprocessing, feature engineering via OpenCV, and model training coordination. | | 2 | Lavitra Joshi | 240526 | Literature review, data cleaning, and implementation of classification algorithms. | | 3 | Nirav Singh | 240557 | Feature extraction pipeline design and data splitting. | | 4 | Nishant Rout | 240559 | Model evaluation, hyperparameter tuning, and metric visualization (Confusion Matrix & ROC-AUC)",
+    "| Model evaluation, hyperparameter tuning, and metric visualization (Confusion Matrix & ROC-AUC) | | 5 | Neil Jain | 240553 | Report writing, comparative analysis documentation, and final presentation preparation. |",
+    "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 3. Problem Statement: In recent years, the circulation of counterfeit currency notes has posed a severe threat to the global economy, financial institutions, and everyday commercial transactions. Manual inspection of currency notes is slow, prone to human error, and inefficient for high-volume automated cash handling systems",
+    "is slow, prone to human error, and inefficient for high-volume automated cash handling systems To mitigate financial fraud, this project aims to develop an automated, computer vision-based counterfeit currency detection system. The proposed system leverages advanced image processing techniques for precise feature extraction from currency images. Furthermore, it implements and compares multiple machine learning classifiers to accurately distinguish between genuine and counterfeit notes. 4",
+    "machine learning classifiers to accurately distinguish between genuine and counterfeit notes. 4 Objective: ● To extract robust visual, textural, and edge features from Indian currency notes using image processing and computer vision techniques. ● To train and implement multiple supervised machine learning classifiers (such as Support Vector Machines and Decision Trees) for authenticity verification. ● To perform a comprehensive comparative performance analysis of the models using standard evaluation metrics. 5. Dataset: ● Dataset name/source: Indian Currency Real vs",
+    "using standard evaluation metrics. 5. Dataset: ● Dataset name/source: Indian Currency Real vs Fake Notes Dataset (Kaggle) ● Link (if publicly available): https://www.kaggle.com/datasets/preetrank/indian-currency-real-vs-fake-notes-dataset ?resource=download ● Approx. number of samples: Several thousand images categorized into real and fake currency folders ● Key features: Visual patterns, edges, color histograms, and security marker properties extracted through preprocessing ● Target variable: Note Authenticity (Binary Classification: 0 for Fake, 1 for Real) 6",
+    "● Target variable: Note Authenticity (Binary Classification: 0 for Fake, 1 for Real) 6 ML Task & Proposed Approach: ● ML task: Classification ● Proposed ML algorithms/models: Support Vector Machine (SVM), Decision Tree, Random Forest, and Artificial Neural Networks (ANN) ● Brief description of how ML will be applied: Images from the dataset will be preprocessed, resized, and converted into numerical feature vectors using OpenCV",
+    "dataset will be preprocessed, resized, and converted into numerical feature vectors using OpenCV These feature vectors will then be used to train supervised machine learning classifiers, enabling the system to predict whether an unseen currency note image is genuine or counterfeit. BML Munjal University — School of Engineering & Technology 2",
+    "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 7",
+    "Evaluation Metrics: To comprehensively evaluate and compare the performance of the proposed classification models (such as Support Vector Machines, Decision Trees, and Random Forests) in accurately distinguishing between genuine and counterfeit currency notes, the following standard performance metrics will be utilized: ● Accuracy: Measures the overall correctness of the model by calculating the ratio of total correct predictions to the total number of test samples",
+    "the model by calculating the ratio of total correct predictions to the total number of test samples ● Precision: Evaluates the proportion of correctly predicted genuine notes out of all notes predicted as genuine, which is critical for minimizing False Positives (accepting a fake note). ● Recall (Sensitivity): Measures the proportion of actual genuine notes that were successfully identified by the model, ensuring that valid currency is not falsely rejected",
+    "were successfully identified by the model, ensuring that valid currency is not falsely rejected ● F1-Score: Provides the harmonic mean of Precision and Recall, offering a balanced evaluation metric especially when handling potential class imbalances in the dataset. ● ROC-AUC (Receiver Operating Characteristic - Area Under Curve): Assesses the model's capability to discriminate between the real and fake classes across varying classification thresholds. 8",
+    "to discriminate between the real and fake classes across varying classification thresholds. 8 Expected Outcome: The proposed system will successfully automate the detection of counterfeit currency notes with high classification accuracy and reliability. It will deliver a comparative evaluation report demonstrating which machine learning classifier performs best for currency verification. Ultimately, it will provide a robust, deployable proof-of-concept for real-world financial fraud prevention. 9. References / Dataset Link: 1",
+    "proof-of-concept for real-world financial fraud prevention. 9. References / Dataset Link: 1 Indian Currency Real vs Fake Notes Dataset on Kaggle: https://www.kaggle.com/datasets/preetrank/indian-currency-real-vs-fake-notes-dataset ?resource=download 2. Scikit-Learn Documentation for Supervised Classification Algorithms and Metrics. 3. OpenCV Library Documentation for Image Processing and Feature Extraction. BML Munjal University — School of Engineering & Technology 3",
+    "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System Research Papers S.No. Research Paper Title IEEE Citation Reference 1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy, Indian Currency using \"Identification of Fake Indian Currency using Convolutional Neural Convolutional Neural Network,\" 2022 6th Network International Conference on Computing Methodologies and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. 2 Detection of Fake Indian S. Tarun Kara, S",
+    "and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. 2 Detection of Fake Indian S. Tarun Kara, S Loya, S. S. Raju, N. Vanteru, Currency Using Deep and B. Rajulapati, \"Detection of Fake Indian Convolutional Neural Currency Using Deep Convolutional Neural Network Network,\" 2023 IEEE 3rd Mysore Sub Section International Conference (MysuruCon), IEEE, pp. 1-6, 2023. 3 Indian Banknote S. Mittal and S",
+    "International Conference (MysuruCon), IEEE, pp. 1-6, 2023. 3 Indian Banknote S. Mittal and S Mittal, \"Indian Banknote Recognition using Recognition using Convolutional Neural Convolutional Neural Network,\" IEEE 3rd International Conference Network on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018. 4 Design and S. Murthy, J. Kurumathur, and B. R",
+    "Smart Innovation and Usages (SIU), pp. 1-4, 2018. 4 Design and S. Murthy, J. Kurumathur, and B. R Reddy, Implementation of Paper \"Design and Implementation of Paper Currency Recognition Currency Recognition with Counterfeit with Counterfeit Detection,\" IEEE International Conference on Detection Green Engineering and Technologies (IC-GET), pp. 1-5, 2016. BML Munjal University — School of Engineering & Technology 4 Tables: | S.No. | Research Paper Title | IEEE Citation Reference | | --- | --- | --- | | 1 | Identification of Fake Indian Currency using Convolutional Neural Network | R",
+    "| --- | --- | | 1 | Identification of Fake Indian Currency using Convolutional Neural Network | R Sumalatha, B. J. Reddy, and T. V. R. Reddy, \"Identification of Fake Indian Currency using Convolutional Neural Network,\" 2022 6th International Conference on Computing Methodologies and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. | | 2 | Detection of Fake Indian Currency Using Deep Convolutional Neural Network | S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru, and B",
+    "Using Deep Convolutional Neural Network | S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru, and B Rajulapati, \"Detection of Fake Indian Currency Using Deep Convolutional Neural Network,\" 2023 IEEE 3rd Mysore Sub Section International Conference (MysuruCon), IEEE, pp. 1-6, 2023. | | 3 | Indian Banknote Recognition using Convolutional Neural Network | S. Mittal and S. Mittal, \"Indian Banknote Recognition using Convolutional Neural Network,\" IEEE 3rd International Conference on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018",
+    "International Conference on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018 | | 4 | Design and Implementation of Paper Currency Recognition with Counterfeit Detection | S. Murthy, J. Kurumathur, and B. R. Reddy, \"Design and Implementation of Paper Currency Recognition with Counterfeit Detection,\" IEEE International Conference on Green Engineering and Technologies (IC-GET), pp. 1-5, 2016. |",
+    "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic Fake Indian Currency Recognition of Fake Indian Currency Note,\" Note IEEE International Conference on Electrical Power and Energy Systems (ICEPES), pp. 154-158, 2016. 6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A",
+    "Systems (ICEPES), pp. 154-158, 2016. 6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A Approach for Indian Das, \"Neural Network Approach for Indian Currency Recognition Currency Recognition,\" IEEE Annual India Conference (INDICON), pp. 1-5, 2015. 7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for Indian currency detection fake Indian currency detection,\" Semantic Scholar / Technical Publication Archives, 2021. 8 An Improved ORB Image X. Wang, J. Zou, and D",
+    "Scholar / Technical Publication Archives, 2021. 8 An Improved ORB Image X. Wang, J. Zou, and D Shi, \"An Improved Feature Matching ORB Image Feature Matching Algorithm Algorithm Based on Based on SURF,\" IEEE International SURF Conference on Robotics and Applications (ICRAE), pp. 112-116, 2018. 9 A Tracking Algorithm M. Fanqing and Y. Fucheng, \"A Tracking Based on ORB Algorithm Based on ORB,\" IEEE International Conference on Mechatronic Sciences, Electric Engineering and Computer, pp. 240-244, 2013. 10 Modern to Historic Image H. K. Ali and A",
+    "Electric Engineering and Computer, pp. 240-244, 2013. 10 Modern to Historic Image H. K. Ali and A Whitehead, \"Modern to Matching: ORB/SURF an Historic Image Matching: ORB/SURF an Effective Matching Effective Matching Technique,\" ISCA Technique International Conference on Computer Applications in Industry and Engineering (CATA), pp. 55-60, 2014. BML Munjal University — School of Engineering & Technology 5 Tables: | 5 | Automatic Recognition of Fake Indian Currency Note | S. R. Darade and G. R",
+    "5 Tables: | 5 | Automatic Recognition of Fake Indian Currency Note | S. R. Darade and G. R Gidaveer, \"Automatic Recognition of Fake Indian Currency Note,\" IEEE International Conference on Electrical Power and Energy Systems (ICEPES), pp. 154-158, 2016. | | --- | --- | --- | | 6 | Neural Network Approach for Indian Currency Recognition | J. K. Nayak, C. Majhi, A. Srivastav, and A. Das, \"Neural Network Approach for Indian Currency Recognition,\" IEEE Annual India Conference (INDICON), pp. 1-5, 2015. | | 7 | Feature fusion for fake Indian currency detection | P. Rathee and R",
+    "pp. 1-5, 2015. | | 7 | Feature fusion for fake Indian currency detection | P. Rathee and R Kadian, \"Feature fusion for fake Indian currency detection,\" Semantic Scholar / Technical Publication Archives, 2021. | | 8 | An Improved ORB Image Feature Matching Algorithm Based on SURF | X. Wang, J. Zou, and D. Shi, \"An Improved ORB Image Feature Matching Algorithm Based on SURF,\" IEEE International Conference on Robotics and Applications (ICRAE), pp. 112-116, 2018. | | 9 | A Tracking Algorithm Based on ORB | M. Fanqing and Y",
+    "(ICRAE), pp. 112-116, 2018. | | 9 | A Tracking Algorithm Based on ORB | M. Fanqing and Y Fucheng, \"A Tracking Algorithm Based on ORB,\" IEEE International Conference on Mechatronic Sciences, Electric Engineering and Computer, pp. 240-244, 2013. | | 10 | Modern to Historic Image Matching: ORB/SURF an Effective Matching Technique | H. K. Ali and A. Whitehead, \"Modern to Historic Image Matching: ORB/SURF an Effective Matching Technique,\" ISCA International Conference on Computer Applications in Industry and Engineering (CATA), pp. 55-60, 2014. |"
+  ],
+  "sources": [
+    "sample_ncert_gravitation.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "IoT_Report_Group_3_.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+    "Project_Synopsis__Fake_Currency_Detection_System_1.pdf"
+  ],
+  "metadata": [
+    {
+      "chunk_id": "doc_7148c71d_pdf_1_c0",
+      "doc_id": "doc_7148c71d",
+      "filename": "sample_ncert_gravitation.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "Universal Law of Gravitation: Every object in the universe attracts every other object with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. The formula is F = G * m1 * m2 / r^2, where G is the universal gravitational constant.",
+      "headings": [],
+      "metadata": {
+        "sequence": 0
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_1_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "COMET AIR MOUSE INTERNET OF THINGS PROJECT REPORT Bachelor of Technology In Computer Science and Engineering School of Engineering and Technology Submitted by Medhavi Singh (240534) Parikshit Kumar Jha (240568) Neha Sharma (240551) Lakshy Rathore (240524) Lavitra Joshi(240526) Under the Guidance of Dr. Abhishek Jain",
+      "headings": [
+        "COMET AIR MOUSE",
+        "INTERNET OF THINGS PROJECT REPORT",
+        "In",
+        "Medhavi Singh (240534)",
+        "Parikshit Kumar Jha (240568)"
+      ],
+      "metadata": {
+        "sequence": 0
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_2_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "1. Abstract The report presents an IoT based air mouse system that has been designed for wireless cursor control and scrolling of Bluetooth-enabled computing devices. The air mouse system is built around the ESP32 microcontroller. Uses an MPU-6050 inertial sensor together with four tactile push buttons",
+      "headings": [
+        "1. Abstract"
+      ],
+      "metadata": {
+        "sequence": 1
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_2_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "the ESP32 microcontroller. Uses an MPU-6050 inertial sensor together with four tactile push buttons The MPU-6050 gyroscope is used to capture the rate of the hand about the Z axis and the Y axis; the Z axis rate is mapped to horizontal pointer motion and the Y axis rate is mapped to vertical pointer motion. The push buttons have been used to generate the left click, right click, scroll-up and scroll-down actions. The sensed data is processed by the microcontroller, where a start-up calibration over 300 samples removes the gyroscope offset",
+      "headings": [
+        "1. Abstract"
+      ],
+      "metadata": {
+        "sequence": 2
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_2_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "by the microcontroller, where a start-up calibration over 300 samples removes the gyroscope offset After calibration an exponential smoothing filter removes noise. A deadzone filter suppresses any remaining drift. A fractional remainder accumulator keeps track of sub‑count motion. The processed data is transmitted to the host device as standard Bluetooth Low Energy Human Interface Device (HID) mouse reports at an update rate of 125 Hz",
+      "headings": [
+        "1. Abstract"
+      ],
+      "metadata": {
+        "sequence": 3
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_2_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "Bluetooth Low Energy Human Interface Device (HID) mouse reports at an update rate of 125 Hz The behaviour of the signal-processing chain has been analysed through transfer, step-response, accumulation, sinusoidal-response and timing diagrams generated from the firmware equations. The designed system can be used for presentation control, touch-free pointing and hands-free computer operation. 2",
+      "headings": [
+        "1. Abstract"
+      ],
+      "metadata": {
+        "sequence": 4
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_3_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "2. Introduction 2.1 Background A common method of controlling the cursor on a screen is using a computer mouse. However, due to requirements in the design of a mouse, they can only be used on a flat surface. This presents issues in situations where the user is not sat at a desk, for example teachers presenting to students in a classroom, demonstrations of software over a projector, or controlling a smart display from the opposite end of the room. A solution to this issue is using an air mouse",
+      "headings": [
+        "2. Introduction",
+        "2.1 Background"
+      ],
+      "metadata": {
+        "sequence": 5
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_3_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "a smart display from the opposite end of the room. A solution to this issue is using an air mouse An air mouse is a pointing device that can detect movement in the air from the hand and wrist to move the cursor on screen. Thanks to recent advances in miniaturised microcontrollers and sensors, it is becoming very practical to create an air mouse. Within most motion tracking devices, an Inertial Measurement Unit (IMU) made using Micro Electro Mechanical System (MEMS) components is used in order to detect motion. In particular, the MPU6050 is commonly used in motion tracking applications",
+      "headings": [
+        "2. Introduction",
+        "2.1 Background"
+      ],
+      "metadata": {
+        "sequence": 6
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_3_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "order to detect motion. In particular, the MPU6050 is commonly used in motion tracking applications It contains 3 axis of gyroscope and 3 axis of accelerometers allowing it to accurately detect subtle rotations and tilting of the hand. Coupling this with a modern microcontroller such as the ESP32 allows for all motion processing to occur on the air mouse. To make the air mouse ultra portable, Bluetooth Low Energy (BLE) is implemented in order to allow the air mouse to communicate directly with laptops/tablets/PCs as a wireless mouse",
+      "headings": [
+        "2. Introduction",
+        "2.1 Background"
+      ],
+      "metadata": {
+        "sequence": 7
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_3_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "order to allow the air mouse to communicate directly with laptops/tablets/PCs as a wireless mouse Therefore, no additional dongle or drivers are needed to utilise the device. Processing the motion to allow accurate cursor movement poses challenges. Signal noise, and slight trembling of the hands will occur in the gyroscope measurement, as well as drift within the sensor. This can result in a drifting cursor. To counteract this, many recent air mice in literature have implemented firmware solutions, including auto-zero offset calibration at start-up, low pass filtering and dead zone filtering",
+      "headings": [
+        "2. Introduction",
+        "2.1 Background"
+      ],
+      "metadata": {
+        "sequence": 8
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_3_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "including auto-zero offset calibration at start-up, low pass filtering and dead zone filtering These improvements mean that air mice can provide accurate and comfortable movement in air, and can be used in general computing, presentations and assistive devices for impaired upper limb mobility. 3",
+      "headings": [
+        "2. Introduction",
+        "2.1 Background"
+      ],
+      "metadata": {
+        "sequence": 9
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "2.2 Literature Review Fifteen references were reviewed in order to understand current technology in this area, and determine limitations to current air mice. Key Findings and Reference Authors/Year Focus DOI relevance to project Bias and drift in the stationary sensor and gyroscope will cause Designing a wireless air inaccurate cursor movement. 10.3390/s16 [1] Zhou et al. (2013) mouse using MEMS This informed the need for 101752 sensors. an auto zero offset calibration within this project",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 10
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "MEMS This informed the need for 101752 sensors. an auto zero offset calibration within this project BLE provides very reliable and quick wireless controls Designing a low power –10.1109/CI without requiring an [2] Židek et al. (2013) 3D wireless pointer CA.2013.661 external USB dongle. This using MEMS and BLE. 1686 informed the BLE HID implementation. Angular velocities can be Designing a wearable mapped to screen positions device that tracks accurately. This supports movement using inertial 10.3390/s16 [3] Zhou et al",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 11
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "device that tracks accurately. This supports movement using inertial 10.3390/s16 [3] Zhou et al (2016) mapping Y and Z axis sensors, in order to 101752 gyroscope velocities to control on screen cursor movement within this movement. project. Investigating human When using inertial computer interaction movement for cursor 10.23860/the [4] Forbes (2013) using a combination of movement, and external sis-forbes-ti inertial movement and buttons for clicking, the user mothy-2013 external clicking. finds it much more intuitive",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 12
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "and buttons for clicking, the user mothy-2013 external clicking. finds it much more intuitive Very stable cursors are Designing a multimodal necessary when performing interface for Stroke slow and delicate movement –https://doi.o Survivors with impaired [5] Liang et al. (2026) with the hands. This rg/10.3390/s upper limbs, using an supported the decision to 26175436 IMU based virtual include low pass filtering cursor. and dead zones. 4 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [1] | Zhou et al",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 13
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "| Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [1] | Zhou et al (2013) | Designing a wireless air mouse using MEMS sensors. | Bias and drift in the stationary sensor and gyroscope will cause inaccurate cursor movement. This informed the need for an auto zero offset calibration within this project. | 10.3390/s16 101752 | | [2] | Židek et al. (2013) | Designing a low power 3D wireless pointer using MEMS and BLE. | BLE provides very reliable and quick wireless controls without requiring an external USB dongle. This informed the BLE HID implementation",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 14
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c5",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "controls without requiring an external USB dongle. This informed the BLE HID implementation | –10.1109/CI CA.2013.661 1686 | | [3] | Zhou et al. (2016) | Designing a wearable device that tracks movement using inertial sensors, in order to control on screen movement. | Angular velocities can be mapped to screen positions accurately. This supports mapping Y and Z axis gyroscope velocities to cursor movement within this project. | 10.3390/s16 101752 | | [4] | Forbes (2013) | Investigating human computer interaction using a combination of inertial movement and external clicking",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 15
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c6",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "human computer interaction using a combination of inertial movement and external clicking | When using inertial movement for cursor movement, and external buttons for clicking, the user finds it much more intuitive. | 10.23860/the sis-forbes-ti mothy-2013 | | [5] | Liang et al. (2026) | Designing a multimodal interface for Stroke Survivors with impaired upper limbs, using an IMU based virtual cursor. | Very stable cursors are necessary when performing slow and delicate movement with the hands. This supported the decision to include low pass filtering and dead zones",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 16
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_4_c7",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "movement with the hands. This supported the decision to include low pass filtering and dead zones | –https://doi.o rg/10.3390/s 26175436 |",
+      "headings": [
+        "2.2 Literature Review"
+      ],
+      "metadata": {
+        "sequence": 17
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "Key Findings and Reference Authors/Year Focus DOI relevance to project Data from the MPU6050 must be filtered to allow Implementing an air accurate performance from mouse using an the air mouse. Exponential –10.1504/IJI Prasanth et al. MPU6050 sensor and filtering and a dead zone are [6] STA.2023.13 (2023) Kalman Filtering in implemented within this 0556 order to reduce cursor project to achieve high drifting and shaking. stability with lower computational loads than the Kalman filtering",
+      "headings": [
+        "–10.1504/IJI",
+        "[6] STA.2023.13"
+      ],
+      "metadata": {
+        "sequence": 18
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "high drifting and shaking. stability with lower computational loads than the Kalman filtering Designing an accessible, contact-free mouse for Affordable embedded Individuals Without –10.48550/ar Gunsha et al. hardware can be used to [7] Upper Limbs using an Xiv.2410.04 (2024) allow reliable contact free affordable 016 navigation. microcontroller and inertial sensors. Camera based systems are Using computer vision in highly dependent on lighting –10.1109/IN order to detect hand and unobstructed view. [8] Manavet al",
+      "headings": [
+        "–10.1109/IN"
+      ],
+      "metadata": {
+        "sequence": 19
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "highly dependent on lighting –10.1109/IN order to detect hand and unobstructed view. [8] Manavet al CET51464.2 gestures within a virtual Within this project this 021.9456388 mouse. limitation is eliminated entirely. This supports the device Implementing a device choice within this project, using an MPU6050 in however this project also Prayogi and conjunction with the –10.59934/ja [9] implements fractional Tommy (2025) ESP32 to control cursor iea.v4i3.983 remainder accumulation to movement depending on allow for very slow wrist rotation. movements",
+      "headings": [
+        "–10.1109/IN"
+      ],
+      "metadata": {
+        "sequence": 20
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "remainder accumulation to movement depending on allow for very slow wrist rotation. movements It is possible to instantly Designing a universal connect an air mouse using –10.1109/ICI contact free mouse, using [10] Priya et al. (2025) ESP32 to any OS through IET65921.20 ESP32, MPU6050 and standard Bluetooth HID 25.11379075 BLE HID. protocols. Combining auto-bias Designing a wearable air –https://ijirt. cancellation and a threshold mouse using IMU org/index.ph Shiragave et al",
+      "headings": [
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 21
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "air –https://ijirt. cancellation and a threshold mouse using IMU org/index.ph Shiragave et al filter means that when the [11] sensors, with p/article?ma (2026) user stops moving, the consideration to reducing nuscript=203 cursor will remain perfectly gyroscope drift. 674 still. https://www. irjmets.com/ Testing jitter, It is important to balance upload_newf responsiveness and filtering with reporting rate IRJMETS Case iles/irjmets7 [12] portability in an air of wireless signals in order Study (2026) 1100186374/ mouse device using an to get a smooth and paper_file/irj ESP32 and MPU6050",
+      "headings": [
+        "Study (2026) 1100186374/"
+      ],
+      "metadata": {
+        "sequence": 22
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c5",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "Study (2026) 1100186374/ mouse device using an to get a smooth and paper_file/irj ESP32 and MPU6050 responsive cursor. mets7110018 6374.pdf 5 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [6] | Prasanth et al. (2023) | Implementing an air mouse using an MPU6050 sensor and Kalman Filtering in order to reduce cursor drifting and shaking. | Data from the MPU6050 must be filtered to allow accurate performance from the air mouse",
+      "headings": [
+        "Study (2026) 1100186374/"
+      ],
+      "metadata": {
+        "sequence": 23
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c6",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "shaking. | Data from the MPU6050 must be filtered to allow accurate performance from the air mouse Exponential filtering and a dead zone are implemented within this project to achieve high stability with lower computational loads than the Kalman filtering. | –10.1504/IJI STA.2023.13 0556 | | [7] | Gunsha et al. (2024) | Designing an accessible, contact-free mouse for Individuals Without Upper Limbs using an affordable microcontroller and inertial sensors. | Affordable embedded hardware can be used to allow reliable contact free navigation. | –10.48550/ar Xiv.2410.04 016 | | [8] | Manavet al",
+      "headings": [
+        "–10.1504/IJI"
+      ],
+      "metadata": {
+        "sequence": 24
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c7",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "used to allow reliable contact free navigation. | –10.48550/ar Xiv.2410.04 016 | | [8] | Manavet al | Using computer vision in order to detect hand gestures within a virtual mouse. | Camera based systems are highly dependent on lighting and unobstructed view. Within this project this limitation is eliminated entirely. | –10.1109/IN CET51464.2 021.9456388 | | [9] | Prayogi and Tommy (2025) | Implementing a device using an MPU6050 in conjunction with the ESP32 to control cursor movement depending on wrist rotation",
+      "headings": [
+        "–10.1109/IN"
+      ],
+      "metadata": {
+        "sequence": 25
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c8",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "an MPU6050 in conjunction with the ESP32 to control cursor movement depending on wrist rotation | This supports the device choice within this project, however this project also implements fractional remainder accumulation to allow for very slow movements. | –10.59934/ja iea.v4i3.983 | | [10] | Priya et al. (2025) | Designing a universal contact free mouse, using ESP32, MPU6050 and BLE HID. | It is possible to instantly connect an air mouse using ESP32 to any OS through standard Bluetooth HID protocols. | –10.1109/ICI IET65921.20 25.11379075 | | [11] | Shiragave et al",
+      "headings": [
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 26
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c9",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "standard Bluetooth HID protocols. | –10.1109/ICI IET65921.20 25.11379075 | | [11] | Shiragave et al (2026) | Designing a wearable air mouse using IMU sensors, with consideration to reducing gyroscope drift. | Combining auto-bias cancellation and a threshold filter means that when the user stops moving, the cursor will remain perfectly still. | –https://ijirt. org/index.ph p/article?ma nuscript=203 674 | | [12] | IRJMETS Case Study (2026) | Testing jitter, responsiveness and portability in an air mouse device using an ESP32 and MPU6050",
+      "headings": [
+        "–10.1504/IJI",
+        "[6] STA.2023.13",
+        "–10.1109/IN",
+        "BLE HID.",
+        "Study (2026) 1100186374/"
+      ],
+      "metadata": {
+        "sequence": 27
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_5_c10",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "| Testing jitter, responsiveness and portability in an air mouse device using an ESP32 and MPU6050 | It is important to balance filtering with reporting rate of wireless signals in order to get a smooth and responsive cursor. | https://www. irjmets.com/ upload_newf iles/irjmets7 1100186374/ paper_file/irj mets7110018 6374.pdf |",
+      "headings": [
+        "–10.1504/IJI",
+        "[6] STA.2023.13",
+        "–10.1109/IN",
+        "BLE HID.",
+        "Study (2026) 1100186374/"
+      ],
+      "metadata": {
+        "sequence": 28
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_6_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 6",
+      "page_or_slide_num": 6,
+      "text": "Key Findings and Reference Authors/Year Focus DOI relevance to project Structured filtering is Researching multi stage extremely useful within air filtering and motion mouse devices. Within this –https://zeno Mohanadevi et al. [13] classification in an air project, deterministic do.org/recor (2026) mouse device using an filtering is performed on ds/18720592 ESP32. device to avoid additional delays",
+      "headings": [
+        "Arduino Leonardo.",
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 29
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_6_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 6",
+      "page_or_slide_num": 6,
+      "text": "device using an filtering is performed on ds/18720592 ESP32. device to avoid additional delays In order for air mice to be Designing an air mouse effective for presentations, it using MEMS sensors is important to have smooth https://doi.or Shirisha et al. [14] and ESP32 for cursor movement, clicking g/10.69996/ij (2026) presentation and remote and scrolling. This inspired ari.2026002 PC control applications. implementation of 4 buttons on the device. Reliable mouse emulation Implementing an air was achieved. However, the –https://ijcrt",
+      "headings": [
+        "Arduino Leonardo.",
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 30
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_6_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 6",
+      "page_or_slide_num": 6,
+      "text": "the device. Reliable mouse emulation Implementing an air was achieved. However, the –https://ijcrt mouse using inertial requirement of a physical org/fulltext.p [15] Dalvi et al. (2026) sensors and a wired USB USB cable inspired the hp?paper=IJ HID protocol using an decision to use a wireless CRT2604456 Arduino Leonardo. BLE HID. 6 Tables: | Reference | Authors/Year | Focus | Key Findings and relevance to project | DOI | | --- | --- | --- | --- | --- | | [13] | Mohanadevi et al. (2026) | Researching multi stage filtering and motion classification in an air mouse device using an ESP32",
+      "headings": [
+        "Arduino Leonardo.",
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 31
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_6_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 6",
+      "page_or_slide_num": 6,
+      "text": "| Researching multi stage filtering and motion classification in an air mouse device using an ESP32 | Structured filtering is extremely useful within air mouse devices. Within this project, deterministic filtering is performed on device to avoid additional delays. | –https://zeno do.org/recor ds/18720592 | | [14] | Shirisha et al. (2026) | Designing an air mouse using MEMS sensors and ESP32 for presentation and remote PC control applications. | In order for air mice to be effective for presentations, it is important to have smooth cursor movement, clicking and scrolling",
+      "headings": [
+        "Arduino Leonardo.",
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 32
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_6_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 6",
+      "page_or_slide_num": 6,
+      "text": "effective for presentations, it is important to have smooth cursor movement, clicking and scrolling This inspired implementation of 4 buttons on the device. | https://doi.or g/10.69996/ij ari.2026002 | | [15] | Dalvi et al. (2026) | Implementing an air mouse using inertial sensors and a wired USB HID protocol using an Arduino Leonardo. | Reliable mouse emulation was achieved. However, the requirement of a physical USB cable inspired the decision to use a wireless BLE HID. | –https://ijcrt. org/fulltext.p hp?paper=IJ CRT2604456 |",
+      "headings": [
+        "Arduino Leonardo.",
+        "BLE HID."
+      ],
+      "metadata": {
+        "sequence": 33
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_7_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 7",
+      "page_or_slide_num": 7,
+      "text": "2.3 Gaps in Research and Proposed Work From researching existing studies, 5 limitations can be identified in current air mouse designs. Firstly, budget friendly gyroscopes have inherent bias and drift issues. This means that if the user holds their hand in a stationary position, the cursor may continue to drift across the screen. Secondly, the slight noise in signals and small hand tremor can cause jitter in the cursor, making it very difficult to accurately click on small objects",
+      "headings": [
+        "2.3 Gaps in Research and Proposed Work"
+      ],
+      "metadata": {
+        "sequence": 34
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_7_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 7",
+      "page_or_slide_num": 7,
+      "text": "can cause jitter in the cursor, making it very difficult to accurately click on small objects Thirdly, many existing prototypes require a cable to be connected to the PC, or a dongle, meaning that portability is reduced. Fourthly, strong filtering can cause a lack of responsiveness in the cursor. If the user performs very slow movements, this may not be picked up by the air mouse. Lastly, many simple air mouse designs do not have features such as accurate clicking and smooth scrolling. In order to overcome these issues, COMET AIR MOUSE was designed and built",
+      "headings": [
+        "2.3 Gaps in Research and Proposed Work"
+      ],
+      "metadata": {
+        "sequence": 35
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_7_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 7",
+      "page_or_slide_num": 7,
+      "text": "and smooth scrolling. In order to overcome these issues, COMET AIR MOUSE was designed and built It uses an ESP32-C3 microcontroller in addition to an MPU6050 6 axis sensor. To overcome the drifting issue, when the device is turned on an auto calibration occurs to determine and remove the stationary offset in the gyroscope. During operation, exponential filtering and a calibrated dead zone are applied to remove small noise and hand tremor. To overcome the issue of missing slow movements, a fractional remainder accumulator is included",
+      "headings": [
+        "2.3 Gaps in Research and Proposed Work"
+      ],
+      "metadata": {
+        "sequence": 36
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_7_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 7",
+      "page_or_slide_num": 7,
+      "text": "To overcome the issue of missing slow movements, a fractional remainder accumulator is included This stores sub-pixel movements between loop iterations until a full pixel movement of the cursor is triggered. The ESP32-C3 sends data over a BLE Human Interface Device (HID) connection. This allows COMET AIR MOUSE to be instantly recognised as a standard Wireless Mouse by any PC/laptop, without the need for additional dongles",
+      "headings": [
+        "2.3 Gaps in Research and Proposed Work"
+      ],
+      "metadata": {
+        "sequence": 37
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_7_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 7",
+      "page_or_slide_num": 7,
+      "text": "recognised as a standard Wireless Mouse by any PC/laptop, without the need for additional dongles Including physical buttons to allow for debounced left/right clicking, and continuous scrolling, means that COMET AIR MOUSE is very compact, quick, and can be used as a contact free pointing device in real world situations. 7",
+      "headings": [
+        "2.3 Gaps in Research and Proposed Work"
+      ],
+      "metadata": {
+        "sequence": 38
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_8_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 8",
+      "page_or_slide_num": 8,
+      "text": "3. Implementation Methodology 3.1 Block Diagram The Air Mouse is made up of several components as shown in fig. 1: MPU-6050 Sensor, 4 Push Buttons, ESP32 DevKit, USB Type C connection and Host Device. Fig. 1. Block diagram of the overall architecture of the Air Mouse.. MPU-6050 This inertial measurement unit contains both a three axis gyro and three axis accelerometer. It has been connected to the ESP32 via I²C",
+      "headings": [
+        "3. Implementation Methodology",
+        "3.1 Block Diagram",
+        "MPU-6050",
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 39
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_8_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 8",
+      "page_or_slide_num": 8,
+      "text": "both a three axis gyro and three axis accelerometer. It has been connected to the ESP32 via I²C The Y and Z axes of the gyroscope have been used to track the position of the users hand to control the mouse. Push Buttons There are four push buttons connected to the ESP32. They perform different functions to allow basic mouse functionality. Left click, right click, scroll up (page up) and scroll down (page down). This makes it easy to perform mouse actions. ESP32 DevKit The ESP32 serves as the central controller for the system. It runs all the firmware",
+      "headings": [
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 40
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_8_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 8",
+      "page_or_slide_num": 8,
+      "text": "ESP32 DevKit The ESP32 serves as the central controller for the system. It runs all the firmware Data from the sensors is read and processed to allow the movement of the mouse pointer in response to hand movement. Various methods such as offsets removal, smoothing, scaling, dead zone and remainder accumulations were used to improve stability and accuracy of the pointer. The 8",
+      "headings": [
+        "3. Implementation Methodology",
+        "3.1 Block Diagram",
+        "MPU-6050",
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 41
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_9_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 9",
+      "page_or_slide_num": 9,
+      "text": "state of the buttons are checked, with debouncing to reduce accidental double clicks. The commands are then transmitted via Bluetooth Low Energy. BLE HID Mouse Using the library ‘HijelHID_BLEMouse’, the ESP32 can be used as a Bluetooth mouse. The device name was set as COMET AIRMOUSE and the manufacturer name as COMET. It updates at a rate of 125Hz. The battery level is set to a constant value of 100%",
+      "headings": [],
+      "metadata": {
+        "sequence": 42
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_9_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 9",
+      "page_or_slide_num": 9,
+      "text": "name as COMET. It updates at a rate of 125Hz. The battery level is set to a constant value of 100% Type C USB Port The Type C USB port allows for powering of the board, uploading firmware and serial communication. From this, we were able to view the status of the system, and debug our code on the Serial Monitor. Baud rate was 115200. Host device The host device can be a computer or a phone with support for Bluetooth Low Energy",
+      "headings": [],
+      "metadata": {
+        "sequence": 43
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_9_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 9",
+      "page_or_slide_num": 9,
+      "text": "Host device The host device can be a computer or a phone with support for Bluetooth Low Energy It receives commands from the ESP32 and performs the desired actions, meaning the cursor moves, or clicks/scrolls depending on how the user moves their hand and presses the buttons. 9",
+      "headings": [],
+      "metadata": {
+        "sequence": 44
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_10_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 10",
+      "page_or_slide_num": 10,
+      "text": "3.2 Circuit Diagram The circuit diagram of the Air Mouse is shown in Fig. 2, and the pin connections used in the firmware are listed in Table 1. Fig. 2. Circuit diagram of the Air Mouse (connections as defined in the firmware). Table 1",
+      "headings": [
+        "3.2 Circuit Diagram",
+        "ON"
+      ],
+      "metadata": {
+        "sequence": 45
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_10_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 10",
+      "page_or_slide_num": 10,
+      "text": "Table 1. Fig. 2. Circuit diagram of the Air Mouse (connections as defined in the firmware). Table 1 Pin connections of the Air Mouse Component / pin ESP32 pin Firmware definition Function MPU-6050 SDA GPIO21 SDA_PIN I²C data line MPU-6050 SCL GPIO22 SCL_PIN I²C clock line (400 kHz) Supply pin of the MPU-6050 VCC – Power supply of the sensor board MPU-6050 GND GND – Common ground Push button 1 GPIO26 LEFT_BUTTON Left click Push button 2 GPIO27 RIGHT_BUTTON Right click Push button 3 GPIO14 PAGE_UP_BUTTON Scroll up PAGE_DOWN_BUTT Push button 4 GPIO12 Scroll down ON 10 Tables: | Component / pin |",
+      "headings": [
+        "PAGE_DOWN_BUTT",
+        "ON"
+      ],
+      "metadata": {
+        "sequence": 46
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_10_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 10",
+      "page_or_slide_num": 10,
+      "text": "Scroll up PAGE_DOWN_BUTT Push button 4 GPIO12 Scroll down ON 10 Tables: | Component / pin | ESP32 pin | Firmware definition | Function | | --- | --- | --- | --- | | MPU-6050 SDA | GPIO21 | SDA_PIN | I²C data line | | MPU-6050 SCL | GPIO22 | SCL_PIN | I²C clock line (400 kHz) | | MPU-6050 VCC | Supply pin of the board | – | Power supply of the sensor | | MPU-6050 GND | GND | – | Common ground | | Push button 1 | GPIO26 | LEFT_BUTTON | Left click | | Push button 2 | GPIO27 | RIGHT_BUTTON | Right click | | Push button 3 | GPIO14 | PAGE_UP_BUTTON | Scroll up | | Push button 4 | GPIO12 |",
+      "headings": [
+        "PAGE_DOWN_BUTT",
+        "ON"
+      ],
+      "metadata": {
+        "sequence": 47
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_10_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 10",
+      "page_or_slide_num": 10,
+      "text": "| Right click | | Push button 3 | GPIO14 | PAGE_UP_BUTTON | Scroll up | | Push button 4 | GPIO12 | PAGE_DOWN_BUTT ON | Scroll down |",
+      "headings": [
+        "PAGE_DOWN_BUTT",
+        "ON"
+      ],
+      "metadata": {
+        "sequence": 48
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_11_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 11",
+      "page_or_slide_num": 11,
+      "text": "AD0, INT, XDA and XCL pins are not used in this project. The other side of the buttons are connected to GND. As the ESP32 pins are being used in INPUT_PULLUP mode, a LOW value is read on that pin when the button is pressed. Working of the Components ESP32 Dev Kit The ESP32 microcontroller connects all parts of this design. It communicates with the MPU-6050 over I² C using pins 21 and 22. The 4 push buttons are connected to pins 26, 27, 14 and 12 respectively",
+      "headings": [
+        "MPU-6050",
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 49
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_11_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 11",
+      "page_or_slide_num": 11,
+      "text": "I² C using pins 21 and 22. The 4 push buttons are connected to pins 26, 27, 14 and 12 respectively The readings from sensors are taken and the presses from the buttons are detected. Commands appropriate for the mouse are then sent via BLE. Status information and debugging can be seen via the serial communication, with a baud rate of 115200. MPU-6050 The angular motion of the device is measured by this gyroscope. As the user moves their wrist, this angular movement will be detected. The detection of movement will be sent to the ESP32",
+      "headings": [
+        "MPU-6050",
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 50
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_11_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 11",
+      "page_or_slide_num": 11,
+      "text": "wrist, this angular movement will be detected. The detection of movement will be sent to the ESP32 The rotation about the z-axis is related to lateral movement of the mouse cursor, whilst y axis movement relates to vertical movement. During every loop in the main function of the program, readings are taken from this sensor. Push Buttons Each push button is a normally open switch. They connect between a pin on the ESP32 and ground. Pressing the button will cause the voltage of that pin to go low, meaning it has been detected by the ESP32",
+      "headings": [
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 51
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_11_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 11",
+      "page_or_slide_num": 11,
+      "text": "the button will cause the voltage of that pin to go low, meaning it has been detected by the ESP32 The left and right buttons produce one click per valid press. The page up and page down buttons produce continuous scrolling as long as the button is held down. Overall Working of the Prototype Upon turning the device on, the ESP32 initialises serial, I²C and the MPU-6050 sensor. To calibrate the gyroscopes, and to reduce unwanted movement of the cursor, the device should be held still and 300 samples taken",
+      "headings": [
+        "MPU-6050"
+      ],
+      "metadata": {
+        "sequence": 52
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_11_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 11",
+      "page_or_slide_num": 11,
+      "text": "to reduce unwanted movement of the cursor, the device should be held still and 300 samples taken Once calibration has been performed, the push buttons are set up and the BLE HID service is started. The device is now waiting for the computer/smartphone to connect via Bluetooth. 11",
+      "headings": [
+        "Push Buttons"
+      ],
+      "metadata": {
+        "sequence": 53
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_12_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 12",
+      "page_or_slide_num": 12,
+      "text": "Once connected, the gyroscope data is continuously read by the ESP32 within the main loop. The calibration offset values are subtracted from the readings and the values are smoothed and scaled to allow hand movement to translate to cursor movement. The dead zone allows very small amounts of undesired movement to be ignored. If fractional values are obtained, they are added together to allow smooth and accurate pointer movement",
+      "headings": [
+        "3.3 Photograph of the Hardware Prototype"
+      ],
+      "metadata": {
+        "sequence": 54
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_12_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 12",
+      "page_or_slide_num": 12,
+      "text": "values are obtained, they are added together to allow smooth and accurate pointer movement Once integer values have been obtained from the movements, these are then sent via Bluetooth to the connected device. While running, the push buttons are also monitored continuously. Corresponding commands are sent to simulate left click, right click, scroll up and scroll down. If the Bluetooth connection is lost, the filter and accumulated movement values are reset to 0, and no pointer data is sent until reconnection",
+      "headings": [
+        "3.3 Photograph of the Hardware Prototype"
+      ],
+      "metadata": {
+        "sequence": 55
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_12_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 12",
+      "page_or_slide_num": 12,
+      "text": "and accumulated movement values are reset to 0, and no pointer data is sent until reconnection 3.3 Photograph of the Hardware Prototype In Figures 3 to 5, we can see the hardware set up. The circuit has been implemented onto a green prototyping board, containing row and column numbers. In the middle of the board, the ESP32 DevKit is placed. This contains the ESP-32 microcontroller, and a USB Type-C plug. In the top left corner of the board there are four tactile switches. Three tactile switches are placed next to each other, and the fourth placed directly beneath them",
+      "headings": [
+        "3.3 Photograph of the Hardware Prototype"
+      ],
+      "metadata": {
+        "sequence": 56
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_12_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 12",
+      "page_or_slide_num": 12,
+      "text": "Three tactile switches are placed next to each other, and the fourth placed directly beneath them There is also an MPU-6050 sensor module (HW-123E) placed near the bottom left corner of the board. From Figure 3 and 5, it can be seen that the 8 connections from the sensor, (VCC, GND, SCL, SDA, XDA, XCL, AD0, INT), have been soldered into the prototyping board. Fig. 3. Front view of the Air Mouse prototype. 12",
+      "headings": [
+        "3.3 Photograph of the Hardware Prototype"
+      ],
+      "metadata": {
+        "sequence": 57
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_13_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 13",
+      "page_or_slide_num": 13,
+      "text": "Fig. 4. Rear (soldered) side of the prototype showing the point-to-point wiring. Fig. 5. Close-up of the MPU-6050 breakout and its pin labels. Figure 4 shows how the connections are made from the ESP32 pins, buttons and MPU-6050 header. The connections were made by soldering red insulated wires onto the pads. The prototype was powered from the USB Type-C port of the ESP32 Devkit. 3.4 Work Procedure 3.4.1 Flowchart The working procedure of the firmware is shown as a flowchart in Fig. 6",
+      "headings": [
+        "3.4 Work Procedure",
+        "3.4.1 Flowchart"
+      ],
+      "metadata": {
+        "sequence": 58
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_13_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 13",
+      "page_or_slide_num": 13,
+      "text": "Procedure 3.4.1 Flowchart The working procedure of the firmware is shown as a flowchart in Fig. 6 The set-up part is executed once after power-up, and the loop part is executed repeatedly. 13",
+      "headings": [
+        "3.4.1 Flowchart"
+      ],
+      "metadata": {
+        "sequence": 59
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_14_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 14",
+      "page_or_slide_num": 14,
+      "text": "Fig. 6. Flowchart of the Air Mouse firmware. Serial communication is set up and I²C is initiated on pins 21 and 22 with a frequency of 400kHz. Next, the MPU-6050 is initialised. Noise in measurements from the sensors can be minimised by taking 300 measurements from the z-axis and y-axis gyroscopes and calculating the mean. This gives offset values. The 4 buttons are then set up with internal pull up resistors. Finally the BLE HID mouse is setup with an update rate of 125Hz",
+      "headings": [
+        "Main Loop",
+        "3.4.2 Algorithm"
+      ],
+      "metadata": {
+        "sequence": 60
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_14_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 14",
+      "page_or_slide_num": 14,
+      "text": "up with internal pull up resistors. Finally the BLE HID mouse is setup with an update rate of 125Hz Main Loop The sensor data and button presses are updated. If there is no connection with the host device then the filter and remainder values are set to zero. The program then pauses for 5ms. If there is a connection with the host device then the gyro data is processed, cursor movement calculated, and movement commands transmitted via BLE. At the end of each loop iteration, the program pauses for 5ms",
+      "headings": [
+        "Main Loop"
+      ],
+      "metadata": {
+        "sequence": 61
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_14_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 14",
+      "page_or_slide_num": 14,
+      "text": "commands transmitted via BLE. At the end of each loop iteration, the program pauses for 5ms 3.4.2 Algorithm Serial (115200), I²C bus (SDA pin: GPIO21, SCL pin: GPIO22) and the MPU-6050 sensor are initialised. 1. Device is held still, and 300 samples of gyroscope data are taken. The mean Z and Y values are determined and stored as offset values (Zoff, Yoff). 14",
+      "headings": [
+        "3.4.2 Algorithm"
+      ],
+      "metadata": {
+        "sequence": 62
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_15_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 15",
+      "page_or_slide_num": 15,
+      "text": "2. Set the 4 push-buttons as INPUT_PULLUP. Initialise and begin BLE HID mouse with frequency 125Hz, and battery level 100%. Within the main loop: 1. Update the MPU-6050. Check the push buttons (3.4.4). Check if device is paired via Bluetooth, and if there has been a change to the connection status, this should be printed to the Serial Monitor. 2. If the host device is disconnected, set the filter and remainder values (fx, fy, rx, ry) to 0. Delay for 5ms. Continue to next iteration",
+      "headings": [
+        "3.4.3 Signal Processing",
+        "Calibrating Offsets"
+      ],
+      "metadata": {
+        "sequence": 63
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_15_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 15",
+      "page_or_slide_num": 15,
+      "text": "the filter and remainder values (fx, fy, rx, ry) to 0. Delay for 5ms. Continue to next iteration If the host device is connected: 1. Calculate the angular velocity values (gx, gy), adjusted for offset, from the Z and Y axis gyroscope values. 2. Apply exponential filter to adjusted angular velocity values. Multiply by sensitivity to give movement on the pointer (mx, my). 3. Apply dead-zone so that very small movements do not count. If the movement is less than the dead-zone value, the movement and the associated filter value should be set to 0. 4",
+      "headings": [
+        "3.4.3 Signal Processing",
+        "Calibrating Offsets"
+      ],
+      "metadata": {
+        "sequence": 64
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_15_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 15",
+      "page_or_slide_num": 15,
+      "text": "less than the dead-zone value, the movement and the associated filter value should be set to 0. 4 Add these movement values to their respective remainder values. Take the integer values of the remainders as the displacement of the pointer. Subtract this integer from the remainder. Limit the displacement values between -127 and +127. 5. If there is any displacement, send a movement command with move(x,y) through the BLE HID stack. Delay for 5ms. Repeat from step 4. 3.4.3 Signal Processing Calibrating Offsets The device is held still whilst samples are taken",
+      "headings": [
+        "3.4.3 Signal Processing",
+        "Calibrating Offsets"
+      ],
+      "metadata": {
+        "sequence": 65
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_15_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 15",
+      "page_or_slide_num": 15,
+      "text": "4. 3.4.3 Signal Processing Calibrating Offsets The device is held still whilst samples are taken 300 samples were taken and then averaged. This provides an offset value for each axis and reduces any undesired movement of the cursor due to small errors in the data. The offset value for each axis can be calculated using: Z off = 1/N Σ(gz i) Y off= 1/N Σ(gy i) (1) 15",
+      "headings": [
+        "3.4.3 Signal Processing",
+        "Calibrating Offsets"
+      ],
+      "metadata": {
+        "sequence": 66
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_16_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 16",
+      "page_or_slide_num": 16,
+      "text": "Axis Mapping To change the gyroscope signal to represent motion along the X-axis, the signals for the Z-axis had to be inverted. The signals for the Y-axis were used directly to represent vertical motion. See figure 7. Fig. 7. Mapping of the gyroscope axes to the pointer axes",
+      "headings": [
+        "Axis Mapping"
+      ],
+      "metadata": {
+        "sequence": 67
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_16_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 16",
+      "page_or_slide_num": 16,
+      "text": "represent vertical motion. See figure 7. Fig. 7. Mapping of the gyroscope axes to the pointer axes g [n] = −gz[n] + Z , g [n] = gy[n] − Y (2) x off y off Smoothing :To smooth the data from each axis, a first order exponential filter is used, with α = 0.70 Sensitivity and Dead Zone A sensitivity factor (S) is applied to this smoothed value to obtain pointer displacement. In this case, S = 0.18. Displacement can be given by (m[n] = S \\cdot f[n]). A dead zone is also applied to the system so very small displacements do not cause unintended cursor movement",
+      "headings": [
+        "Axis Mapping"
+      ],
+      "metadata": {
+        "sequence": 68
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_16_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 16",
+      "page_or_slide_num": 16,
+      "text": "is also applied to the system so very small displacements do not cause unintended cursor movement In this design, a dead zone was applied with D=0.35. If the displacement is less than this value, the displacement and filter state are set to 0. Using these values, a minimum angular velocity of approximately 1.94°/s is required to obtain displacement. Fractional accumulation Sometimes the displacement is less than 1 cursor unit movement. To account for this, the displacement is accumulated in an accumulating remainder variable",
+      "headings": [
+        "Axis Mapping"
+      ],
+      "metadata": {
+        "sequence": 69
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_16_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 16",
+      "page_or_slide_num": 16,
+      "text": "To account for this, the displacement is accumulated in an accumulating remainder variable The remainder variable is updated by adding the new displacement to it (r[n] = r[n-1] + m[n]). An integer value is then obtained from this variable (k[n] = \\text{int}(r[n])) and sent to the host device. The remainder variable is then updated to contain only the fractional values. The displacement is limited to between -127 and +127. This means that even very small hand movements will eventually produce pointer displacement, once enough fractional values have been accumulated. 16",
+      "headings": [
+        "Axis Mapping"
+      ],
+      "metadata": {
+        "sequence": 70
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_17_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 17",
+      "page_or_slide_num": 17,
+      "text": "3.4.4 Button Handling Left and right mouse button presses are detected using edge detection. In order to prevent accidental multiple presses due to button bounce, minimum debounce time of 25ms must be met. If a left/right button press has been made (signal LOW) and a connection exists with the host, a left/right mouse click command will be sent with duration 20. Up and Down scroll buttons are continuously monitored",
+      "headings": [
+        "3.4.4 Button Handling"
+      ],
+      "metadata": {
+        "sequence": 71
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_17_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 17",
+      "page_or_slide_num": 17,
+      "text": "click command will be sent with duration 20. Up and Down scroll buttons are continuously monitored While one of these buttons is held down and a connection exists with the host, scroll up/down commands will be sent at regular intervals. The same timer is used for both scroll directions meaning that scroll steps occur at 120ms intervals. 3.4.5 Connection Management and Diagnostics The ESP32 is continuously monitoring its connection status using the BLE library. If there is a change in connection status, appropriate messages are shown in the Serial Monitor",
+      "headings": [
+        "3.4.5 Connection Management and Diagnostics"
+      ],
+      "metadata": {
+        "sequence": 72
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_17_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 17",
+      "page_or_slide_num": 17,
+      "text": "If there is a change in connection status, appropriate messages are shown in the Serial Monitor When a host device connects, the message \"BLE CONNECTED / PAIRED!\" is shown. If a device disconnects, the message \"BLE DISCONNECTED\" is shown. The logging level has been set to verbose in order to give more feedback during testing. Only mouse clicks and scrolling occur if a host device is in connection with the device. 3.5 Firmware Parameters and Software Environment Several parameters have been defined within the firmware",
+      "headings": [
+        "3.5 Firmware Parameters and Software Environment"
+      ],
+      "metadata": {
+        "sequence": 73
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_17_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 17",
+      "page_or_slide_num": 17,
+      "text": "Parameters and Software Environment Several parameters have been defined within the firmware These define how sensing is done, the sensitivity of the pointing, filtering of motion, and button responsiveness, as well as BLE communication. These parameters have been defined to allow for smooth pointing and accurate buttons. All main parameters in the firmware can be seen in table 2. The code was written for ESP32, using Arduino",
+      "headings": [
+        "3.4.4 Button Handling",
+        "3.4.5 Connection Management and Diagnostics",
+        "3.5 Firmware Parameters and Software Environment"
+      ],
+      "metadata": {
+        "sequence": 74
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_17_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 17",
+      "page_or_slide_num": 17,
+      "text": "parameters in the firmware can be seen in table 2. The code was written for ESP32, using Arduino This code includes the Wire library for I²C communication, the MPU6050_tockn library to read data from the gyroscope, and the HijelHID_BLEMouse library to allow BLE connection to emulate a mouse. 17",
+      "headings": [
+        "3.4.4 Button Handling",
+        "3.4.5 Connection Management and Diagnostics",
+        "3.5 Firmware Parameters and Software Environment"
+      ],
+      "metadata": {
+        "sequence": 75
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "Table 2",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 76
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "Parameters used in the firmware Parameter Value Role Smoothing factor of the exponential filter",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 77
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "the filter gain smoothing (α) 0.70 is 1 − α = 0.30 sensitivity (S) 0.18 Pointer counts per °/s of filtered rate",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 78
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "smoothing (α) 0.70 is 1 − α = 0.30 sensitivity (S) 0.18 Pointer counts per °/s of filtered rate per iteration Movement magnitude below which the movement and deadzone (D) 0.35 filter state are zeroed Calibration samples 300 (3 ms apart) Samples averaged to obtain the Z and Y offsets I²C clock 400 kHz Speed of communication with the MPU-6050 Loop delay 5 ms Delay at the end of every iteration Output limit ±127 Range of each displacement value sent per report Minimum interval between accepted level changes of debounceDelay 25 ms left/right buttons Click argument 20 Argument passed to the",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 79
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c4",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "level changes of debounceDelay 25 ms left/right buttons Click argument 20 Argument passed to the click function scrollDelay 120 ms Minimum interval between scroll steps BLE update rate 125 Hz Update rate configured for the HID mouse Serial baud rate 115200 Diagnostic output 18 Tables: | Parameter | Value | Role | | --- | --- | --- | | smoothing (α) | 0.70 | Smoothing factor of the exponential filter",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 80
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c5",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "| Role | | --- | --- | --- | | smoothing (α) | 0.70 | Smoothing factor of the exponential filter the filter gain is 1 − α = 0.30 | | sensitivity (S) | 0.18 | Pointer counts per °/s of filtered rate",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 81
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c6",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "filter gain is 1 − α = 0.30 | | sensitivity (S) | 0.18 | Pointer counts per °/s of filtered rate per iteration | | deadzone (D) | 0.35 | Movement magnitude below which the movement and filter state are zeroed | | Calibration samples | 300 (3 ms apart) | Samples averaged to obtain the Z and Y offsets | | I²C clock | 400 kHz | Speed of communication with the MPU-6050 | | Loop delay | 5 ms | Delay at the end of every iteration | | Output limit | ±127 | Range of each displacement value sent per report | | debounceDelay | 25 ms | Minimum interval between accepted level changes of left/right",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 82
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_18_c7",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 18",
+      "page_or_slide_num": 18,
+      "text": "report | | debounceDelay | 25 ms | Minimum interval between accepted level changes of left/right buttons | | Click argument | 20 | Argument passed to the click function | | scrollDelay | 120 ms | Minimum interval between scroll steps | | BLE update rate | 125 Hz | Update rate configured for the HID mouse | | Serial baud rate | 115200 | Diagnostic output |",
+      "headings": [
+        "Parameter Value Role"
+      ],
+      "metadata": {
+        "sequence": 83
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_19_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 19",
+      "page_or_slide_num": 19,
+      "text": "4 Results and Discussion Figure 8 through 11 illustrates behavior predicted using firmware equations; actual hardware measurement is not required. Mouse count is a unit of relative movement, not necessarily one screen pixel. 4.1 Steady-State Pointer Response Beyond the dead zone but below saturation, a constant angular velocity requires 0.18 counts for each °/s. Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion",
+      "headings": [
+        "4 Results and Discussion",
+        "4.1 Steady-State Pointer Response"
+      ],
+      "metadata": {
+        "sequence": 84
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_19_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 19",
+      "page_or_slide_num": 19,
+      "text": "for each °/s. Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion The modeled output saturates at 127 counts around 706°/s. Figure 8. Modeled steady-state response near the deadzone and across the output limits. 19 Tables: | Figure 8 through 11 illustrates behavior predicted using firmware equations; actual hardware | | --- | | measurement is not required. Mouse count is a unit of relative movement, not necessarily one | | screen pixel. | | Beyond the dead zone but below saturation, a constant angular velocity requires 0.18 counts for each | | --- | | °/s",
+      "headings": [
+        "4 Results and Discussion",
+        "4.1 Steady-State Pointer Response"
+      ],
+      "metadata": {
+        "sequence": 85
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_19_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 19",
+      "page_or_slide_num": 19,
+      "text": "but below saturation, a constant angular velocity requires 0.18 counts for each | | --- | | °/s Velocities of 10, 50, and 100°/s need 1.8, 9, and 18 counts before integer conversion. The modeled | | output saturates at 127 counts around 706°/s. |",
+      "headings": [
+        "4 Results and Discussion",
+        "4.1 Steady-State Pointer Response"
+      ],
+      "metadata": {
+        "sequence": 86
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_20_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 20",
+      "page_or_slide_num": 20,
+      "text": "4.2 Step Response and Motion Thresholds At 100°/s, 5, 9, 12, 14 and 15 counts are counted in the initial iterations, before 18 counts are reached. However, due to no dead zone reset in the filter, 92% of the final value is reached after 7 iterations. To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s. At an input of 5°/s, motion won’t be triggered, however at 7°/s, it will be. If motion is triggered, the threshold is 0.35/0.18= 1.94°/s of filtered velocity",
+      "headings": [
+        "4.2 Step Response and Motion Thresholds"
+      ],
+      "metadata": {
+        "sequence": 87
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_20_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 20",
+      "page_or_slide_num": 20,
+      "text": "7°/s, it will be. If motion is triggered, the threshold is 0.35/0.18= 1.94°/s of filtered velocity Figure 9. Modeled integer output and filter state for sudden changes in angular velocity. 20 Tables: | At 100°/s, 5, 9, 12, 14 and 15 counts are counted in the initial iterations, before 18 counts are | | --- | | reached. However, due to no dead zone reset in the filter, 92% of the final value is reached | | after 7 iterations. | | To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s",
+      "headings": [
+        "4.2 Step Response and Motion Thresholds"
+      ],
+      "metadata": {
+        "sequence": 88
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_20_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 20",
+      "page_or_slide_num": 20,
+      "text": "| | To get to 0.35, with velocity starting at 0, the input should be 0.35/(0.180.30)= 6.48°/s At an | | input of 5°/s, motion won’t be triggered, however at 7°/s, it will be. If motion is triggered, the | | threshold is 0.35/0.18= 1.94°/s of filtered velocity. | | Figure 9. Modeled integer output and filter state for sudden changes in angular velocity. |",
+      "headings": [
+        "4.2 Step Response and Motion Thresholds"
+      ],
+      "metadata": {
+        "sequence": 89
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_21_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 21",
+      "page_or_slide_num": 21,
+      "text": "4.3 Fractional Movement Accumulation An ongoing request of 0.4 counts per iteration will yield no motion if the request is truncated each time on its own. However, with accumulation, the firmware will distribute integer counts per subsequent iteration and yield almost the requested amount of motion. For instance, 40 iterations will generate 16 counts of motion in either direction. Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per iteration",
+      "headings": [
+        "4.3 Fractional Movement Accumulation"
+      ],
+      "metadata": {
+        "sequence": 90
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_21_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 21",
+      "page_or_slide_num": 21,
+      "text": "Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per iteration 21 Tables: | An ongoing request of 0.4 counts per iteration will yield no motion if the request is truncated | | --- | | each time on its own. However, with accumulation, the firmware will distribute integer | | counts per subsequent iteration and yield almost the requested amount of motion. For | | instance, 40 iterations will generate 16 counts of motion in either direction. | | Figure 10. Cumulative modeled output for constant requests of +0.4 and −0.4 counts per | | --- | | iteration. |",
+      "headings": [
+        "4.3 Fractional Movement Accumulation"
+      ],
+      "metadata": {
+        "sequence": 91
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_22_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 22",
+      "page_or_slide_num": 22,
+      "text": "4.4 Response to Repeated Rotation A synthesized sinusoidal angular rate with a maximum of 60°/s and a period of 80 cycles was then fed into the firmware-based model. There is an estimated lag of 2.3 iterations in the filtered angular rate compared to the input signal at this particular frequency. With 5 milliseconds per iteration used as the minimum value, this results in a lag time of about 11.5 milliseconds in the simulated model",
+      "headings": [
+        "4.4 Response to Repeated Rotation"
+      ],
+      "metadata": {
+        "sequence": 92
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_22_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 22",
+      "page_or_slide_num": 22,
+      "text": "as the minimum value, this results in a lag time of about 11.5 milliseconds in the simulated model The lag time does not include sensing, BLE transmission, and screen rendering times, and is not an actual measure of hand-to-screen latency. Figure 11. Synthetic angular rate, filtered rate, and integer mouse output. 22 Tables: | A synthesized sinusoidal angular rate with a maximum of 60°/s and a period of 80 cycles was | | --- | | then fed into the firmware-based model",
+      "headings": [
+        "4.4 Response to Repeated Rotation"
+      ],
+      "metadata": {
+        "sequence": 93
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_22_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 22",
+      "page_or_slide_num": 22,
+      "text": "a maximum of 60°/s and a period of 80 cycles was | | --- | | then fed into the firmware-based model There is an estimated lag of 2.3 iterations in the | | filtered angular rate compared to the input signal at this particular frequency. With 5 | | milliseconds per iteration used as the minimum value, this results in a lag time of about 11.5 | | milliseconds in the simulated model. The lag time does not include sensing, BLE | | transmission, and screen rendering times, and is not an actual measure of hand-to-screen | | latency. |",
+      "headings": [
+        "4.4 Response to Repeated Rotation"
+      ],
+      "metadata": {
+        "sequence": 94
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_23_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 23",
+      "page_or_slide_num": 23,
+      "text": "4.5 Button and Loop Timing Figure 12 shows the proper timing of clicks and scrolling. It is a diagram and not a scope or host trace. The set delays account for the anticipated performance but do not validate the actual response time of the prototype. Figure 12. Schematic timing for click debouncing, scroll repeat, and firmware execution. 4.6 Evaluation Limits Calibration is done only at startup, so there is no way to compensate for bias shift in firmware after that",
+      "headings": [
+        "4.5 Button and Loop Timing",
+        "4.6 Evaluation Limits"
+      ],
+      "metadata": {
+        "sequence": 95
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_23_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 23",
+      "page_or_slide_num": 23,
+      "text": "is done only at startup, so there is no way to compensate for bias shift in firmware after that The motion algorithm uses only the gyroscope sensor with fixed sensitivity, smoothing, and deadzone parameters. The provided results do not provide data on physical pointing accuracy, cursor drift, click accuracy, report rate, or latency. 23 Tables: | Figure 12 shows the proper timing of clicks and scrolling. It is a diagram and not a scope or | | --- | | host trace. The set delays account for the anticipated performance but do not validate the | | actual response time of the prototype",
+      "headings": [
+        "4.5 Button and Loop Timing",
+        "4.6 Evaluation Limits"
+      ],
+      "metadata": {
+        "sequence": 96
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_23_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 23",
+      "page_or_slide_num": 23,
+      "text": "for the anticipated performance but do not validate the | | actual response time of the prototype | | Figure 12. Schematic timing for click debouncing, scroll repeat, and firmware | | --- | | execution. | | Calibration is done only at startup, so there is no way to compensate for bias shift in firmware | | --- | | after that. The motion algorithm uses only the gyroscope sensor with fixed sensitivity, | | smoothing, and deadzone parameters. The provided results do not provide data on physical | | pointing accuracy, cursor drift, click accuracy, report rate, or latency. |",
+      "headings": [
+        "4.5 Button and Loop Timing",
+        "4.6 Evaluation Limits"
+      ],
+      "metadata": {
+        "sequence": 97
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_24_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 24",
+      "page_or_slide_num": 24,
+      "text": "5. Conclusion An air mouse has been designed and implemented using an ESP32 DevKit, an MPU-6050 sensor and four push buttons, and is operated as a Bluetooth Low Energy HID mouse",
+      "headings": [
+        "5. Conclusion"
+      ],
+      "metadata": {
+        "sequence": 98
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_24_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 24",
+      "page_or_slide_num": 24,
+      "text": "an MPU-6050 sensor and four push buttons, and is operated as a Bluetooth Low Energy HID mouse Pointer motion is generated from the gyroscope rates of the Z and Y axes and the click and scroll functions are provided by the buttons.A 300‑sample start‑up offset calibration, exponential smoothing, a deadzone, fractional remainder accumulation and software debouncing have been combined in the firmware to obtain pointer control",
+      "headings": [
+        "5. Conclusion"
+      ],
+      "metadata": {
+        "sequence": 99
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_24_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 24",
+      "page_or_slide_num": 24,
+      "text": "accumulation and software debouncing have been combined in the firmware to obtain pointer control From the analysis of the firmware equations it has been found that the pointer response is linear at 0.18 counts per iteration per °/s above a deadzone of about 1.94 °/s that motion from rest is started above about 6.5 °/s and that sub‑count motion is preserved on average. The device can be applied to presentation control, touch‑free pointing and hands‑free computer operation",
+      "headings": [
+        "5. Conclusion"
+      ],
+      "metadata": {
+        "sequence": 100
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_24_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 24",
+      "page_or_slide_num": 24,
+      "text": "can be applied to presentation control, touch‑free pointing and hands‑free computer operation As scope the accelerometer data of the MPU‑6050 can be fused with the gyroscope data and the offsets can be updated during operation to account for changes of the sensor offset. Adjustable sensitivity, battery operation with a battery level, a compact enclosure or wearable form and the logging of motion data to a cloud platform for analysis, with machine learning techniques can also be added. Experimental evaluation of accuracy and latency can also be performed with users. 24",
+      "headings": [
+        "5. Conclusion"
+      ],
+      "metadata": {
+        "sequence": 101
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_25_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 25",
+      "page_or_slide_num": 25,
+      "text": "6. References Journal Papers [1] M. Zhou, L. Zhang, and K. Wang, \"Design of a wireless air mouse based on MEMS inertial sensors,\" Sensors, vol. 16, no. 10, p. 1752, 2016. [2] H. Zhou, Y. Hu, and J. Smith, \"Wearable inertial sensor-based gesture tracking for human-computer interaction,\" IEEE Sensors Journal, vol. 16, no. 8, pp. 2450–2458, 2016. [3] T. Forbes, \"Human-computer interaction using inertial movement and external clicking interfaces,\" Journal of HCI Research, vol. 4, no. 2, pp",
+      "headings": [
+        "6. References",
+        "Journal Papers"
+      ],
+      "metadata": {
+        "sequence": 102
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_25_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 25",
+      "page_or_slide_num": 25,
+      "text": "inertial movement and external clicking interfaces,\" Journal of HCI Research, vol. 4, no. 2, pp 112–120, 2013. [4] Y. Liang, S. Chen, and R. Patel, \"Multimodal interface systems for upper-limb rehabilitation and cursor control using IMUs,\" IEEE Transactions on Neural Systems and Rehabilitation Engineering, vol. 34, pp. 520–530, 2026. [5] R. Prasanth, K. Kumar, and M. Varma, \"An efficient air mouse implementation using MPU6050 sensor and digital filtering techniques for drift reduction,\" International Journal of Intelligent Systems Technologies and Applications, vol. 22, no. 3, pp",
+      "headings": [
+        "6. References",
+        "Journal Papers",
+        "Conference Papers"
+      ],
+      "metadata": {
+        "sequence": 103
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_25_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 25",
+      "page_or_slide_num": 25,
+      "text": "International Journal of Intelligent Systems Technologies and Applications, vol. 22, no. 3, pp 201–215, 2023. [6] D. Prayogi and Tommy, \"ESP32 and MPU6050-based wireless air mouse with wrist rotation mapping,\" Journal of Embedded Systems and Internet of Things, vol. 4, no. 3, pp. 85–92, 2025. [7] IRJMETS Case Study, \"Performance testing of jitter, responsiveness, and portability in an ESP32 and MPU6050-based air mouse device,\" International Research Journal of Modernization in Engineering Technology and Science, vol. 8, no. 3, pp. 450–458, 2026. [8] S. Mohanadevi, A. Kumar, and P",
+      "headings": [
+        "6. References",
+        "Journal Papers",
+        "Conference Papers"
+      ],
+      "metadata": {
+        "sequence": 104
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_25_c3",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 25",
+      "page_or_slide_num": 25,
+      "text": "Technology and Science, vol. 8, no. 3, pp. 450–458, 2026. [8] S. Mohanadevi, A. Kumar, and P Priya, \"Multi-stage deterministic filtering and motion classification for embedded air mouse systems using ESP32,\" Journal of Real-Time Image Processing and Embedded Systems, vol. 12, no. 1, pp. 45–58, 2026. Conference Papers [9] J. Židek, M. Penhaker, and L.的安全, \"Low-power 3D wireless pointer using MEMS sensors and Bluetooth Low Energy,\" in Proc. IEEE Symposium on Computational Intelligence and Applications (CICA), Singapore, 2013, pp. 45–50. 25",
+      "headings": [
+        "Conference Papers"
+      ],
+      "metadata": {
+        "sequence": 105
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_26_c0",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 26",
+      "page_or_slide_num": 26,
+      "text": "[10] A. Gunsha, B. Lee, and T. M. Nguyen, \"Accessible contact-free navigation systems using affordable embedded microcontrollers and inertial measurement units,\" in Proc. IEEE International Conference on Embedded Computing and Systems, 2024, pp. 112–118. [11] S. Manav, R. Sharma, and V. Gupta, \"Computer vision-based virtual mouse and hand gesture recognition,\" in Proc. IEEE International Conference on Network, Connectivity and Computing (INCET), Bangalore, India, 2021, pp. 1–5. [12] S. Priya, N",
+      "headings": [],
+      "metadata": {
+        "sequence": 106
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_26_c1",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 26",
+      "page_or_slide_num": 26,
+      "text": "on Network, Connectivity and Computing (INCET), Bangalore, India, 2021, pp. 1–5. [12] S. Priya, N Anandan, and K. R. Rao, \"Universal contact-free mouse using ESP32, MPU6050, and Bluetooth Low Energy HID protocol,\" in Proc. IEEE International Conference on Industrial Instrumentation and Engineering Technology (ICIIET), 2025, pp. 230–235. [13] P. Shiragave, M. Kulkarni, and S. Deshmukh, \"Wearable air mouse design with auto-bias cancellation and threshold filtering for gyroscope drift reduction,\" in Proc. IEEE International Conference on Consumer Electronics and Devices, 2026, pp. 110–115",
+      "headings": [],
+      "metadata": {
+        "sequence": 107
+      }
+    },
+    {
+      "chunk_id": "doc_cacf6385_pdf_26_c2",
+      "doc_id": "doc_cacf6385",
+      "filename": "IoT_Report_Group_3_.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 26",
+      "page_or_slide_num": 26,
+      "text": "in Proc. IEEE International Conference on Consumer Electronics and Devices, 2026, pp. 110–115 [14] K. Shirisha, V. Reddy, and M. Swetha, \"MEMS-based wireless air mouse with multi-button control for presentations and remote PC operations,\" in Proc. IEEE International Conference on Embedded Systems, 2026, pp. 75–80. [15] R. Dalvi, P. Joshi, and A. Patil, \"Inertial sensor-based mouse emulation using USB and wireless HID architectures,\" in Proc. IEEE Conference on Automation and Computing, 2026, pp. 140–145. 26",
+      "headings": [],
+      "metadata": {
+        "sequence": 108
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_1_c0",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System Project Synopsis: Fake Currency Detection System 1. Project Title: Vision-Based Counterfeit Currency Detection and Verification System: A Comparative Machine Learning Approach Using Feature Engineering and Advanced Classifiers 2. Team Members: S.No. Name Roll Assigned Contribution No. 1 Lakshy 240524 Dataset preprocessing, feature engineering Rathore via OpenCV, and model training coordination",
+      "headings": [
+        "Project Synopsis: Fake Currency Detection System",
+        "1. Project Title:",
+        "2. Team Members:",
+        "S.No. Name Roll Assigned Contribution",
+        "No."
+      ],
+      "metadata": {
+        "sequence": 0
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_1_c1",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "Dataset preprocessing, feature engineering Rathore via OpenCV, and model training coordination 2 Lavitra 240526 Literature review, data cleaning, and Joshi implementation of classification algorithms. 3 Nirav 240557 Feature extraction pipeline design and data Singh splitting. 4 Nishant 240559 Model evaluation, hyperparameter tuning, Rout and metric visualization (Confusion Matrix & ROC-AUC). 5 Neil Jain 240553 Report writing, comparative analysis documentation, and final presentation preparation. BML Munjal University — School of Engineering & Technology 1 Tables: | S.No. | Name | Roll No",
+      "headings": [
+        "No."
+      ],
+      "metadata": {
+        "sequence": 1
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_1_c2",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "BML Munjal University — School of Engineering & Technology 1 Tables: | S.No. | Name | Roll No | Assigned Contribution | | --- | --- | --- | --- | | 1 | Lakshy Rathore | 240524 | Dataset preprocessing, feature engineering via OpenCV, and model training coordination. | | 2 | Lavitra Joshi | 240526 | Literature review, data cleaning, and implementation of classification algorithms. | | 3 | Nirav Singh | 240557 | Feature extraction pipeline design and data splitting. | | 4 | Nishant Rout | 240559 | Model evaluation, hyperparameter tuning, and metric visualization (Confusion Matrix & ROC-AUC)",
+      "headings": [
+        "No."
+      ],
+      "metadata": {
+        "sequence": 2
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_1_c3",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 1",
+      "page_or_slide_num": 1,
+      "text": "| Model evaluation, hyperparameter tuning, and metric visualization (Confusion Matrix & ROC-AUC) | | 5 | Neil Jain | 240553 | Report writing, comparative analysis documentation, and final presentation preparation. |",
+      "headings": [
+        "Project Synopsis: Fake Currency Detection System",
+        "1. Project Title:",
+        "2. Team Members:",
+        "S.No. Name Roll Assigned Contribution",
+        "No."
+      ],
+      "metadata": {
+        "sequence": 3
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c0",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 3. Problem Statement: In recent years, the circulation of counterfeit currency notes has posed a severe threat to the global economy, financial institutions, and everyday commercial transactions. Manual inspection of currency notes is slow, prone to human error, and inefficient for high-volume automated cash handling systems",
+      "headings": [
+        "3. Problem Statement:"
+      ],
+      "metadata": {
+        "sequence": 4
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c1",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "is slow, prone to human error, and inefficient for high-volume automated cash handling systems To mitigate financial fraud, this project aims to develop an automated, computer vision-based counterfeit currency detection system. The proposed system leverages advanced image processing techniques for precise feature extraction from currency images. Furthermore, it implements and compares multiple machine learning classifiers to accurately distinguish between genuine and counterfeit notes. 4",
+      "headings": [
+        "3. Problem Statement:",
+        "4. Objective:",
+        "5. Dataset:"
+      ],
+      "metadata": {
+        "sequence": 5
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c2",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "machine learning classifiers to accurately distinguish between genuine and counterfeit notes. 4 Objective: ● To extract robust visual, textural, and edge features from Indian currency notes using image processing and computer vision techniques. ● To train and implement multiple supervised machine learning classifiers (such as Support Vector Machines and Decision Trees) for authenticity verification. ● To perform a comprehensive comparative performance analysis of the models using standard evaluation metrics. 5. Dataset: ● Dataset name/source: Indian Currency Real vs",
+      "headings": [
+        "5. Dataset:"
+      ],
+      "metadata": {
+        "sequence": 6
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c3",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "using standard evaluation metrics. 5. Dataset: ● Dataset name/source: Indian Currency Real vs Fake Notes Dataset (Kaggle) ● Link (if publicly available): https://www.kaggle.com/datasets/preetrank/indian-currency-real-vs-fake-notes-dataset ?resource=download ● Approx. number of samples: Several thousand images categorized into real and fake currency folders ● Key features: Visual patterns, edges, color histograms, and security marker properties extracted through preprocessing ● Target variable: Note Authenticity (Binary Classification: 0 for Fake, 1 for Real) 6",
+      "headings": [
+        "5. Dataset:"
+      ],
+      "metadata": {
+        "sequence": 7
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c4",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "● Target variable: Note Authenticity (Binary Classification: 0 for Fake, 1 for Real) 6 ML Task & Proposed Approach: ● ML task: Classification ● Proposed ML algorithms/models: Support Vector Machine (SVM), Decision Tree, Random Forest, and Artificial Neural Networks (ANN) ● Brief description of how ML will be applied: Images from the dataset will be preprocessed, resized, and converted into numerical feature vectors using OpenCV",
+      "headings": [
+        "3. Problem Statement:",
+        "4. Objective:",
+        "5. Dataset:"
+      ],
+      "metadata": {
+        "sequence": 8
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_2_c5",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 2",
+      "page_or_slide_num": 2,
+      "text": "dataset will be preprocessed, resized, and converted into numerical feature vectors using OpenCV These feature vectors will then be used to train supervised machine learning classifiers, enabling the system to predict whether an unseen currency note image is genuine or counterfeit. BML Munjal University — School of Engineering & Technology 2",
+      "headings": [
+        "3. Problem Statement:",
+        "4. Objective:",
+        "5. Dataset:"
+      ],
+      "metadata": {
+        "sequence": 9
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c0",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 7",
+      "headings": [
+        "7. Evaluation Metrics:",
+        "8. Expected Outcome:",
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 10
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c1",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "Evaluation Metrics: To comprehensively evaluate and compare the performance of the proposed classification models (such as Support Vector Machines, Decision Trees, and Random Forests) in accurately distinguishing between genuine and counterfeit currency notes, the following standard performance metrics will be utilized: ● Accuracy: Measures the overall correctness of the model by calculating the ratio of total correct predictions to the total number of test samples",
+      "headings": [
+        "7. Evaluation Metrics:",
+        "8. Expected Outcome:",
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 11
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c2",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "the model by calculating the ratio of total correct predictions to the total number of test samples ● Precision: Evaluates the proportion of correctly predicted genuine notes out of all notes predicted as genuine, which is critical for minimizing False Positives (accepting a fake note). ● Recall (Sensitivity): Measures the proportion of actual genuine notes that were successfully identified by the model, ensuring that valid currency is not falsely rejected",
+      "headings": [
+        "7. Evaluation Metrics:",
+        "8. Expected Outcome:",
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 12
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c3",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "were successfully identified by the model, ensuring that valid currency is not falsely rejected ● F1-Score: Provides the harmonic mean of Precision and Recall, offering a balanced evaluation metric especially when handling potential class imbalances in the dataset. ● ROC-AUC (Receiver Operating Characteristic - Area Under Curve): Assesses the model's capability to discriminate between the real and fake classes across varying classification thresholds. 8",
+      "headings": [
+        "7. Evaluation Metrics:",
+        "8. Expected Outcome:",
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 13
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c4",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "to discriminate between the real and fake classes across varying classification thresholds. 8 Expected Outcome: The proposed system will successfully automate the detection of counterfeit currency notes with high classification accuracy and reliability. It will deliver a comparative evaluation report demonstrating which machine learning classifier performs best for currency verification. Ultimately, it will provide a robust, deployable proof-of-concept for real-world financial fraud prevention. 9. References / Dataset Link: 1",
+      "headings": [
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 14
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_3_c5",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 3",
+      "page_or_slide_num": 3,
+      "text": "proof-of-concept for real-world financial fraud prevention. 9. References / Dataset Link: 1 Indian Currency Real vs Fake Notes Dataset on Kaggle: https://www.kaggle.com/datasets/preetrank/indian-currency-real-vs-fake-notes-dataset ?resource=download 2. Scikit-Learn Documentation for Supervised Classification Algorithms and Metrics. 3. OpenCV Library Documentation for Image Processing and Feature Extraction. BML Munjal University — School of Engineering & Technology 3",
+      "headings": [
+        "9. References / Dataset Link:"
+      ],
+      "metadata": {
+        "sequence": 15
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c0",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System Research Papers S.No. Research Paper Title IEEE Citation Reference 1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy, Indian Currency using \"Identification of Fake Indian Currency using Convolutional Neural Convolutional Neural Network,\" 2022 6th Network International Conference on Computing Methodologies and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. 2 Detection of Fake Indian S. Tarun Kara, S",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,"
+      ],
+      "metadata": {
+        "sequence": 16
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c1",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. 2 Detection of Fake Indian S. Tarun Kara, S Loya, S. S. Raju, N. Vanteru, Currency Using Deep and B. Rajulapati, \"Detection of Fake Indian Convolutional Neural Currency Using Deep Convolutional Neural Network Network,\" 2023 IEEE 3rd Mysore Sub Section International Conference (MysuruCon), IEEE, pp. 1-6, 2023. 3 Indian Banknote S. Mittal and S",
+      "headings": [
+        "Convolutional Neural Currency Using Deep Convolutional Neural"
+      ],
+      "metadata": {
+        "sequence": 17
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c2",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "International Conference (MysuruCon), IEEE, pp. 1-6, 2023. 3 Indian Banknote S. Mittal and S Mittal, \"Indian Banknote Recognition using Recognition using Convolutional Neural Convolutional Neural Network,\" IEEE 3rd International Conference Network on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018. 4 Design and S. Murthy, J. Kurumathur, and B. R",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,",
+        "2 Detection of Fake Indian S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru,",
+        "Convolutional Neural Currency Using Deep Convolutional Neural",
+        "3 Indian Banknote S. Mittal and S. Mittal, \"Indian Banknote"
+      ],
+      "metadata": {
+        "sequence": 18
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c3",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "Smart Innovation and Usages (SIU), pp. 1-4, 2018. 4 Design and S. Murthy, J. Kurumathur, and B. R Reddy, Implementation of Paper \"Design and Implementation of Paper Currency Recognition Currency Recognition with Counterfeit with Counterfeit Detection,\" IEEE International Conference on Detection Green Engineering and Technologies (IC-GET), pp. 1-5, 2016. BML Munjal University — School of Engineering & Technology 4 Tables: | S.No. | Research Paper Title | IEEE Citation Reference | | --- | --- | --- | | 1 | Identification of Fake Indian Currency using Convolutional Neural Network | R",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,",
+        "2 Detection of Fake Indian S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru,",
+        "Convolutional Neural Currency Using Deep Convolutional Neural",
+        "3 Indian Banknote S. Mittal and S. Mittal, \"Indian Banknote"
+      ],
+      "metadata": {
+        "sequence": 19
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c4",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "| --- | --- | | 1 | Identification of Fake Indian Currency using Convolutional Neural Network | R Sumalatha, B. J. Reddy, and T. V. R. Reddy, \"Identification of Fake Indian Currency using Convolutional Neural Network,\" 2022 6th International Conference on Computing Methodologies and Communication (ICCMC), IEEE, pp. 1105-1110, 2022. | | 2 | Detection of Fake Indian Currency Using Deep Convolutional Neural Network | S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru, and B",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,",
+        "2 Detection of Fake Indian S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru,",
+        "Convolutional Neural Currency Using Deep Convolutional Neural",
+        "3 Indian Banknote S. Mittal and S. Mittal, \"Indian Banknote"
+      ],
+      "metadata": {
+        "sequence": 20
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c5",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "Using Deep Convolutional Neural Network | S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru, and B Rajulapati, \"Detection of Fake Indian Currency Using Deep Convolutional Neural Network,\" 2023 IEEE 3rd Mysore Sub Section International Conference (MysuruCon), IEEE, pp. 1-6, 2023. | | 3 | Indian Banknote Recognition using Convolutional Neural Network | S. Mittal and S. Mittal, \"Indian Banknote Recognition using Convolutional Neural Network,\" IEEE 3rd International Conference on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,",
+        "2 Detection of Fake Indian S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru,",
+        "Convolutional Neural Currency Using Deep Convolutional Neural",
+        "3 Indian Banknote S. Mittal and S. Mittal, \"Indian Banknote"
+      ],
+      "metadata": {
+        "sequence": 21
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_4_c6",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 4",
+      "page_or_slide_num": 4,
+      "text": "International Conference on Internet of Things: Smart Innovation and Usages (SIU), pp. 1-4, 2018 | | 4 | Design and Implementation of Paper Currency Recognition with Counterfeit Detection | S. Murthy, J. Kurumathur, and B. R. Reddy, \"Design and Implementation of Paper Currency Recognition with Counterfeit Detection,\" IEEE International Conference on Green Engineering and Technologies (IC-GET), pp. 1-5, 2016. |",
+      "headings": [
+        "Research Papers",
+        "1 Identification of Fake R. Sumalatha, B. J. Reddy, and T. V. R. Reddy,",
+        "2 Detection of Fake Indian S. Tarun Kara, S. Loya, S. S. Raju, N. Vanteru,",
+        "Convolutional Neural Currency Using Deep Convolutional Neural",
+        "3 Indian Banknote S. Mittal and S. Mittal, \"Indian Banknote"
+      ],
+      "metadata": {
+        "sequence": 22
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c0",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "CSE2032 - Machine Learning Project Synopsis Fake Currency Detection System 5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic Fake Indian Currency Recognition of Fake Indian Currency Note,\" Note IEEE International Conference on Electrical Power and Energy Systems (ICEPES), pp. 154-158, 2016. 6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A",
+      "headings": [
+        "5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic"
+      ],
+      "metadata": {
+        "sequence": 23
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c1",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "Systems (ICEPES), pp. 154-158, 2016. 6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A Approach for Indian Das, \"Neural Network Approach for Indian Currency Recognition Currency Recognition,\" IEEE Annual India Conference (INDICON), pp. 1-5, 2015. 7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for Indian currency detection fake Indian currency detection,\" Semantic Scholar / Technical Publication Archives, 2021. 8 An Improved ORB Image X. Wang, J. Zou, and D",
+      "headings": [
+        "7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for",
+        "Scholar / Technical Publication Archives,"
+      ],
+      "metadata": {
+        "sequence": 24
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c2",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "Scholar / Technical Publication Archives, 2021. 8 An Improved ORB Image X. Wang, J. Zou, and D Shi, \"An Improved Feature Matching ORB Image Feature Matching Algorithm Algorithm Based on Based on SURF,\" IEEE International SURF Conference on Robotics and Applications (ICRAE), pp. 112-116, 2018. 9 A Tracking Algorithm M. Fanqing and Y. Fucheng, \"A Tracking Based on ORB Algorithm Based on ORB,\" IEEE International Conference on Mechatronic Sciences, Electric Engineering and Computer, pp. 240-244, 2013. 10 Modern to Historic Image H. K. Ali and A",
+      "headings": [
+        "Scholar / Technical Publication Archives,"
+      ],
+      "metadata": {
+        "sequence": 25
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c3",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "Electric Engineering and Computer, pp. 240-244, 2013. 10 Modern to Historic Image H. K. Ali and A Whitehead, \"Modern to Matching: ORB/SURF an Historic Image Matching: ORB/SURF an Effective Matching Effective Matching Technique,\" ISCA Technique International Conference on Computer Applications in Industry and Engineering (CATA), pp. 55-60, 2014. BML Munjal University — School of Engineering & Technology 5 Tables: | 5 | Automatic Recognition of Fake Indian Currency Note | S. R. Darade and G. R",
+      "headings": [
+        "5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic",
+        "6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A.",
+        "7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for",
+        "Scholar / Technical Publication Archives,",
+        "8 An Improved ORB Image X. Wang, J. Zou, and D. Shi, \"An Improved"
+      ],
+      "metadata": {
+        "sequence": 26
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c4",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "5 Tables: | 5 | Automatic Recognition of Fake Indian Currency Note | S. R. Darade and G. R Gidaveer, \"Automatic Recognition of Fake Indian Currency Note,\" IEEE International Conference on Electrical Power and Energy Systems (ICEPES), pp. 154-158, 2016. | | --- | --- | --- | | 6 | Neural Network Approach for Indian Currency Recognition | J. K. Nayak, C. Majhi, A. Srivastav, and A. Das, \"Neural Network Approach for Indian Currency Recognition,\" IEEE Annual India Conference (INDICON), pp. 1-5, 2015. | | 7 | Feature fusion for fake Indian currency detection | P. Rathee and R",
+      "headings": [
+        "5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic",
+        "6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A.",
+        "7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for",
+        "Scholar / Technical Publication Archives,",
+        "8 An Improved ORB Image X. Wang, J. Zou, and D. Shi, \"An Improved"
+      ],
+      "metadata": {
+        "sequence": 27
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c5",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "pp. 1-5, 2015. | | 7 | Feature fusion for fake Indian currency detection | P. Rathee and R Kadian, \"Feature fusion for fake Indian currency detection,\" Semantic Scholar / Technical Publication Archives, 2021. | | 8 | An Improved ORB Image Feature Matching Algorithm Based on SURF | X. Wang, J. Zou, and D. Shi, \"An Improved ORB Image Feature Matching Algorithm Based on SURF,\" IEEE International Conference on Robotics and Applications (ICRAE), pp. 112-116, 2018. | | 9 | A Tracking Algorithm Based on ORB | M. Fanqing and Y",
+      "headings": [
+        "Scholar / Technical Publication Archives,"
+      ],
+      "metadata": {
+        "sequence": 28
+      }
+    },
+    {
+      "chunk_id": "doc_116ab4fd_pdf_5_c6",
+      "doc_id": "doc_116ab4fd",
+      "filename": "Project_Synopsis__Fake_Currency_Detection_System_1.pdf",
+      "doc_type": "pdf",
+      "page_or_slide": "Page 5",
+      "page_or_slide_num": 5,
+      "text": "(ICRAE), pp. 112-116, 2018. | | 9 | A Tracking Algorithm Based on ORB | M. Fanqing and Y Fucheng, \"A Tracking Algorithm Based on ORB,\" IEEE International Conference on Mechatronic Sciences, Electric Engineering and Computer, pp. 240-244, 2013. | | 10 | Modern to Historic Image Matching: ORB/SURF an Effective Matching Technique | H. K. Ali and A. Whitehead, \"Modern to Historic Image Matching: ORB/SURF an Effective Matching Technique,\" ISCA International Conference on Computer Applications in Industry and Engineering (CATA), pp. 55-60, 2014. |",
+      "headings": [
+        "5 Automatic Recognition of S. R. Darade and G. R. Gidaveer, \"Automatic",
+        "6 Neural Network J. K. Nayak, C. Majhi, A. Srivastav, and A.",
+        "7 Feature fusion for fake P. Rathee and R. Kadian, \"Feature fusion for",
+        "Scholar / Technical Publication Archives,",
+        "8 An Improved ORB Image X. Wang, J. Zou, and D. Shi, \"An Improved"
+      ],
+      "metadata": {
+        "sequence": 29
+      }
+    }
+  ]
+}

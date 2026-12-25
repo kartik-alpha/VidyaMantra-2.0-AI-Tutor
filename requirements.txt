@@ -1,0 +1,40 @@
+# ============================================================
+# VidyaMantra: AI Learning Workspace — Dependencies
+# ============================================================
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# --- Core ML & Deep Learning ---
+torch>=2.1.0
+transformers>=4.38.0
+accelerate>=0.27.0
+
+# --- Parameter-Efficient Fine-Tuning ---
+peft>=0.8.0
+trl>=0.7.0
+bitsandbytes>=0.42.0
+
+# --- Dataset ---
+datasets>=2.17.0
+
+# --- Embeddings & Vector Search ---
+sentence-transformers>=2.3.0
+faiss-cpu>=1.7.4
+
+# --- RAG & LangChain ---
+langchain>=0.1.0
+langchain-community>=0.0.16
+
+# --- PDF Processing ---
+pypdf>=4.0.0
+pdfplumber>=0.10.0
+
+# --- Evaluation ---
+evaluate>=0.4.1
+rouge-score>=0.1.2
+nltk>=3.8.1
+
+# --- CLI, Web & Formatting ---
+rich>=13.7.0
+colorama>=0.4.6
+Flask>=3.0.0

@@ -1,0 +1,5 @@
+﻿# Windows Python 3.13 GPU setup validated against RTX 3050 Laptop + CUDA 12.8 wheel.
+# Install with: python -m pip install -r requirements-gpu.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+fsspec[http]==2026.4.0

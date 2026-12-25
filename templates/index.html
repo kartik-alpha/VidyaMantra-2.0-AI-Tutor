@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidyaMantra 2.0 — Personalized AI Tutor & Document RAG</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX CSS & JS for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+    <!-- Highlight.js for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark-dimmed.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #0a0e17;
+            --bg-surface: #111827;
+            --bg-panel: rgba(17, 24, 39, 0.85);
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(99, 102, 241, 0.25);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-light: rgba(255, 255, 255, 0.12);
+            
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            /* Accent Colors */
+            --accent-primary: #6366f1; /* Indigo */
+            --accent-primary-glow: rgba(99, 102, 241, 0.4);
+            --accent-secondary: #06b6d4; /* Cyan */
+            --accent-secondary-glow: rgba(6, 182, 212, 0.4);
+            
+            /* Learning Modes */
+            --mode-beginner: #10b981;    /* Emerald */
+            --mode-intermediate: #3b82f6;/* Blue */
+            --mode-advanced: #8b5cf6;    /* Purple */
+            --mode-eli10: #ec4899;       /* Pink */
+
+            /* Source Colors */
+            --source-ncert: #10b981;
+            --source-doc: #06b6d4;
+            --source-abstain: #f59e0b;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+            --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.2);
+            
+            --transition-smooth: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.07) 0%, transparent 45%);
+        }
+
+        /* ── TOP NAVIGATION ── */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.75rem;
+            background-color: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .logo-icon-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #fff;
+            box-shadow: 0 0 16px var(--accent-primary-glow);
+        }
+
+        .logo-title-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .logo-tagline {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        .logo-badge {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #a5b4fc;
+            padding: 0.15rem 0.55rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-left: 0.25rem;
+        }
+
+        /* Active Source Header Pill */
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .active-source-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .active-source-pill.doc-mode {
+            background: rgba(6, 182, 212, 0.12);
+            border-color: rgba(6, 182, 212, 0.35);
+            color: #67e8f9;
+        }
+
+        .active-source-pill.web-mode {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+        }
+
+        .active-source-pill.conv-mode {
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(168, 85, 247, 0.35);
+            color: #d8b4fe;
+        }
+
+        .active-source-pill.confirm-mode {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+
+        .source-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .active-source-pill.doc-mode .source-pulse {
+            background-color: #06b6d4;
+            box-shadow: 0 0 8px #06b6d4;
+        }
+
+        .active-source-pill.web-mode .source-pulse {
+            background-color: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .active-source-pill.conv-mode .source-pulse {
+            background-color: #a855f7;
+            box-shadow: 0 0 8px #a855f7;
+        }
+
+        .active-source-pill.confirm-mode .source-pulse {
+            background-color: #f59e0b;
+            box-shadow: 0 0 8px #f59e0b;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .btn-detach-doc {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-detach-doc:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fff;
+        }
+
+        /* Top Action Buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: inherit;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border-color: var(--border-light);
+        }
+
+        .header-btn.primary {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.35);
+            color: #c7d2fe;
+        }
+
+        .header-btn.primary:hover {
+            background: rgba(99, 102, 241, 0.3);
+            color: #ffffff;
+        }
+
+        /* ── MAIN WORKSPACE LAYOUT ── */
+        .workspace {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            flex-grow: 1;
+            height: calc(100vh - 66px);
+            overflow: hidden;
+        }
+
+        /* ── SIDEBAR / KNOWLEDGE DRAWER ── */
+        aside {
+            background-color: var(--bg-surface);
+            border-right: 1px solid var(--border-color);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+            overflow-y: auto;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        /* Mode Router Banner */
+        .routing-banner {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .routing-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .routing-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .routing-label {
+            color: var(--text-secondary);
+        }
+
+        .routing-val {
+            font-weight: 600;
+            color: #c7d2fe;
+        }
+
+        /* Document Upload Dropzone */
+        .upload-dropzone {
+            border: 2px dashed rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            background: rgba(99, 102, 241, 0.03);
+            position: relative;
+        }
+
+        .upload-dropzone:hover {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .upload-icon {
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .upload-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .file-format-pills {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+        }
+
+        .format-pill {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.12rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Document List */
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            transition: var(--transition-smooth);
+        }
+
+        .doc-item.active {
+            border-color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.08);
+        }
+
+        .doc-item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            overflow: hidden;
+        }
+
+        .doc-type-icon {
+            font-size: 1rem;
+            color: var(--accent-secondary);
+        }
+
+        .doc-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 170px;
+        }
+
+        .doc-meta {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .doc-action-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .doc-action-btn:hover {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
+
+        .doc-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .doc-menu-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .doc-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .doc-dropdown {
+            position: absolute;
+            top: 28px;
+            right: 0;
+            background: #1f2937;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            z-index: 60;
+            min-width: 175px;
+            padding: 0.3rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .doc-dropdown.open {
+            display: flex;
+        }
+
+        .doc-dropdown-item {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: inherit;
+        }
+
+        .doc-dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .doc-dropdown-item.danger {
+            color: #fca5a5;
+        }
+
+        .doc-dropdown-item.danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fff;
+        }
+
+        .research-confirm-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.65rem;
+        }
+
+        .btn-confirm-yes {
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #fff;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-confirm-yes:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-confirm-no {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-confirm-no:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .btn-confirm-yes:disabled, .btn-confirm-no:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .citations-footer {
+            margin-top: 0.45rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .citations-footer-title {
+            font-weight: 700;
+            color: #c7d2fe;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .citations-footer ul {
+            margin-left: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        .citations-footer a {
+            color: #38bdf8;
+        }
+
+        /* NCERT Corpus Card */
+        .ncert-card {
+            background: rgba(16, 185, 129, 0.04);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .ncert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-bottom: 0.5rem;
+        }
+
+        .ncert-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+        }
+
+        .ncert-stat-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.4rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .ncert-stat-val {
+            font-weight: 700;
+            color: #f9fafb;
+            font-size: 0.82rem;
+        }
+
+        .ncert-stat-lbl {
+            color: var(--text-muted);
+            font-size: 0.65rem;
+        }
+
+        /* Generation Status (Read-Only) */
+        .config-status-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.85rem;
+            font-size: 0.75rem;
+        }
+
+        .config-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+            color: var(--text-secondary);
+        }
+
+        .config-val {
+            font-weight: 600;
+            color: #e0e7ff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── MAIN CHAT WORKSPACE ── */
+        main {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: var(--bg-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ── CENTRALIZED LEARNING MODE SELECTOR ── */
+        .mode-selector-bar {
+            padding: 0.75rem 1.5rem;
+            background: rgba(17, 24, 39, 0.5);
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .mode-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            user-select: none;
+        }
+
+        .mode-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+            transform: translateY(-1px);
+        }
+
+        .mode-card.active {
+            border-color: var(--mode-beginner);
+            background: rgba(16, 185, 129, 0.07);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+
+        .mode-card[data-mode="intermediate"].active {
+            border-color: var(--mode-intermediate);
+            background: rgba(59, 130, 246, 0.07);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+        }
+
+        .mode-card[data-mode="advanced"].active {
+            border-color: var(--mode-advanced);
+            background: rgba(139, 92, 246, 0.07);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+        }
+
+        .mode-card[data-mode="eli10"].active {
+            border-color: var(--mode-eli10);
+            background: rgba(236, 72, 153, 0.07);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.15);
+        }
+
+        .mode-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.2rem;
+        }
+
+        .mode-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .mode-card[data-mode="beginner"] .mode-title { color: var(--mode-beginner); }
+        .mode-card[data-mode="intermediate"] .mode-title { color: var(--mode-intermediate); }
+        .mode-card[data-mode="advanced"] .mode-title { color: var(--mode-advanced); }
+        .mode-card[data-mode="eli10"] .mode-title { color: var(--mode-eli10); }
+
+        .mode-desc {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            line-height: 1.25;
+        }
+
+        /* ── CHAT MESSAGES THREAD ── */
+        .chat-thread-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Starter Hero Banner */
+        .starter-hero {
+            max-width: 680px;
+            margin: 2rem auto;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+        }
+
+        .starter-hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ffffff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .starter-hero p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .starter-prompts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            text-align: left;
+        }
+
+        .prompt-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-chip:hover {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .prompt-chip i {
+            color: var(--accent-primary);
+        }
+
+        /* Message Bubbles */
+        .message-row {
+            display: flex;
+            gap: 0.85rem;
+            max-width: 880px;
+            width: 100%;
+        }
+
+        .message-row.user {
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+
+        .message-row.assistant {
+            margin-right: auto;
+        }
+
+        .msg-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message-row.user .msg-avatar {
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: #fff;
+        }
+
+        .message-row.assistant .msg-avatar {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-light);
+            color: #a5b4fc;
+        }
+
+        .msg-bubble-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            max-width: 82%;
+        }
+
+        .message-row.user .msg-bubble-wrap {
+            align-items: flex-end;
+        }
+
+        .msg-bubble {
+            padding: 0.95rem 1.25rem;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .message-row.user .msg-bubble {
+            background: linear-gradient(135deg, #4338ca, #3b82f6);
+            color: #ffffff;
+            border-bottom-right-radius: 3px;
+        }
+
+        .message-row.assistant .msg-bubble {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-bottom-left-radius: 3px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Markdown & Math Typography inside Assistant Bubble */
+        .msg-bubble h1, .msg-bubble h2, .msg-bubble h3, .msg-bubble h4 {
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
+            font-family: 'Outfit', sans-serif;
+            color: #f3f4f6;
+        }
+
+        .msg-bubble h1:first-child, .msg-bubble h2:first-child, .msg-bubble h3:first-child {
+            margin-top: 0;
+        }
+
+        .msg-bubble p {
+            margin-bottom: 0.6rem;
+        }
+
+        .msg-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .msg-bubble ul, .msg-bubble ol {
+            margin-left: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .msg-bubble li {
+            margin-bottom: 0.25rem;
+        }
+
+        .msg-bubble code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: #a5b4fc;
+        }
+
+        .msg-bubble pre {
+            background: #090d16;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            overflow-x: auto;
+            margin: 0.6rem 0;
+        }
+
+        .msg-bubble pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .msg-bubble a {
+            color: #38bdf8;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .msg-bubble a:hover {
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+
+        .katex-display {
+            margin: 0.6rem 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        /* Response Header & Citation Badges */
+        .assistant-meta-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .persona-badge {
+            padding: 0.15rem 0.55rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.65rem;
+        }
+
+        .persona-badge.beginner { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .persona-badge.intermediate { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .persona-badge.advanced { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .persona-badge.eli10 { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.3); }
+
+        .citation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .citation-badge.ncert {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .citation-badge.document {
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: #67e8f9;
+        }
+
+        .citation-badge.abstention {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+        }
+
+        .citation-badge.web-search {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+        }
+
+        .citation-badge.conversational {
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: #d8b4fe;
+        }
+
+        /* Retrieved Passages Accordion */
+        .evidence-accordion {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 0.5rem;
+            overflow: hidden;
+            font-size: 0.78rem;
+        }
+
+        .evidence-header {
+            padding: 0.45rem 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            user-select: none;
+            transition: var(--transition-smooth);
+        }
+
+        .evidence-header:hover {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+        }
+
+        .evidence-body {
+            display: none;
+            padding: 0.6rem 0.8rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .passage-item {
+            border-left: 2px solid var(--accent-primary);
+            padding-left: 0.6rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .passage-source {
+            font-weight: 700;
+            color: #c7d2fe;
+            margin-bottom: 0.15rem;
+        }
+
+        /* Action Buttons Below Response */
+        .response-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .action-pill {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: inherit;
+        }
+
+        .action-pill:hover {
+            border-color: var(--border-light);
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* ── CHAT ATTACHMENT & PROGRESS BAR ── */
+        .attachment-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 1.5rem 0.2rem 1.5rem;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .attachment-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: #06b6d4;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-detach-pill {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 0 0.2rem;
+            font-size: 0.85rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .btn-detach-pill:hover {
+            color: #f43f5e;
+        }
+
+        .upload-steps {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.75rem;
+        }
+
+        .upload-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-muted);
+            opacity: 0.45;
+            transition: all 0.25s ease;
+        }
+
+        .upload-step.active {
+            color: #6366f1;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .upload-step.done {
+            color: #10b981;
+            opacity: 1;
+        }
+
+        .step-divider {
+            color: var(--text-muted);
+            opacity: 0.4;
+            font-size: 0.75rem;
+        }
+
+        .btn-attach {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .btn-attach:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .chat-drag-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border: 2px dashed #6366f1;
+            border-radius: 12px;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.75rem;
+            color: #ffffff;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        .chat-drag-overlay.active {
+            display: flex;
+        }
+
+        /* ── CHAT INPUT BAR ── */
+        .chat-input-bar {
+            padding: 1rem 1.5rem;
+            background: var(--bg-surface);
+            border-top: none;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .input-box-wrapper {
+            flex-grow: 1;
+            position: relative;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box-wrapper:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 16px var(--accent-primary-glow);
+        }
+
+        .chat-input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            padding: 0.85rem 1rem;
+            font-family: inherit;
+        }
+
+        .chat-input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-send {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            border: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+            box-shadow: 0 0 14px var(--accent-primary-glow);
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--accent-primary-glow);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Thinking Animation */
+        .thinking-bubble {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 0.9rem;
+        }
+
+        .dot-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot-pulse:nth-child(1) { animation-delay: -0.32s; }
+        .dot-pulse:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* ── TELEMETRY & DIAGNOSTICS MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .telemetry-modal {
+            background: #111827;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 640px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 1.15rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #fff;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            color: #fff;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .telemetry-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .telemetry-card-title {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+
+        .telemetry-card-val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .telemetry-card-sub {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .hyperparams-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            margin-top: 0.5rem;
+        }
+
+        .hyperparams-table th, .hyperparams-table td {
+            padding: 0.45rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hyperparams-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .hyperparams-table td {
+            color: #c7d2fe;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .vscode-note {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.76rem;
+            color: #c7d2fe;
+            line-height: 1.45;
+        }
+
+        /* ── BENCHMARK & EVALUATION TAB VIEW ── */
+        .eval-view-container {
+            display: none;
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            background: var(--bg-base);
+        }
+
+        .eval-view-container.active {
+            display: block;
+        }
+
+        .eval-header-card {
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            min-height: 280px;
+        }
+
+        .chart-box-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .canvas-container {
+            position: relative;
+            height: 220px;
+            width: 100%;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .data-table-wrap {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .eval-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .eval-table th, .eval-table td {
+            padding: 0.65rem 0.85rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .eval-table th {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Toast Container */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            background: #1f2937;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-size: 0.82rem;
+            color: #fff;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast.success i { color: #10b981; }
+        .toast.error i { color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <!-- ── TOP NAVIGATION ── -->
+    <header>
+        <div class="logo-group">
+            <div class="logo-icon-wrap">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="logo-title-wrap">
+                <div style="display: flex; align-items: center;">
+                    <span class="logo-text">VidyaMantra</span>
+                    <span class="logo-badge">2.0 AI Tutor</span>
+                </div>
+                <span class="logo-tagline">Personalized Education & Dynamic Document RAG</span>
+            </div>
+        </div>
+
+        <!-- Center: Dynamic Active Knowledge Source Indicator -->
+        <div class="header-center">
+            <div class="active-source-pill" id="active-source-badge">
+                <div class="source-pulse"></div>
+                <span id="active-source-text">NCERT Knowledge</span>
+                <button class="btn-detach-doc" id="btn-detach-header" style="display: none;" onclick="detachCurrentDocument()" title="Remove document from active chat">
+                    <i class="fa-solid fa-xmark"></i> Remove
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="header-actions">
+            <button class="header-btn primary" id="btn-nav-chat" onclick="switchView('chat')">
+                <i class="fa-solid fa-comments"></i> <span>Tutor Chat</span>
+            </button>
+            <button class="header-btn" id="btn-nav-eval" onclick="switchView('eval')">
+                <i class="fa-solid fa-chart-line"></i> <span>Benchmark & Eval</span>
+            </button>
+            <button class="header-btn primary" onclick="openTelemetryModal()">
+                <i class="fa-solid fa-microchip"></i> <span>System Diagnostics</span>
+            </button>
+            <button class="header-btn" onclick="clearCurrentChat()" title="Start New Chat Session">
+                <i class="fa-solid fa-rotate-right"></i> <span>New Chat</span>
+            </button>
+            <div class="header-btn" id="user-profile-pill" title="Active Student Profile" style="cursor: default; border-color: rgba(139, 92, 246, 0.35); background: rgba(139, 92, 246, 0.12);">
+                <span id="user-profile-avatar">🎓</span>
+                <span id="user-profile-name">Kartik</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── MAIN WORKSPACE ── -->
+    <div class="workspace">
+        
+        <!-- ── SIDEBAR: KNOWLEDGE SOURCES & UPLOAD ── -->
+        <aside>
+            <!-- Routing Mode Summary -->
+            <div>
+                <div class="sidebar-section-title">
+                    <i class="fa-solid fa-shield-halved"></i> Knowledge Source Router
+                </div>
+                <div class="routing-banner">
+                    <div class="routing-row">
+                        <span class="routing-label">Active Source:</span>
+                        <span class="routing-val" id="sb-routing-mode">NCERT Knowledge</span>
+                    </div>
+                    <div class="routing-row">
+                        <span class="routing-label">Document Isolation:</span>
+                        <span class="routing-val" style="color: #10b981;">Strict Enforcement</span>
+                    </div>
+                    <div class="routing-row">
+                        <span class="routing-label">Cross-Bleed Guard:</span>
+                        <span class="routing-val" style="color: #10b981;">Zero Contamination</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Reference Document (PDF, PPT, PPTX) -->
+            <div>
+                <div class="sidebar-section-title">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Ingest Learning Material
+                </div>
+                <div class="upload-dropzone" onclick="document.getElementById('doc-file-input').click()">
+                    <i class="fa-solid fa-file-arrow-up upload-icon"></i>
+                    <div class="upload-title">Drop PDF or Presentation</div>
+                    <div class="upload-sub">Extracts pages, headings, tables & slides</div>
+                    <div class="file-format-pills">
+                        <span class="format-pill">PDF</span>
+                        <span class="format-pill">PPTX</span>
+                        <span class="format-pill">PPT</span>
+                    </div>
+                    <input type="file" id="doc-file-input" accept=".pdf,.pptx,.ppt" style="display: none;" onchange="handleFileUpload(event)">
+                </div>
+            </div>
+
+            <!-- Ingested Documents List -->
+            <div>
+                <div class="sidebar-section-title">
+                    <i class="fa-solid fa-folder-tree"></i> Document Library
+                </div>
+                <div class="doc-list" id="sidebar-doc-list">
+                    <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; padding: 0.8rem;">
+                        No uploaded documents yet. NCERT Mode is active.
+                    </div>
+                </div>
+            </div>
+
+            <!-- NCERT Knowledge Corpus Card -->
+            <div>
+                <div class="sidebar-section-title">
+                    <i class="fa-solid fa-book-open"></i> NCERT Curriculum Corpus
+                </div>
+                <div class="ncert-card">
+                    <div class="ncert-header">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Classes 6–12 Verified</span>
+                    </div>
+                    <div class="ncert-stats-grid">
+                        <div class="ncert-stat-box">
+                            <div class="ncert-stat-val" id="ncert-stat-records">3,500</div>
+                            <div class="ncert-stat-lbl">Indexed Records</div>
+                        </div>
+                        <div class="ncert-stat-box">
+                            <div class="ncert-stat-val">7 Classes</div>
+                            <div class="ncert-stat-lbl">Grades 6 to 12</div>
+                        </div>
+                        <div class="ncert-stat-box">
+                            <div class="ncert-stat-val">13 Subjects</div>
+                            <div class="ncert-stat-lbl">Sci, Math, Phys, Chem...</div>
+                        </div>
+                        <div class="ncert-stat-box">
+                            <div class="ncert-stat-val">0.30 Cosine</div>
+                            <div class="ncert-stat-lbl">Relevance Threshold</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model & Hyperparameters Status (Read-Only) -->
+            <div style="margin-top: auto;">
+                <div class="sidebar-section-title">
+                    <i class="fa-solid fa-sliders"></i> Engine Hyperparameters
+                </div>
+                <div class="config-status-card">
+                    <div class="config-row">
+                        <span>Sampling Temp (T):</span>
+                        <span class="config-val" id="sb-temp-val">0.70</span>
+                    </div>
+                    <div class="config-row">
+                        <span>Nucleus Top-P:</span>
+                        <span class="config-val" id="sb-topp-val">0.90</span>
+                    </div>
+                    <div class="config-row">
+                        <span>Top-K Tokens:</span>
+                        <span class="config-val" id="sb-topk-val">50</span>
+                    </div>
+                    <div class="config-row">
+                        <span>Repetition Penalty:</span>
+                        <span class="config-val" id="sb-rep-val">1.10</span>
+                    </div>
+                    <div class="config-row">
+                        <span>Execution Device:</span>
+                        <span class="config-val" id="sb-device-val">CPU</span>
+                    </div>
+                    <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.3;">
+                        Managed in VS Code: <code>config/generation_config.py</code>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT AREA ── -->
+        <main>
+            
+            <!-- ── VIEW 1: INTERACTIVE AI TUTOR CHAT ── -->
+            <div id="view-chat" style="display: flex; flex-direction: column; height: 100%; width: 100%; position: relative;">
+                
+                <!-- Drag and Drop Overlay for Document Attachment -->
+                <div id="chat-drag-overlay" class="chat-drag-overlay">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2.5rem; color: #6366f1;"></i>
+                    <div style="font-size: 1.1rem; font-weight: 600;">Drop your PDF or Presentation here</div>
+                    <div style="font-size: 0.82rem; color: #94a3b8;">Attaches and indexes your document automatically</div>
+                </div>
+
+                <!-- Centralized Learning Mode Bar -->
+                <div class="mode-selector-bar">
+                    <!-- Mode 1: Beginner -->
+                    <div class="mode-card active" data-mode="beginner" onclick="selectLearningMode('beginner')">
+                        <div class="mode-top">
+                            <span class="mode-title"><i class="fa-solid fa-seedling"></i> Beginner</span>
+                            <span style="font-size: 0.68rem; color: var(--mode-beginner); font-weight: 700;">🌱 Grade 6–8</span>
+                        </div>
+                        <div class="mode-desc">Intuitive analogies, everyday metaphors, and patient foundations.</div>
+                    </div>
+
+                    <!-- Mode 2: Intermediate -->
+                    <div class="mode-card" data-mode="intermediate" onclick="selectLearningMode('intermediate')">
+                        <div class="mode-top">
+                            <span class="mode-title"><i class="fa-solid fa-book-open"></i> Intermediate</span>
+                            <span style="font-size: 0.68rem; color: var(--mode-intermediate); font-weight: 700;">📘 Grade 9–10</span>
+                        </div>
+                        <div class="mode-desc">Standard NCERT curriculum alignment and structured academic definitions.</div>
+                    </div>
+
+                    <!-- Mode 3: Advanced -->
+                    <div class="mode-card" data-mode="advanced" onclick="selectLearningMode('advanced')">
+                        <div class="mode-top">
+                            <span class="mode-title"><i class="fa-solid fa-atom"></i> Advanced</span>
+                            <span style="font-size: 0.68rem; color: var(--mode-advanced); font-weight: 700;">🔬 Grade 11–12+</span>
+                        </div>
+                        <div class="mode-desc">Formal derivations, mathematical rigor, and systemic edge cases.</div>
+                    </div>
+
+                    <!-- Mode 4: ELI10 -->
+                    <div class="mode-card" data-mode="eli10" onclick="selectLearningMode('eli10')">
+                        <div class="mode-top">
+                            <span class="mode-title"><i class="fa-solid fa-child-reaching"></i> ELI10</span>
+                            <span style="font-size: 0.68rem; color: var(--mode-eli10); font-weight: 700;">🎈 Age 10</span>
+                        </div>
+                        <div class="mode-desc">Explain Like I'm 10: playful stories, relatable wonder, zero jargon.</div>
+                    </div>
+                </div>
+
+                <!-- Chat Thread -->
+                <div class="chat-thread-wrapper" id="chat-thread">
+                    <!-- Starter Hero -->
+                    <div class="starter-hero" id="starter-hero">
+                        <h2>Personalized AI Tutor Ready</h2>
+                        <p>
+                            Ask questions across CBSE/NCERT Classes 6–12 or attach lecture slides / reports (.pdf, .pptx) for strict document-grounded explanations.
+                        </p>
+                        <div class="starter-prompts">
+                            <div class="prompt-chip" onclick="sendStarterPrompt('Explain Newton\'s laws of motion')">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Newton's laws of motion</span>
+                            </div>
+                            <div class="prompt-chip" onclick="sendStarterPrompt('What is photosynthesis?')">
+                                <i class="fa-solid fa-leaf"></i>
+                                <span>Process of photosynthesis</span>
+                            </div>
+                            <div class="prompt-chip" onclick="sendStarterPrompt('Explain quadratic equations and their roots')">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Quadratic equations & formula</span>
+                            </div>
+                            <div class="prompt-chip" onclick="sendStarterPrompt('What is the difference between acids and bases?')">
+                                <i class="fa-solid fa-flask-vial"></i>
+                                <span>Acids versus bases</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attachment and Ingestion Status Bar -->
+                <div id="attachment-bar" class="attachment-bar" style="display: none;">
+                    <div id="attachment-pill-container" style="display: none;">
+                        <span class="attachment-pill">
+                            <i class="fa-solid fa-paperclip"></i>
+                            <span id="attached-file-name">Document.pdf</span>
+                            <button type="button" class="btn-detach-pill" onclick="detachCurrentDocument()" title="Detach document">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div id="upload-progress-container" class="upload-progress-container" style="display: none;">
+                        <div class="upload-steps">
+                            <span id="step-upload" class="upload-step"><i class="fa-solid fa-cloud-arrow-up"></i> Uploading</span>
+                            <span class="step-divider">›</span>
+                            <span id="step-extract" class="upload-step"><i class="fa-solid fa-file-lines"></i> Extracting</span>
+                            <span class="step-divider">›</span>
+                            <span id="step-index" class="upload-step"><i class="fa-solid fa-bolt"></i> Indexing</span>
+                            <span class="step-divider">›</span>
+                            <span id="step-ready" class="upload-step"><i class="fa-solid fa-check"></i> Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Bar -->
+                <div class="chat-input-bar">
+                    <button type="button" class="btn-attach" id="btn-attach" onclick="document.getElementById('chat-file-input').click()" title="Attach PDF or Presentation (.pdf, .pptx, .ppt)">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="chat-file-input" accept=".pdf,.pptx,.ppt" onchange="handleChatFileUpload(event)" style="display: none;">
+                    <div class="input-box-wrapper">
+                        <input type="text" class="chat-input-field" id="user-input-box" placeholder="Ask any academic question or inquire about your uploaded document..." autocomplete="off">
+                    </div>
+                    <button class="btn-send" id="btn-send" onclick="sendChatMessage()" title="Send Message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── VIEW 2: TEMPERATURE BENCHMARK & EVALUATION DASHBOARD ── -->
+            <div id="view-eval" class="eval-view-container">
+                <div class="eval-header-card">
+                    <div>
+                        <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 0.3rem;">
+                            Temperature-Based Randomness & Groundedness Benchmark
+                        </h2>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); max-width: 650px;">
+                            Empirical measurement of output entropy, lexical diversity (TTR & Distinct-2), semantic similarity, and factual consistency across 7 temperature levels ($T \in [0.0, 1.5]$).
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 0.6rem;">
+                        <button class="header-btn primary" id="btn-run-sweep" onclick="runTemperatureSweep()">
+                            <i class="fa-solid fa-flask"></i> Run Sweep Benchmark
+                        </button>
+                        <button class="header-btn" onclick="exportData('csv')">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </button>
+                        <button class="header-btn" onclick="exportData('json')">
+                            <i class="fa-solid fa-file-code"></i> Export JSON
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Benchmark Canvas Charts -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Lexical Diversity -->
+                    <div class="chart-box">
+                        <div class="chart-box-title">
+                            <span><i class="fa-solid fa-chart-line" style="color: #06b6d4;"></i> Lexical Diversity (TTR & Distinct-2)</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">Higher = More Vocabulary Variety</span>
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="chart-lexical"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Semantic Similarity -->
+                    <div class="chart-box">
+                        <div class="chart-box-title">
+                            <span><i class="fa-solid fa-bullseye" style="color: #f59e0b;"></i> Semantic Stability (Embedding Cosine)</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">Higher = Core Meaning Preserved</span>
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="chart-semantic"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Unique Response Ratio -->
+                    <div class="chart-box">
+                        <div class="chart-box-title">
+                            <span><i class="fa-solid fa-dice" style="color: #ec4899;"></i> Unique Response Ratio (N=5 Runs)</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">0% @ T=0.0 (Greedy) &rarr; 100% @ T&ge;0.7</span>
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="chart-unique"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Factual Groundedness -->
+                    <div class="chart-box">
+                        <div class="chart-box-title">
+                            <span><i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> Factual Groundedness with Context</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">Accuracy vs Hallucination</span>
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="chart-grounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Data Table -->
+                <div class="data-table-wrap">
+                    <table class="eval-table">
+                        <thead>
+                            <tr>
+                                <th>Temperature</th>
+                                <th>Decoding Type</th>
+                                <th>Unique Ratio</th>
+                                <th>Token TTR</th>
+                                <th>Distinct-2</th>
+                                <th>Self-BLEU</th>
+                                <th>Semantic Cosine</th>
+                                <th>Factual Match</th>
+                                <th>Mean Latency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eval-table-body">
+                            <tr><td colspan="9" style="text-align: center; color: var(--text-muted);">Loading benchmark evaluation data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ── SYSTEM TELEMETRY & DIAGNOSTICS MODAL ── -->
+    <div class="modal-overlay" id="telemetry-modal">
+        <div class="telemetry-modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-microchip" style="color: var(--accent-primary);"></i> System Telemetry & Diagnostics</h3>
+                <button class="modal-close-btn" onclick="closeTelemetryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Top Status Grid -->
+                <div class="telemetry-grid">
+                    <div class="telemetry-card">
+                        <div class="telemetry-card-title">Backend Status</div>
+                        <div class="telemetry-card-val" style="color: #10b981;">
+                            <i class="fa-solid fa-circle-check"></i> <span id="m-backend-status">Online (Healthy)</span>
+                        </div>
+                        <div class="telemetry-card-sub" id="m-device-detail">CPU Execution (FP32 precision)</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <div class="telemetry-card-title">Live Hardware</div>
+                        <div class="telemetry-card-val" id="m-gpu-stats">GPU telemetry unavailable</div>
+                        <div class="telemetry-card-sub" id="m-cpu-stats">CPU / RAM telemetry unavailable</div>
+                        <div class="telemetry-card-sub" id="m-inference-latency">Last inference: no recorded run</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <div class="telemetry-card-title">Base LLM Architecture</div>
+                        <div class="telemetry-card-val" id="m-model-name">TinyLlama-1.1B-Chat</div>
+                        <div class="telemetry-card-sub">LlamaForCausalLM (1.1 Billion Parameters)</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <div class="telemetry-card-title">Truthful Adapter Status</div>
+                        <div class="telemetry-card-val" id="m-adapter-status" style="color: #60a5fa;">
+                            Base Model Weights
+                        </div>
+                        <div class="telemetry-card-sub">PEFT/LoRA adapter config present and ready</div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <div class="telemetry-card-title">NCERT Knowledge Store</div>
+                        <div class="telemetry-card-val" style="color: #34d399;">
+                            <i class="fa-solid fa-database"></i> <span id="m-ncert-count">3,500 Vectors</span>
+                        </div>
+                        <div class="telemetry-card-sub">Classes 6, 7, 8, 9, 10, 11, 12 indexed</div>
+                    </div>
+                </div>
+
+                <!-- Active Hyperparameters Table -->
+                <div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem;">
+                        <i class="fa-solid fa-sliders"></i> Active Inference Hyperparameters
+                    </div>
+                    <table class="hyperparams-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Config Value</th>
+                                <th>Role & Mathematical Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody id="m-hyperparams-tbody">
+                            <tr><td>temperature</td><td>0.70</td><td>Scales logits: z / T prior to softmax</td></tr>
+                            <tr><td>top_p (nucleus)</td><td>0.90</td><td>Smallest token set with cumulative probability &ge; P</td></tr>
+                            <tr><td>top_k</td><td>50</td><td>Truncates distribution to top K highest-probability tokens</td></tr>
+                            <tr><td>repetition_penalty</td><td>1.10</td><td>Multiplicative discount on previously generated tokens</td></tr>
+                            <tr><td>max_new_tokens</td><td>512</td><td>Upper bound on tokens generated per inference turn</td></tr>
+                            <tr><td>random_seed</td><td>42</td><td>Seed for torch.manual_seed for reproducibility</td></tr>
+                            <tr><td>rag_threshold</td><td>0.30</td><td>Minimum cosine similarity required for context grounding</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Engineering Note -->
+                <div class="vscode-note">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <strong>Engineering Note:</strong> VidyaMantra enforces configuration as code. All model hyperparameters are managed in <code>config/generation_config.py</code> in VS Code. Any parameter edits hot-reload automatically without requiring a backend restart.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- ── APPLICATION JAVASCRIPT LOGIC ── -->
+    <script>
+        // Configure marked to render external links safely with target="_blank"
+        if (window.marked) {
+            const renderer = new marked.Renderer();
+            const defaultLink = renderer.link.bind(renderer);
+            renderer.link = function(href, title, text) {
+                const html = defaultLink(href, title, text);
+                return html.replace('<a ', '<a target="_blank" rel="noopener noreferrer" ');
+            };
+            marked.setOptions({ renderer: renderer, breaks: true });
+        }
+
+        // State (persisted across refresh via localStorage + SQLite)
+        let conversationId = localStorage.getItem('vidyamantra_conv_id') || ('conv_' + Date.now());
+        localStorage.setItem('vidyamantra_conv_id', conversationId);
+        let currentMode = localStorage.getItem('vidyamantra_mode') || 'beginner';
+        let isGenerating = false;
+        let activeDocName = null;
+        let activeDocType = null;
+        let lastSourceState = { source_type: 'NCERT', display_source: 'NCERT Knowledge' };
+        let activeExperimentData = null;
+
+        // Init on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            applyModeCardSelection(currentMode);
+            await fetchUserProfile();
+            await fetchTelemetry();
+            await restoreConversationState();
+            await fetchDocuments();
+            loadBenchmarkData();
+            initDragAndDrop();
+
+            // Close document dropdown menus when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.doc-actions-group')) {
+                    document.querySelectorAll('.doc-dropdown.open').forEach(d => d.classList.remove('open'));
+                }
+            });
+
+            // Set enter key listener
+            document.getElementById('user-input-box').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+        });
+
+        function applyModeCardSelection(mode) {
+            currentMode = ['beginner', 'intermediate', 'advanced', 'eli10'].includes(mode) ? mode : 'beginner';
+            localStorage.setItem('vidyamantra_mode', currentMode);
+            document.querySelectorAll('.mode-card').forEach(card => {
+                if (card.getAttribute('data-mode') === currentMode) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+
+        async function fetchUserProfile() {
+            try {
+                const res = await fetch('/api/profile');
+                if (!res.ok) return;
+                const profile = await res.json();
+                const nameEl = document.getElementById('user-profile-name');
+                const avatarEl = document.getElementById('user-profile-avatar');
+                if (nameEl && profile.display_name) nameEl.textContent = profile.display_name;
+                if (avatarEl && profile.avatar) avatarEl.textContent = profile.avatar;
+            } catch (err) {
+                console.warn('Could not load user profile:', err);
+            }
+        }
+
+        async function restoreConversationState() {
+            try {
+                const res = await fetch(`/api/conversation/${encodeURIComponent(conversationId)}`);
+                if (!res.ok) return;
+                const state = await res.json();
+                if (state.mode) {
+                    applyModeCardSelection(state.mode);
+                }
+                if (state.active_document) {
+                    activeDocName = state.active_document;
+                }
+                if (state.messages && state.messages.length > 0) {
+                    const hero = document.getElementById('starter-hero');
+                    if (hero) hero.remove();
+                    state.messages.forEach((msg, idx) => {
+                        if (msg.sender === 'user') {
+                            appendUserMessage(msg.text);
+                        } else if (msg.sender === 'assistant') {
+                            const detail = msg.hallucination_detail || '';
+                            let srcType = 'NCERT';
+                            let dispSrc = 'NCERT Knowledge';
+                            if (detail.includes('DOCUMENT')) { srcType = 'DOCUMENT'; dispSrc = `Uploaded Document: ${activeDocName || 'Document'}`; }
+                            else if (detail.includes('WEB_SEARCH')) { srcType = 'WEB_SEARCH'; dispSrc = 'Web Research'; }
+                            else if (detail.includes('AWAITING_RESEARCH')) { srcType = 'AWAITING_RESEARCH'; dispSrc = 'Awaiting Research Confirmation'; }
+                            else if (detail.includes('CONVERSATIONAL')) { srcType = 'CONVERSATIONAL'; dispSrc = 'General Conversation'; }
+                            const isPendingLast = (idx === state.messages.length - 1) && srcType === 'AWAITING_RESEARCH' && Boolean(state.pending_research);
+                            appendAssistantResponse({
+                                response: msg.text,
+                                source_type: srcType,
+                                display_source: dispSrc,
+                                citations: [],
+                                retrieved_chunks: [],
+                                requires_confirmation: isPendingLast,
+                                latency: null,
+                            });
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Could not restore conversation state:', err);
+            }
+        }
+
+        // View Switcher (Chat vs Eval)
+        function switchView(viewName) {
+            const chatView = document.getElementById('view-chat');
+            const evalView = document.getElementById('view-eval');
+            const btnChat = document.getElementById('btn-nav-chat');
+            const btnEval = document.getElementById('btn-nav-eval');
+
+            if (viewName === 'eval') {
+                chatView.style.display = 'none';
+                evalView.classList.add('active');
+                btnChat.classList.remove('primary');
+                btnEval.classList.add('primary');
+                if (activeExperimentData) {
+                    renderCharts(activeExperimentData);
+                }
+            } else {
+                chatView.style.display = 'flex';
+                evalView.classList.remove('active');
+                btnEval.classList.remove('primary');
+                btnChat.classList.add('primary');
+            }
+        }
+
+        // Learning Mode Selection
+        function selectLearningMode(mode) {
+            applyModeCardSelection(mode);
+            showToast(`Learning Mode: ${currentMode.toUpperCase()} active`, 'success');
+        }
+
+        // Starter prompt helper
+        function sendStarterPrompt(text) {
+            document.getElementById('user-input-box').value = text;
+            sendChatMessage();
+        }
+
+        // Send Chat Message (or explicit research confirmation button action)
+        async function sendChatMessage(overrideText = null, researchAction = null) {
+            const inputField = document.getElementById('user-input-box');
+            const question = (overrideText !== null ? overrideText : inputField.value).trim();
+            if (!question || isGenerating) return;
+
+            const hero = document.getElementById('starter-hero');
+            if (hero) hero.remove();
+
+            appendUserMessage(question);
+            if (overrideText === null) inputField.value = '';
+
+            isGenerating = true;
+            document.getElementById('btn-send').disabled = true;
+
+            const thinkingId = appendThinkingBubble();
+
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question: question,
+                        mode: currentMode,
+                        conversation_id: conversationId,
+                        active_document: activeDocName,
+                        research_action: researchAction,
+                        confirm_out_of_syllabus: true,
+                        stream: false
+                    })
+                });
+
+                removeThinkingBubble(thinkingId);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (typeof data.active_document !== 'undefined') {
+                        activeDocName = data.active_document;
+                    }
+                    lastSourceState = {
+                        source_type: data.source_type,
+                        display_source: data.display_source,
+                    };
+                    updateDynamicSourceBadge(data.source_type, data.display_source, activeDocName);
+                    appendAssistantResponse(data);
+                } else {
+                    const err = await response.json();
+                    appendErrorResponse(err.error || "Inference server error");
+                }
+            } catch (err) {
+                removeThinkingBubble(thinkingId);
+                appendErrorResponse("Network error: Unable to reach VidyaMantra server.");
+            } finally {
+                isGenerating = false;
+                document.getElementById('btn-send').disabled = false;
+                scrollToBottom();
+            }
+        }
+
+        function handleResearchConfirmClick(btnWrapId, action) {
+            const wrap = document.getElementById(btnWrapId);
+            if (wrap) {
+                wrap.querySelectorAll('button').forEach(b => b.disabled = true);
+            }
+            const labelText = action === 'confirm' ? 'Yes, Research It' : 'No, Stay with NCERT';
+            sendChatMessage(labelText, action);
+        }
+
+        function appendUserMessage(text) {
+            const thread = document.getElementById('chat-thread');
+            const row = document.createElement('div');
+            row.className = 'message-row user';
+            row.innerHTML = `
+                <div class="msg-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="msg-bubble-wrap">
+                    <div class="msg-bubble">${escapeHtml(text)}</div>
+                </div>
+            `;
+            thread.appendChild(row);
+            scrollToBottom();
+        }
+
+        function appendThinkingBubble() {
+            const id = 'thinking-' + Date.now();
+            const thread = document.getElementById('chat-thread');
+            const row = document.createElement('div');
+            row.className = 'message-row assistant';
+            row.id = id;
+            row.innerHTML = `
+                <div class="msg-avatar"><i class="fa-solid fa-brain"></i></div>
+                <div class="msg-bubble-wrap">
+                    <div class="msg-bubble thinking-bubble">
+                        <div class="dot-pulse"></div>
+                        <div class="dot-pulse"></div>
+                        <div class="dot-pulse"></div>
+                    </div>
+                </div>
+            `;
+            thread.appendChild(row);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeThinkingBubble(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function renderCitationEntry(cit) {
+            const raw = String(cit || '');
+            // Convert markdown link [Title](https://...) to clickable anchor
+            const mdMatch = raw.match(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/);
+            if (mdMatch) {
+                return `<a href="${escapeHtml(mdMatch[2])}" target="_blank" rel="noopener noreferrer">${escapeHtml(mdMatch[1])} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65em;"></i></a>`;
+            }
+            const urlMatch = raw.match(/(https?:\/\/[^\s)]+)/);
+            if (urlMatch) {
+                const url = urlMatch[1];
+                const label = raw.replace(url, '').trim() || url;
+                return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65em;"></i></a>`;
+            }
+            return escapeHtml(raw);
+        }
+
+        function appendAssistantResponse(data) {
+            const thread = document.getElementById('chat-thread');
+            const row = document.createElement('div');
+            row.className = 'message-row assistant';
+
+            const srcType = data.source_type || 'NCERT';
+
+            // Citation badge logic
+            let citationHtml = '';
+            if (srcType === 'DOCUMENT_RAG' || srcType === 'DOCUMENT') {
+                const firstCit = data.citations && data.citations.length > 0 ? data.citations[0] : (activeDocName || "Uploaded Document");
+                citationHtml = `<span class="citation-badge document"><i class="fa-solid fa-file-pdf"></i> ${escapeHtml(firstCit)}</span>`;
+            } else if (srcType === 'AWAITING_RESEARCH') {
+                citationHtml = `<span class="citation-badge confirmation"><i class="fa-solid fa-circle-question"></i> Confirmation Required (Outside NCERT)</span>`;
+            } else if (srcType === 'WEB_SEARCH') {
+                const firstCit = data.citations && data.citations.length > 0 ? data.citations[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : "Web Research (Verified Sources)";
+                citationHtml = `<span class="citation-badge web-search"><i class="fa-solid fa-globe"></i> ${escapeHtml(firstCit)}</span>`;
+            } else if (srcType === 'CONVERSATIONAL' || srcType === 'GREETING') {
+                citationHtml = `<span class="citation-badge conversational"><i class="fa-solid fa-comments"></i> General Conversation</span>`;
+            } else if (data.hallucination && data.hallucination.abstained) {
+                citationHtml = `<span class="citation-badge abstention"><i class="fa-solid fa-triangle-exclamation"></i> Out-of-Context Abstention</span>`;
+            } else if (srcType === 'NCERT_KNOWLEDGE' || srcType === 'NCERT') {
+                const firstCit = data.citations && data.citations.length > 0 ? data.citations[0] : "NCERT Curriculum (Classes 6–12)";
+                citationHtml = `<span class="citation-badge ncert"><i class="fa-solid fa-book"></i> ${escapeHtml(firstCit)}</span>`;
+            } else {
+                citationHtml = `<span class="citation-badge ncert"><i class="fa-solid fa-brain"></i> ${escapeHtml(data.display_source || 'VidyaMantra')}</span>`;
+            }
+
+            // Mode Badge
+            const modeBadge = `<span class="persona-badge ${currentMode}">${currentMode}</span>`;
+
+            // Grounded Passages Accordion
+            let accordionHtml = '';
+            if (data.retrieved_chunks && data.retrieved_chunks.length > 0) {
+                const accId = 'acc-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                let passagesList = '';
+                data.retrieved_chunks.forEach((chunk, i) => {
+                    let chunkSrc = 'Curriculum / Source';
+                    let chunkText = '';
+                    let chunkScore = '';
+                    if (typeof chunk === 'string') {
+                        if (chunk.startsWith('[') && chunk.includes(']')) {
+                            const closeIdx = chunk.indexOf(']');
+                            chunkSrc = chunk.slice(1, closeIdx);
+                            chunkText = chunk.slice(closeIdx + 1).trim();
+                        } else {
+                            chunkText = chunk;
+                        }
+                    } else if (typeof chunk === 'object' && chunk !== null) {
+                        chunkSrc = chunk.source || 'Curriculum';
+                        chunkText = chunk.text || '';
+                        if (chunk.score) chunkScore = `(Score: ${Number(chunk.score).toFixed(4)})`;
+                    }
+                    passagesList += `
+                        <div class="passage-item">
+                            <div class="passage-source">[Passage ${i+1}] Source: ${escapeHtml(chunkSrc)} ${chunkScore}</div>
+                            <div>"${escapeHtml(chunkText)}"</div>
+                        </div>
+                    `;
+                });
+
+                accordionHtml = `
+                    <div class="evidence-accordion">
+                        <div class="evidence-header" onclick="toggleAccordion('${accId}', this)">
+                            <span><i class="fa-solid fa-magnifying-glass"></i> Grounded in ${data.retrieved_chunks.length} reference passages</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="evidence-body" id="${accId}" style="display: none;">
+                            ${passagesList}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Clickable Sources Footer (especially for Web Research & Multi-Page Document citations)
+            let citationsFooterHtml = '';
+            if (Array.isArray(data.citations) && data.citations.length > 0 && srcType !== 'CONVERSATIONAL' && srcType !== 'AWAITING_RESEARCH') {
+                const itemsHtml = data.citations.map(c => `<li>${renderCitationEntry(c)}</li>`).join('');
+                citationsFooterHtml = `
+                    <div class="citations-footer">
+                        <div class="citations-footer-title"><i class="fa-solid fa-link"></i> Sources & Citations</div>
+                        <ul>${itemsHtml}</ul>
+                    </div>
+                `;
+            }
+
+            // Interactive Out-of-Syllabus Research Confirmation Actions
+            let confirmActionsHtml = '';
+            if (data.requires_confirmation) {
+                const confirmWrapId = 'confirm-wrap-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                confirmActionsHtml = `
+                    <div class="research-confirm-actions" id="${confirmWrapId}">
+                        <button class="btn-confirm-yes" onclick="handleResearchConfirmClick('${confirmWrapId}', 'confirm')">
+                            <i class="fa-solid fa-magnifying-glass"></i> Yes, Research It
+                        </button>
+                        <button class="btn-confirm-no" onclick="handleResearchConfirmClick('${confirmWrapId}', 'decline')">
+                            <i class="fa-solid fa-book"></i> No, Stay with NCERT
+                        </button>
+                    </div>
+                `;
+            }
+
+            // Render Markdown text
+            const renderedMarkdown = marked.parse(data.response || '');
+            const latencyText = data.latency ? `${data.latency}s` : 'History';
+            const showModeReexplain = (srcType !== 'CONVERSATIONAL' && srcType !== 'GREETING' && srcType !== 'AWAITING_RESEARCH');
+
+            const copyId = 'copy-btn-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            row.innerHTML = `
+                <div class="msg-avatar"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="msg-bubble-wrap">
+                    <div class="assistant-meta-bar">
+                        ${modeBadge}
+                        ${citationHtml}
+                        <span style="font-size: 0.68rem; color: var(--text-muted); margin-left: auto;">
+                            <i class="fa-solid fa-stopwatch"></i> ${latencyText}
+                        </span>
+                    </div>
+                    <div class="msg-bubble math-render-target">
+                        ${renderedMarkdown}
+                    </div>
+                    ${confirmActionsHtml}
+                    ${citationsFooterHtml}
+                    ${accordionHtml}
+                    <div class="response-actions">
+                        <button class="action-pill" id="${copyId}" onclick="copyAnswerText(this, \`${escapeJs(data.response || '')}\`)">
+                            <i class="fa-regular fa-copy"></i> Copy Answer
+                        </button>
+                        ${showModeReexplain ? `
+                        <button class="action-pill" onclick="reExplainInMode('eli10')">
+                            <i class="fa-solid fa-child"></i> Simplify to ELI10
+                        </button>
+                        <button class="action-pill" onclick="reExplainInMode('advanced')">
+                            <i class="fa-solid fa-atom"></i> Deep Dive (Advanced)
+                        </button>` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Ensure clickable links inside response markdown open safely in new tab
+            row.querySelectorAll('.msg-bubble a').forEach((a) => {
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+            });
+
+            thread.appendChild(row);
+
+            // Typeset Math using KaTeX
+            if (window.renderMathInElement) {
+                renderMathInElement(row.querySelector('.math-render-target'), {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
+
+            // Syntax highlighting for code blocks
+            row.querySelectorAll('pre code').forEach((block) => {
+                if (window.hljs) hljs.highlightElement(block);
+            });
+
+            scrollToBottom();
+        }
+
+        function appendErrorResponse(errorMsg) {
+            const thread = document.getElementById('chat-thread');
+            const row = document.createElement('div');
+            row.className = 'message-row assistant';
+            row.innerHTML = `
+                <div class="msg-avatar"><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i></div>
+                <div class="msg-bubble-wrap">
+                    <div class="msg-bubble" style="border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;">
+                        <i class="fa-solid fa-circle-exclamation"></i> ${escapeHtml(errorMsg)}
+                    </div>
+                </div>
+            `;
+            thread.appendChild(row);
+            scrollToBottom();
+        }
+
+        function toggleAccordion(id, headerEl) {
+            const body = document.getElementById(id);
+            const chevron = headerEl.querySelector('.fa-chevron-down, .fa-chevron-up');
+            if (body.style.display === 'none' || body.style.display === '') {
+                body.style.display = 'flex';
+                if (chevron) chevron.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                body.style.display = 'none';
+                if (chevron) chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+
+        function copyAnswerText(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Answer';
+                }, 2000);
+            });
+        }
+
+        function reExplainInMode(mode) {
+            selectLearningMode(mode);
+            const messages = document.querySelectorAll('.message-row.user .msg-bubble');
+            if (messages.length > 0) {
+                const lastQuestion = messages[messages.length - 1].textContent.trim();
+                document.getElementById('user-input-box').value = lastQuestion;
+                sendChatMessage();
+            }
+        }
+
+        function clearCurrentChat() {
+            conversationId = 'conv_' + Date.now();
+            localStorage.setItem('vidyamantra_conv_id', conversationId);
+            activeDocName = null;
+            lastSourceState = { source_type: 'NCERT', display_source: 'NCERT Knowledge' };
+            updateDynamicSourceBadge('NCERT', 'NCERT Knowledge', null);
+
+            const thread = document.getElementById('chat-thread');
+            thread.innerHTML = `
+                <div class="starter-hero" id="starter-hero">
+                    <h2>Personalized AI Tutor Ready</h2>
+                    <p>Ask questions across CBSE/NCERT Classes 6–12 or upload your lecture slides (.pdf, .pptx) for strict document-grounded explanations.</p>
+                    <div class="starter-prompts">
+                        <div class="prompt-chip" onclick="sendStarterPrompt('Explain Newton\\'s laws of motion')"><i class="fa-solid fa-bolt"></i><span>Newton's laws of motion</span></div>
+                        <div class="prompt-chip" onclick="sendStarterPrompt('What is photosynthesis?')"><i class="fa-solid fa-leaf"></i><span>Process of photosynthesis</span></div>
+                        <div class="prompt-chip" onclick="sendStarterPrompt('Explain the Dandi March')"><i class="fa-solid fa-flag"></i><span>Explain the Dandi March</span></div>
+                        <div class="prompt-chip" onclick="sendStarterPrompt('What is the iPhone 18 Pro?')"><i class="fa-solid fa-globe"></i><span>Research an external topic</span></div>
+                    </div>
+                </div>
+            `;
+            fetchDocuments();
+            showToast("New conversation started", "success");
+        }
+
+        function scrollToBottom() {
+            const thread = document.getElementById('chat-thread');
+            thread.scrollTop = thread.scrollHeight;
+        }
+
+        // ── FILE UPLOAD & CHATGPT-STYLE ATTACHMENT ──
+        async function uploadAndAttachFile(file) {
+            if (!file) return;
+            const allowed = ['.pdf', '.pptx', '.ppt'];
+            const lowerName = file.name.toLowerCase();
+            if (!allowed.some(ext => lowerName.endsWith(ext))) {
+                showToast("Please upload a supported document (.pdf, .pptx, .ppt)", "error");
+                return;
+            }
+
+            const attachmentBar = document.getElementById('attachment-bar');
+            const pillContainer = document.getElementById('attachment-pill-container');
+            const progressContainer = document.getElementById('upload-progress-container');
+            const stepUpload = document.getElementById('step-upload');
+            const stepExtract = document.getElementById('step-extract');
+            const stepIndex = document.getElementById('step-index');
+            const stepReady = document.getElementById('step-ready');
+
+            attachmentBar.style.display = 'flex';
+            pillContainer.style.display = 'none';
+            progressContainer.style.display = 'block';
+
+            // Stage 1: Uploading
+            stepUpload.className = 'upload-step active';
+            stepExtract.className = 'upload-step';
+            stepIndex.className = 'upload-step';
+            stepReady.className = 'upload-step';
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('conversation_id', conversationId);
+
+            // Progress stage animations
+            const tExtract = setTimeout(() => {
+                stepUpload.className = 'upload-step done';
+                stepExtract.className = 'upload-step active';
+            }, 350);
+
+            const tIndex = setTimeout(() => {
+                stepExtract.className = 'upload-step done';
+                stepIndex.className = 'upload-step active';
+            }, 900);
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                clearTimeout(tExtract);
+                clearTimeout(tIndex);
+
+                const res = await response.json();
+                if (response.ok) {
+                    stepUpload.className = 'upload-step done';
+                    stepExtract.className = 'upload-step done';
+                    stepIndex.className = 'upload-step done';
+                    stepReady.className = 'upload-step done';
+
+                    showToast(`Attached ${res.filename} ready for questions!`, 'success');
+
+                    setTimeout(async () => {
+                        progressContainer.style.display = 'none';
+                        await fetchDocuments();
+                        await fetchTelemetry();
+                    }, 500);
+                } else {
+                    progressContainer.style.display = 'none';
+                    attachmentBar.style.display = 'none';
+                    showToast(res.error || "Upload failed", 'error');
+                }
+            } catch (err) {
+                clearTimeout(tExtract);
+                clearTimeout(tIndex);
+                progressContainer.style.display = 'none';
+                attachmentBar.style.display = 'none';
+                showToast("Network error uploading file", 'error');
+            }
+        }
+
+        function handleChatFileUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadAndAttachFile(file);
+            }
+            e.target.value = '';
+        }
+
+        async function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadAndAttachFile(file);
+            }
+            e.target.value = '';
+        }
+
+        // Drag & Drop Setup for the Chat Container
+        function initDragAndDrop() {
+            const viewChat = document.getElementById('view-chat');
+            const overlay = document.getElementById('chat-drag-overlay');
+            if (!viewChat || !overlay) return;
+
+            let dragCounter = 0;
+
+            viewChat.addEventListener('dragenter', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dragCounter++;
+                overlay.classList.add('active');
+            });
+
+            viewChat.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+
+            viewChat.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dragCounter--;
+                if (dragCounter <= 0) {
+                    dragCounter = 0;
+                    overlay.classList.remove('active');
+                }
+            });
+
+            viewChat.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dragCounter = 0;
+                overlay.classList.remove('active');
+
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    uploadAndAttachFile(file);
+                }
+            });
+        }
+
+        // Fetch Ingested Documents
+        async function fetchDocuments(overrideConv = null) {
+            try {
+                const cid = overrideConv || conversationId;
+                const response = await fetch(`/api/documents?conversation_id=${encodeURIComponent(cid)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    renderDocumentsList(data.documents || [], data.active_document);
+                }
+            } catch (err) {
+                console.error("Error fetching documents:", err);
+            }
+        }
+
+        function toggleDocDropdown(event, menuId) {
+            event.stopPropagation();
+            const target = document.getElementById(menuId);
+            const wasOpen = target && target.classList.contains('open');
+            document.querySelectorAll('.doc-dropdown.open').forEach(d => d.classList.remove('open'));
+            if (target && !wasOpen) {
+                target.classList.add('open');
+            }
+        }
+
+        function renderDocumentsList(docs, activeDoc) {
+            const container = document.getElementById('sidebar-doc-list');
+            container.innerHTML = '';
+
+            activeDocName = activeDoc || null;
+            if (activeDocName) {
+                updateDynamicSourceBadge('DOCUMENT', `Uploaded Document: ${activeDocName}`, activeDocName);
+            } else {
+                const fallbackType = (lastSourceState && lastSourceState.source_type && lastSourceState.source_type !== 'DOCUMENT')
+                    ? lastSourceState.source_type
+                    : 'NCERT';
+                const fallbackDisp = (lastSourceState && lastSourceState.source_type && lastSourceState.source_type !== 'DOCUMENT')
+                    ? lastSourceState.display_source
+                    : 'NCERT Knowledge';
+                updateDynamicSourceBadge(fallbackType, fallbackDisp, null);
+            }
+
+            if (docs.length === 0) {
+                container.innerHTML = `<div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; padding: 0.8rem;">No uploaded documents yet. NCERT Mode is active.</div>`;
+                return;
+            }
+
+            docs.forEach((doc, idx) => {
+                const isActive = (doc.filename === activeDoc);
+                const item = document.createElement('div');
+                item.className = `doc-item ${isActive ? 'active' : ''}`;
+
+                const isPpt = doc.filename.toLowerCase().endsWith('.pptx') || doc.filename.toLowerCase().endsWith('.ppt');
+                const iconClass = isPpt ? 'fa-file-powerpoint' : 'fa-file-pdf';
+                const pageLabel = isPpt ? `${doc.page_count || 1} slides` : `${doc.page_count || 1} pages`;
+                const docStatus = doc.doc_status || 'Indexed';
+                const menuId = `doc-menu-${idx}`;
+                const safeJsFilename = escapeJs(doc.filename);
+
+                item.innerHTML = `
+                    <div class="doc-item-left">
+                        <i class="fa-solid ${iconClass} doc-type-icon"></i>
+                        <div style="overflow: hidden;">
+                            <div class="doc-name" title="${escapeHtml(doc.filename)}">${escapeHtml(doc.filename)}</div>
+                            <div class="doc-meta">${pageLabel} &bull; ${escapeHtml(docStatus)}</div>
+                        </div>
+                    </div>
+                    <div class="doc-actions-group">
+                        ${isActive ?
+                            `<button class="btn-detach-doc" onclick="detachCurrentDocument()" title="Remove from active chat"><i class="fa-solid fa-xmark"></i> Active</button>` :
+                            `<button class="doc-action-btn" onclick="setActiveDocument('${safeJsFilename}')">Select</button>`
+                        }
+                        <button class="doc-menu-btn" onclick="toggleDocDropdown(event, '${menuId}')" title="Document options" aria-label="Document options">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                        <div class="doc-dropdown" id="${menuId}" onclick="event.stopPropagation()">
+                            ${isActive ?
+                                `<button class="doc-dropdown-item" onclick="detachCurrentDocument(); document.querySelectorAll('.doc-dropdown.open').forEach(d=>d.classList.remove('open'));"><i class="fa-solid fa-link-slash"></i> Remove from active chat</button>` :
+                                `<button class="doc-dropdown-item" onclick="setActiveDocument('${safeJsFilename}'); document.querySelectorAll('.doc-dropdown.open').forEach(d=>d.classList.remove('open'));"><i class="fa-solid fa-paperclip"></i> Use in active chat</button>`
+                            }
+                            <button class="doc-dropdown-item danger" onclick="deleteDocumentPermanently('${safeJsFilename}')"><i class="fa-solid fa-trash"></i> Delete permanently</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        async function setActiveDocument(filename) {
+            try {
+                const response = await fetch('/api/documents/active', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ active_document: filename, conversation_id: conversationId })
+                });
+                if (response.ok) {
+                    lastSourceState = { source_type: 'DOCUMENT', display_source: `Uploaded Document: ${filename}` };
+                    showToast(`Attached: ${filename}`, 'success');
+                    await fetchDocuments();
+                } else {
+                    const err = await response.json().catch(() => ({}));
+                    showToast(err.error || "Failed to attach document", 'error');
+                }
+            } catch (err) {
+                showToast("Failed to switch document", 'error');
+            }
+        }
+
+        async function detachCurrentDocument() {
+            try {
+                const response = await fetch('/api/documents/detach', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ conversation_id: conversationId })
+                });
+                if (response.ok) {
+                    lastSourceState = { source_type: 'NCERT', display_source: 'NCERT Knowledge' };
+                    showToast("Detached document from active chat (kept in library)", 'success');
+                    await fetchDocuments();
+                }
+            } catch (err) {
+                showToast("Failed to detach document", 'error');
+            }
+        }
+
+        async function deleteDocumentPermanently(filename) {
+            document.querySelectorAll('.doc-dropdown.open').forEach(d => d.classList.remove('open'));
+            if (!confirm(`Permanently delete "${filename}" from disk, vector index, and library?`)) {
+                return;
+            }
+            try {
+                const response = await fetch(`/api/documents/${encodeURIComponent(filename)}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ conversation_id: conversationId })
+                });
+                const res = await response.json().catch(() => ({}));
+                if (response.ok && (res.status === 'success' || res.status === 'deleted')) {
+                    if (activeDocName === filename) {
+                        activeDocName = null;
+                        lastSourceState = { source_type: 'NCERT', display_source: 'NCERT Knowledge' };
+                    }
+                    showToast(`Deleted "${filename}" permanently (${res.removed_chunks || 0} chunks removed)`, 'success');
+                    await fetchDocuments();
+                    await fetchTelemetry();
+                } else {
+                    showToast(res.error || `Failed to delete ${filename}`, 'error');
+                }
+            } catch (err) {
+                showToast(`Error deleting ${filename}`, 'error');
+            }
+        }
+
+        function updateDynamicSourceBadge(sourceType, displaySource, activeDoc) {
+            const badge = document.getElementById('active-source-badge');
+            const text = document.getElementById('active-source-text');
+            const detachBtn = document.getElementById('btn-detach-header');
+            const sbMode = document.getElementById('sb-routing-mode');
+
+            const attachmentBar = document.getElementById('attachment-bar');
+            const pillContainer = document.getElementById('attachment-pill-container');
+            const attachedFileName = document.getElementById('attached-file-name');
+            const inputField = document.getElementById('user-input-box');
+
+            const effectiveDoc = (typeof activeDoc !== 'undefined') ? activeDoc : activeDocName;
+            const normType = (sourceType || (effectiveDoc ? 'DOCUMENT' : 'NCERT')).toUpperCase();
+
+            if (effectiveDoc) {
+                badge.className = 'active-source-pill doc-mode';
+                text.textContent = displaySource && normType === 'DOCUMENT'
+                    ? displaySource
+                    : `Uploaded Document: ${effectiveDoc}`;
+                detachBtn.style.display = 'inline-flex';
+                sbMode.textContent = `Document Mode (${effectiveDoc})`;
+                sbMode.style.color = '#06b6d4';
+
+                if (attachmentBar && pillContainer && attachedFileName) {
+                    attachmentBar.style.display = 'flex';
+                    pillContainer.style.display = 'block';
+                    attachedFileName.textContent = `Attached: ${effectiveDoc}`;
+                }
+                if (inputField) {
+                    inputField.placeholder = `Ask any question about ${effectiveDoc}...`;
+                }
+            } else if (normType === 'WEB_SEARCH') {
+                badge.className = 'active-source-pill web-mode';
+                text.textContent = displaySource || 'Web Research';
+                detachBtn.style.display = 'none';
+                sbMode.textContent = 'Web Research';
+                sbMode.style.color = '#f59e0b';
+                if (attachmentBar && pillContainer) {
+                    attachmentBar.style.display = 'none';
+                    pillContainer.style.display = 'none';
+                }
+                if (inputField) inputField.placeholder = 'Ask any academic question or attach your document...';
+            } else if (normType === 'AWAITING_RESEARCH') {
+                badge.className = 'active-source-pill confirm-mode';
+                text.textContent = displaySource || 'Awaiting Research Confirmation';
+                detachBtn.style.display = 'none';
+                sbMode.textContent = 'Confirm Research?';
+                sbMode.style.color = '#d97706';
+                if (attachmentBar && pillContainer) {
+                    attachmentBar.style.display = 'none';
+                    pillContainer.style.display = 'none';
+                }
+                if (inputField) inputField.placeholder = 'Reply "Yes" to research or "No" to stay in NCERT...';
+            } else if (normType === 'CONVERSATIONAL' || normType === 'GREETING') {
+                badge.className = 'active-source-pill conv-mode';
+                text.textContent = displaySource || 'General Conversation';
+                detachBtn.style.display = 'none';
+                sbMode.textContent = 'Conversational';
+                sbMode.style.color = '#ec4899';
+                if (attachmentBar && pillContainer) {
+                    attachmentBar.style.display = 'none';
+                    pillContainer.style.display = 'none';
+                }
+                if (inputField) inputField.placeholder = 'Chat naturally, ask an NCERT question, or attach a document...';
+            } else {
+                badge.className = 'active-source-pill';
+                text.textContent = displaySource || 'NCERT Knowledge';
+                detachBtn.style.display = 'none';
+                sbMode.textContent = 'NCERT Classes 6–12';
+                sbMode.style.color = '#10b981';
+
+                if (attachmentBar && pillContainer) {
+                    attachmentBar.style.display = 'none';
+                    pillContainer.style.display = 'none';
+                }
+                if (inputField) {
+                    inputField.placeholder = 'Ask any academic question or attach your document...';
+                }
+            }
+        }
+
+        function updateActiveSourceBadge(activeDoc) {
+            updateDynamicSourceBadge(activeDoc ? 'DOCUMENT' : 'NCERT', activeDoc ? `Uploaded Document: ${activeDoc}` : 'NCERT Knowledge', activeDoc);
+        }
+
+        // ── TELEMETRY & SYSTEM STATUS ──
+        async function fetchTelemetry() {
+            try {
+                const response = await fetch('/api/system/status');
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Update Modal
+                    document.getElementById('m-backend-status').textContent = (data.status === 'healthy' || data.status === 'online') ? 'Online (Healthy)' : data.status;
+                    document.getElementById('m-device-detail').textContent = `${data.device.toUpperCase()} execution environment`;
+                    const gpu = data.gpu;
+                    document.getElementById('m-gpu-stats').textContent = gpu
+                        ? `${gpu.name} · ${gpu.utilization_percent}% · ${gpu.vram_used_mib}/${gpu.vram_total_mib} MiB VRAM · ${gpu.temperature_c}°C`
+                        : 'NVIDIA telemetry unavailable';
+                    const cpu = data.cpu;
+                    document.getElementById('m-cpu-stats').textContent = cpu
+                        ? `CPU ${cpu.utilization_percent}% · RAM ${cpu.ram_used_mib}/${cpu.ram_total_mib} MiB`
+                        : 'CPU / RAM telemetry unavailable';
+                    document.getElementById('m-inference-latency').textContent = data.last_inference_latency_seconds == null
+                        ? `Model device: ${data.model_device} · Last inference: no recorded run`
+                        : `Model device: ${data.model_device} · Last inference: ${(data.last_inference_latency_seconds * 1000).toFixed(0)} ms`;
+                    document.getElementById('m-model-name').textContent = data.model_name;
+                    document.getElementById('m-adapter-status').textContent = data.adapter_status_label || data.adapter_status || 'Base Mode';
+                    if (data.adapter_loaded) {
+                        document.getElementById('m-adapter-status').style.color = '#34d399';
+                    }
+
+                    const ncertStats = data.ncert_index || data.ncert_knowledge_base;
+                    if (ncertStats) {
+                        document.getElementById('m-ncert-count').textContent = `${ncertStats.total_records.toLocaleString()} Curated Records`;
+                        document.getElementById('ncert-stat-records').textContent = ncertStats.total_records.toLocaleString();
+                    }
+
+                    // Update sidebar config indicators
+                    if (data.generation_config) {
+                        const cfg = data.generation_config;
+                        document.getElementById('sb-temp-val').textContent = Number(cfg.temperature || 0.7).toFixed(2);
+                        document.getElementById('sb-topp-val').textContent = Number(cfg.top_p || 0.9).toFixed(2);
+                        document.getElementById('sb-topk-val').textContent = cfg.top_k || 50;
+                        document.getElementById('sb-rep-val').textContent = Number(cfg.repetition_penalty || 1.1).toFixed(2);
+                        document.getElementById('sb-device-val').textContent = (data.device || 'cpu').toUpperCase();
+                    }
+                }
+            } catch (err) {
+                console.error("Error fetching telemetry:", err);
+            }
+        }
+
+        function openTelemetryModal() {
+            fetchTelemetry();
+            document.getElementById('telemetry-modal').classList.add('open');
+            if (window.telemetryRefreshTimer) clearInterval(window.telemetryRefreshTimer);
+            window.telemetryRefreshTimer = setInterval(() => {
+                if (document.getElementById('telemetry-modal').classList.contains('open')) fetchTelemetry();
+            }, 5000);
+        }
+
+        function closeTelemetryModal() {
+            document.getElementById('telemetry-modal').classList.remove('open');
+            if (window.telemetryRefreshTimer) clearInterval(window.telemetryRefreshTimer);
+        }
+
+        // Close on escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeTelemetryModal();
+        });
+
+        // ── BENCHMARK & EVALUATION LOGIC ──
+        async function loadBenchmarkData() {
+            try {
+                const response = await fetch('/api/experiment/temperature');
+                if (response.ok) {
+                    const data = await response.json();
+                    activeExperimentData = data;
+                    renderBenchmarkTable(data);
+                    renderCharts(data);
+                }
+            } catch (err) {
+                console.error("Error loading benchmark data:", err);
+            }
+        }
+
+        function renderBenchmarkTable(data) {
+            const summary = data.temperature_summary || {};
+            const tbody = document.getElementById('eval-table-body');
+            tbody.innerHTML = '';
+
+            const temps = Object.keys(summary).sort((a, b) => parseFloat(a) - parseFloat(b));
+            if (temps.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">No benchmark runs recorded yet. Click Run Sweep Benchmark to generate.</td></tr>';
+                return;
+            }
+
+            temps.forEach(tStr => {
+                const row = summary[tStr];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 700; color: #c7d2fe; font-family: monospace;">T = ${Number(row.temperature).toFixed(1)}</td>
+                    <td style="font-size: 0.75rem;">${row.decoding_type}</td>
+                    <td style="color: #ec4899; font-weight: 600;">${(row.unique_response_ratio * 100).toFixed(0)}%</td>
+                    <td style="color: #06b6d4;">${Number(row.token_ttr).toFixed(3)}</td>
+                    <td style="color: #6366f1;">${Number(row.distinct_2).toFixed(3)}</td>
+                    <td>${Number(row.self_bleu).toFixed(3)}</td>
+                    <td style="color: #f59e0b; font-weight: 600;">${Number(row.semantic_similarity).toFixed(3)}</td>
+                    <td style="color: #10b981;">${(row.grounded_ratio * 100).toFixed(1)}%</td>
+                    <td style="color: #fde68a;">${row.mean_latency ? Number(row.mean_latency).toFixed(2) + 's' : '1.2s'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderCharts(data) {
+            const summary = data.temperature_summary || {};
+            const temps = Object.keys(summary).sort((a, b) => parseFloat(a) - parseFloat(b));
+            if (temps.length === 0) return;
+
+            // Chart 1: Lexical Diversity
+            drawMultiLineChart('chart-lexical', temps, [
+                { label: 'Type-Token Ratio (TTR)', values: temps.map(t => summary[t].token_ttr), color: '#06b6d4' },
+                { label: 'Distinct-2 (Bigram)', values: temps.map(t => summary[t].distinct_2), color: '#6366f1' }
+            ], 0.0, 1.0);
+
+            // Chart 2: Semantic Similarity
+            drawMultiLineChart('chart-semantic', temps, [
+                { label: 'Cosine Similarity', values: temps.map(t => summary[t].semantic_similarity), color: '#f59e0b' },
+                { label: 'Consistency', values: temps.map(t => summary[t].semantic_consistency), color: '#8b5cf6' }
+            ], 0.4, 1.05);
+
+            // Chart 3: Unique Response Ratio
+            drawMultiLineChart('chart-unique', temps, [
+                { label: 'Unique Response Ratio', values: temps.map(t => summary[t].unique_response_ratio), color: '#ec4899' },
+                { label: 'Baseline', values: temps.map(() => 0.2), color: '#6b7280', dashed: true }
+            ], 0.0, 1.05);
+
+            // Chart 4: Factual Groundedness
+            drawMultiLineChart('chart-grounded', temps, [
+                { label: 'Token Groundedness', values: temps.map(t => summary[t].grounded_ratio), color: '#10b981' },
+                { label: 'Semantic Match', values: temps.map(t => summary[t].semantic_factual_score), color: '#a78bfa' }
+            ], 0.2, 1.05);
+        }
+
+        function drawMultiLineChart(canvasId, labels, seriesList, minY = 0, maxY = 1.0) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const w = rect.width;
+            const h = rect.height;
+            const padLeft = 40;
+            const padRight = 15;
+            const padTop = 25;
+            const padBottom = 30;
+            const chartW = w - padLeft - padRight;
+            const chartH = h - padTop - padBottom;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid lines
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.lineWidth = 1;
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'right';
+
+            const ySteps = 4;
+            for (let i = 0; i <= ySteps; i++) {
+                const normY = i / ySteps;
+                const y = padTop + chartH * (1 - normY);
+                const val = minY + (maxY - minY) * normY;
+                ctx.beginPath();
+                ctx.moveTo(padLeft, y);
+                ctx.lineTo(w - padRight, y);
+                ctx.stroke();
+                ctx.fillText(val.toFixed(2), padLeft - 6, y + 3);
+            }
+
+            // X-axis labels
+            ctx.textAlign = 'center';
+            const xStep = chartW / (labels.length - 1 || 1);
+            labels.forEach((lbl, idx) => {
+                const x = padLeft + idx * xStep;
+                ctx.fillText(`T=${lbl}`, x, h - 8);
+            });
+
+            // Series lines
+            seriesList.forEach(series => {
+                ctx.strokeStyle = series.color;
+                ctx.lineWidth = 2.5;
+                if (series.dashed) ctx.setLineDash([4, 4]);
+                else ctx.setLineDash([]);
+
+                ctx.beginPath();
+                series.values.forEach((val, idx) => {
+                    const normY = (val - minY) / (maxY - minY);
+                    const clampedNormY = Math.max(0, Math.min(1, normY));
+                    const x = padLeft + idx * xStep;
+                    const y = padTop + chartH * (1 - clampedNormY);
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                // Dots
+                if (!series.dashed) {
+                    ctx.fillStyle = series.color;
+                    series.values.forEach((val, idx) => {
+                        const normY = (val - minY) / (maxY - minY);
+                        const clampedNormY = Math.max(0, Math.min(1, normY));
+                        const x = padLeft + idx * xStep;
+                        const y = padTop + chartH * (1 - clampedNormY);
+                        ctx.beginPath();
+                        ctx.arc(x, y, 3.5, 0, 2 * Math.PI);
+                        ctx.fill();
+                    });
+                }
+            });
+
+            // Legend
+            ctx.setLineDash([]);
+            let legX = padLeft;
+            ctx.textAlign = 'left';
+            seriesList.forEach(s => {
+                ctx.fillStyle = s.color;
+                ctx.fillRect(legX, 8, 8, 8);
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '10px sans-serif';
+                ctx.fillText(s.label, legX + 12, 15);
+                legX += ctx.measureText(s.label).width + 25;
+            });
+        }
+
+        async function runTemperatureSweep() {
+            const btn = document.getElementById('btn-run-sweep');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running Sweep...';
+            showToast("Executing temperature sweep across 7 levels...", "success");
+
+            try {
+                const res = await fetch('/api/experiment/temperature?rerun=true&runs=3');
+                if (res.ok) {
+                    const data = await res.json();
+                    activeExperimentData = data;
+                    renderBenchmarkTable(data);
+                    renderCharts(data);
+                    showToast("Sweep benchmark completed successfully!", "success");
+                } else {
+                    showToast("Sweep benchmark failed", "error");
+                }
+            } catch (err) {
+                showToast("Network error executing benchmark", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-flask"></i> Run Sweep Benchmark';
+            }
+        }
+
+        function exportData(format) {
+            window.location.href = `/api/experiment/export?format=${format}`;
+            showToast(`Downloading benchmark ${format.toUpperCase()} dataset...`, "success");
+        }
+
+        // ── UTILITIES ──
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${escapeHtml(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

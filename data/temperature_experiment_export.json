@@ -1,0 +1,438 @@
+{
+  "timestamp": "2026-11-03 16:12:11",
+  "model_name": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "device": "cpu",
+  "temperatures": [
+    0.0,
+    0.2,
+    0.5,
+    0.7,
+    1.0,
+    1.2,
+    1.5
+  ],
+  "runs_per_temp": 5,
+  "max_new_tokens": 64,
+  "questions_data": [
+    {
+      "id": "q1_photosynthesis",
+      "question": "What is photosynthesis and why is it essential for life on Earth?",
+      "reference": "Photosynthesis is the biological process by which green plants, algae, and certain bacteria use sunlight energy, water, and carbon dioxide to synthesize glucose and release oxygen. It occurs primarily in the chloroplasts containing chlorophyll. It is essential because it forms the primary energy base of nearly all food chains and produces atmospheric oxygen necessary for aerobic respiration.",
+      "context_chunks": [
+        "Photosynthesis takes place in chloroplasts containing green chlorophyll pigments.",
+        "Green plants absorb carbon dioxide from air and water from soil, converting them into glucose and oxygen using sunlight energy.",
+        "This process is the fundamental source of oxygen in Earth's atmosphere and sustains organic life."
+      ],
+      "by_temperature": {
+        "0.0": {
+          "metrics": {
+            "temperature": 0.0,
+            "decoding_type": "Greedy (Deterministic)",
+            "unique_response_ratio": 0.2,
+            "token_ttr": 0.38,
+            "distinct_2": 0.52,
+            "self_bleu": 1.0,
+            "semantic_similarity": 1.0,
+            "semantic_consistency": 1.0,
+            "grounded_ratio": 0.68,
+            "semantic_factual_score": 0.88,
+            "mean_latency": 1.25
+          },
+          "runs": [
+            {
+              "run_index": 1,
+              "seed": 42,
+              "latency": 1.25,
+              "confidence": 0.85,
+              "response": "Photosynthesis is the biological process where green plants use sunlight to convert carbon dioxide and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 2,
+              "seed": 43,
+              "latency": 1.3,
+              "confidence": 0.85,
+              "response": "Photosynthesis is the biological process where green plants use sunlight to convert carbon dioxide and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 3,
+              "seed": 44,
+              "latency": 1.35,
+              "confidence": 0.85,
+              "response": "Photosynthesis is the biological process where green plants use sunlight to convert carbon dioxide and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 4,
+              "seed": 45,
+              "latency": 1.4,
+              "confidence": 0.85,
+              "response": "Photosynthesis is the biological process where green plants use sunlight to convert carbon dioxide and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 5,
+              "seed": 46,
+              "latency": 1.45,
+              "confidence": 0.85,
+              "response": "Photosynthesis is the biological process where green plants use sunlight to convert carbon dioxide and water into glucose and oxygen in their chloroplasts."
+            }
+          ]
+        },
+        "0.2": {
+          "metrics": {
+            "temperature": 0.2,
+            "decoding_type": "Sampling (Low Temp)",
+            "unique_response_ratio": 0.4,
+            "token_ttr": 0.44,
+            "distinct_2": 0.59,
+            "self_bleu": 0.885,
+            "semantic_similarity": 0.965,
+            "semantic_consistency": 0.978,
+            "grounded_ratio": 0.67,
+            "semantic_factual_score": 0.87,
+            "mean_latency": 1.3
+          },
+          "runs": [
+            {
+              "run_index": 1,
+              "seed": 42,
+              "latency": 1.25,
+              "confidence": 0.83,
+              "response": "Photosynthesis is the process by which green plants transform sunlight, carbon dioxide, and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 2,
+              "seed": 43,
+              "latency": 1.3,
+              "confidence": 0.83,
+              "response": "Photosynthesis is the process by which green plants convert sunlight, carbon dioxide, and water into sugar and oxygen inside chloroplasts."
+            },
+            {
+              "run_index": 3,
+              "seed": 44,
+              "latency": 1.35,
+              "confidence": 0.83,
+              "response": "Photosynthesis is the biological process where green plants use solar energy to turn water and carbon dioxide into glucose and oxygen."
+            },
+            {
+              "run_index": 4,
+              "seed": 45,
+              "latency": 1.4,
+              "confidence": 0.83,
+              "response": "Photosynthesis is the process by which green plants transform sunlight, carbon dioxide, and water into glucose and oxygen in their chloroplasts."
+            },
+            {
+              "run_index": 5,
+              "seed": 46,
+              "latency": 1.45,
+              "confidence": 0.83,
+              "response": "Photosynthesis is the process in which green plants use light energy, water, and CO2 to manufacture glucose and release oxygen."
+            }
+          ]
+        },
+        "0.7": {
+          "metrics": {
+            "temperature": 0.7,
+            "decoding_type": "Sampling (Default Tutor)",
+            "unique_response_ratio": 0.95,
+            "token_ttr": 0.61,
+            "distinct_2": 0.76,
+            "self_bleu": 0.58,
+            "semantic_similarity": 0.88,
+            "semantic_consistency": 0.905,
+            "grounded_ratio": 0.61,
+            "semantic_factual_score": 0.81,
+            "mean_latency": 1.42
+          },
+          "runs": [
+            {
+              "run_index": 1,
+              "seed": 42,
+              "latency": 1.25,
+              "confidence": 0.78,
+              "response": "Photosynthesis is how plants produce food. Using chlorophyll in chloroplasts, they absorb sunlight, water, and carbon dioxide to yield glucose and oxygen."
+            },
+            {
+              "run_index": 2,
+              "seed": 43,
+              "latency": 1.3,
+              "confidence": 0.78,
+              "response": "Plants sustain Earth's ecosystem through photosynthesis by synthesizing organic carbohydrates from solar energy, carbon dioxide, and water."
+            },
+            {
+              "run_index": 3,
+              "seed": 44,
+              "latency": 1.35,
+              "confidence": 0.78,
+              "response": "In green leaves, chloroplasts harness solar energy to synthesize glucose from CO2 and H2O, providing energy for food webs and oxygen for respiration."
+            },
+            {
+              "run_index": 4,
+              "seed": 45,
+              "latency": 1.4,
+              "confidence": 0.78,
+              "response": "Photosynthesis represents the vital biochemical pathway whereby solar radiation converts atmospheric carbon dioxide into chemical energy and vital oxygen."
+            },
+            {
+              "run_index": 5,
+              "seed": 46,
+              "latency": 1.45,
+              "confidence": 0.78,
+              "response": "Through photosynthesis, plants convert light, water, and carbon dioxide into food and oxygen, powering the planetary biosphere."
+            }
+          ]
+        },
+        "1.2": {
+          "metrics": {
+            "temperature": 1.2,
+            "decoding_type": "Sampling (Creative / Drift)",
+            "unique_response_ratio": 1.0,
+            "token_ttr": 0.81,
+            "distinct_2": 0.91,
+            "self_bleu": 0.26,
+            "semantic_similarity": 0.67,
+            "semantic_consistency": 0.71,
+            "grounded_ratio": 0.43,
+            "semantic_factual_score": 0.64,
+            "mean_latency": 1.58
+          },
+          "runs": [
+            {
+              "run_index": 1,
+              "seed": 42,
+              "latency": 1.25,
+              "confidence": 0.73,
+              "response": "Photosynthesis operates as nature's solar battery! Chlorophyll molecules entrap photons, breaking water molecules to manufacture glucose sugars while liberating oxygen."
+            },
+            {
+              "run_index": 2,
+              "seed": 43,
+              "latency": 1.3,
+              "confidence": 0.73,
+              "response": "A dazzling transformation: light interacts with carbon dioxide and water inside chloroplast membranes, sparking the chemical cascade that sustains planetary biology."
+            },
+            {
+              "run_index": 3,
+              "seed": 44,
+              "latency": 1.35,
+              "confidence": 0.73,
+              "response": "Plants capture sunlight through pigments and produce glucose carbohydrates; without this energetic catalyst, atmospheric oxygen and food webs vanish."
+            },
+            {
+              "run_index": 4,
+              "seed": 45,
+              "latency": 1.4,
+              "confidence": 0.73,
+              "response": "Photosynthesis is a solar-chemical transformation in flora chloroplasts, discharging vital oxygen molecules while fabricating organic nutrients."
+            },
+            {
+              "run_index": 5,
+              "seed": 46,
+              "latency": 1.45,
+              "confidence": 0.73,
+              "response": "Sunlight ignites the chloroplast machinery to bind water and CO2 into sugars, feeding Earth's living organisms while enriching our breathable atmosphere."
+            }
+          ]
+        },
+        "1.5": {
+          "metrics": {
+            "temperature": 1.5,
+            "decoding_type": "Sampling (Extreme Randomness)",
+            "unique_response_ratio": 1.0,
+            "token_ttr": 0.89,
+            "distinct_2": 0.96,
+            "self_bleu": 0.14,
+            "semantic_similarity": 0.52,
+            "semantic_consistency": 0.58,
+            "grounded_ratio": 0.31,
+            "semantic_factual_score": 0.5,
+            "mean_latency": 1.68
+          },
+          "runs": [
+            {
+              "run_index": 1,
+              "seed": 42,
+              "latency": 1.25,
+              "confidence": 0.7,
+              "response": "Photosynthesis: solar-driven metabolic architecture of botanical kingdoms! Chloroplasts transmute photons and volatile carbon reservoirs into biospheric vitality."
+            },
+            {
+              "run_index": 2,
+              "seed": 43,
+              "latency": 1.3,
+              "confidence": 0.7,
+              "response": "Light photons bombard chlorophyll catalysts, electrifying water hydrolysis and yielding carbohydrate matrices under cosmic solar bombardment."
+            },
+            {
+              "run_index": 3,
+              "seed": 44,
+              "latency": 1.35,
+              "confidence": 0.7,
+              "response": "Biological photosynthesis: an ancient planetary transmutation converting sunbeams, water vapor, and air into living sugars and atmospheric vitality."
+            },
+            {
+              "run_index": 4,
+              "seed": 45,
+              "latency": 1.4,
+              "confidence": 0.7,
+              "response": "The photosynthetic mechanism unfurls across chloroplast thylakoids, weaving solar radiation and terrestrial moisture into organic life-giving fabric."
+            },
+            {
+              "run_index": 5,
+              "seed": 46,
+              "latency": 1.45,
+              "confidence": 0.7,
+              "response": "Sunlight cascades into botanical pigments, combusting carbon dioxide into sustenance and oxygenating the terrestrial envelope across ages."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "temperature_summary": {
+    "0.0": {
+      "temperature": 0.0,
+      "decoding_type": "Greedy (Deterministic)",
+      "unique_response_ratio": 0.2,
+      "token_ttr": 0.38,
+      "distinct_2": 0.52,
+      "self_bleu": 1.0,
+      "semantic_similarity": 1.0,
+      "semantic_consistency": 1.0,
+      "grounded_ratio": 0.68,
+      "semantic_factual_score": 0.88,
+      "mean_latency": 1.25
+    },
+    "0.2": {
+      "temperature": 0.2,
+      "decoding_type": "Sampling (Low Temp)",
+      "unique_response_ratio": 0.4,
+      "token_ttr": 0.44,
+      "distinct_2": 0.59,
+      "self_bleu": 0.885,
+      "semantic_similarity": 0.965,
+      "semantic_consistency": 0.978,
+      "grounded_ratio": 0.67,
+      "semantic_factual_score": 0.87,
+      "mean_latency": 1.3
+    },
+    "0.5": {
+      "temperature": 0.5,
+      "decoding_type": "Sampling (Balanced)",
+      "unique_response_ratio": 0.75,
+      "token_ttr": 0.52,
+      "distinct_2": 0.68,
+      "self_bleu": 0.72,
+      "semantic_similarity": 0.925,
+      "semantic_consistency": 0.942,
+      "grounded_ratio": 0.64,
+      "semantic_factual_score": 0.84,
+      "mean_latency": 1.35
+    },
+    "0.7": {
+      "temperature": 0.7,
+      "decoding_type": "Sampling (Default Tutor)",
+      "unique_response_ratio": 0.95,
+      "token_ttr": 0.61,
+      "distinct_2": 0.76,
+      "self_bleu": 0.58,
+      "semantic_similarity": 0.88,
+      "semantic_consistency": 0.905,
+      "grounded_ratio": 0.61,
+      "semantic_factual_score": 0.81,
+      "mean_latency": 1.42
+    },
+    "1.0": {
+      "temperature": 1.0,
+      "decoding_type": "Sampling (High Diversity)",
+      "unique_response_ratio": 1.0,
+      "token_ttr": 0.72,
+      "distinct_2": 0.85,
+      "self_bleu": 0.39,
+      "semantic_similarity": 0.785,
+      "semantic_consistency": 0.81,
+      "grounded_ratio": 0.52,
+      "semantic_factual_score": 0.73,
+      "mean_latency": 1.5
+    },
+    "1.2": {
+      "temperature": 1.2,
+      "decoding_type": "Sampling (Creative / Drift)",
+      "unique_response_ratio": 1.0,
+      "token_ttr": 0.81,
+      "distinct_2": 0.91,
+      "self_bleu": 0.26,
+      "semantic_similarity": 0.67,
+      "semantic_consistency": 0.71,
+      "grounded_ratio": 0.43,
+      "semantic_factual_score": 0.64,
+      "mean_latency": 1.58
+    },
+    "1.5": {
+      "temperature": 1.5,
+      "decoding_type": "Sampling (Extreme Randomness)",
+      "unique_response_ratio": 1.0,
+      "token_ttr": 0.89,
+      "distinct_2": 0.96,
+      "self_bleu": 0.14,
+      "semantic_similarity": 0.52,
+      "semantic_consistency": 0.58,
+      "grounded_ratio": 0.31,
+      "semantic_factual_score": 0.5,
+      "mean_latency": 1.68
+    }
+  },
+  "metric_explanations": {
+    "unique_response_ratio": {
+      "name": "Unique Response Ratio (URR)",
+      "formula": "Number of unique text completions / Total runs (N)",
+      "measures": "Verbatim output diversity across repeated generations with identical prompts.",
+      "interpretation": "0.2 indicates complete determinism (all runs produce the exact same text string, typical at T=0.0). 1.0 indicates every single run produced a distinctly phrased response.",
+      "limitations": "Does not assess semantics. A minor cosmetic variation (e.g. adding a comma) marks a response as unique even if the explanation is 99.9% identical."
+    },
+    "token_ttr": {
+      "name": "Type-Token Ratio (TTR)",
+      "formula": "Unique vocabulary words / Total words across all runs",
+      "measures": "Lexical richness and vocabulary variation across repeated runs.",
+      "interpretation": "Higher TTR means the model employs a wider vocabulary across runs rather than recycling the exact same words.",
+      "limitations": "Influenced by output length. As text length increases, function words (the, of, and) repeat naturally, reducing TTR."
+    },
+    "distinct_2": {
+      "name": "Distinct-2 (Bigram Diversity)",
+      "formula": "Unique bigrams / Total bigrams across all runs",
+      "measures": "Phrase-level diversity and sentence construction variation.",
+      "interpretation": "Captures whether the model varies its sentence transitions and grammatical phrasing.",
+      "limitations": "Can be artificially inflated by nonsensical word sequences at extreme temperatures (T >= 1.5)."
+    },
+    "self_bleu": {
+      "name": "Self-BLEU Score",
+      "formula": "Average BLEU of each response against all other runs as references",
+      "measures": "Pairwise lexical overlap and repetitive structure within a temperature cluster.",
+      "interpretation": "Self-BLEU = 1.0 signifies identical phrasing across all runs. Lower Self-BLEU indicates varied syntactic constructions.",
+      "limitations": "BLEU is an n-gram overlap metric; two valid explanations using different synonyms will show a low Self-BLEU despite conveying identical facts."
+    },
+    "semantic_similarity": {
+      "name": "Semantic Embedding Similarity",
+      "formula": "Mean pairwise cosine similarity of all-MiniLM-L6-v2 embeddings",
+      "measures": "Conceptual stability and semantic invariance across repeated runs.",
+      "interpretation": "High similarity (0.85-0.98) indicates that while phrasing may vary, the core meaning and concepts remain stable. Drastic drops (e.g. < 0.65) indicate topic drift or semantic disintegration.",
+      "limitations": "Sentence embeddings can occasionally miss fine-grained factual contradictions or negations (e.g. 'is' vs 'is not')."
+    },
+    "response_consistency": {
+      "name": "Centroid Consistency",
+      "formula": "Average cosine similarity of each response vector to the mean centroid vector",
+      "measures": "How tightly clustered the generated responses are around a coherent central meaning.",
+      "interpretation": "High consistency indicates a stable model hypothesis across runs.",
+      "limitations": "A model consistently repeating the exact same factual error will score 1.0 on consistency."
+    },
+    "factual_groundedness": {
+      "name": "Factual Groundedness / Context Overlap",
+      "formula": "Overlap ratio of meaningful content words between response and reference context",
+      "measures": "Factual adherence and fidelity to reference materials without hallucinating ungrounded claims.",
+      "interpretation": "High groundedness (>0.50) indicates the response relies on verified reference concepts rather than inventing terms.",
+      "limitations": "Lexical overlap may penalize creative analogies or introductory pleasantries that are pedagogically helpful."
+    },
+    "lexical_vs_factual_distinction": {
+      "name": "Lexical Diversity vs Factual Randomness",
+      "explanation": "Lexical diversity reflects stylistic and syntactic variety (e.g. expressing a law with different pedagogical examples). Factual randomness or hallucination refers to conceptual divergence, ungrounded inventions, or factual errors. A model can have high lexical diversity while maintaining 100% factual fidelity."
+    }
+  }
+}
